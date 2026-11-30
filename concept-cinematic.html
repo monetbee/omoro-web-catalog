@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINEMATIC — OMORO WEB Concept</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Trebuchet MS', sans-serif;
+            background: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .nav-back {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            z-index: 100;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .nav-back a {
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid #fff;
+            padding: 0.5rem 1rem;
+        }
+
+        .nav-back a:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-end;
+            padding: 4rem;
+            background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="grad" x1="0%25" y1="0%25" x2="100%25" y2="100%25"><stop offset="0%25" style="stop-color:%23333;stop-opacity:1" /><stop offset="100%25" style="stop-color:%23000;stop-opacity:1" /></linearGradient></defs><rect width="1200" height="800" fill="url(%23grad)"/></svg>');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(0deg, transparent 0%, rgba(255,255,255,0.03) 50%, transparent 100%);
+            pointer-events: none;
+            animation: scanlines 8s linear infinite;
+        }
+
+        @keyframes scanlines {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            animation: fadeInCinematic 1.5s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            line-height: 0.95;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            font-weight: 400;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+        }
+
+        .cta {
+            display: inline-block;
+            border: 2px solid #fff;
+            padding: 1rem 2.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #fff;
+            transition: all 0.4s ease;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0);
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta:hover {
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes fadeInCinematic {
+            0% {
+                opacity: 0;
+                transform: translateY(60px) scaleY(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scaleY(1);
+            }
+        }
+
+        /* Section */
+        .section {
+            padding: 8rem 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse 400px 300px at 50% 50%, rgba(255,255,255,0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .section:nth-child(even) {
+            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+        }
+
+        .section h2 {
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            line-height: 1.2;
+            position: relative;
+            z-index: 10;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .box {
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .box:hover {
+            border-color: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .box p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .feature {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin: 3rem 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .feature-image {
+            aspect-ratio: 1;
+            background-image: linear-gradient(rgba(0,0,0,.08),rgba(0,0,0,.08)), url('https://images.unsplash.com/photo-1483347756197-71ef80e95f73?auto=format&fit=crop&w=1200&q=90');
+            background-size: cover;
+            background-position: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-text h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        .feature-text p {
+            font-size: 1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .gallery-item {
+            aspect-ratio: 2 / 1;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.6);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .gallery-item:hover {
+            border-color: rgba(255, 255, 255, 0.4);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(0, 0, 0, 0.2) 100%);
+        }
+
+        /* Call to action */
+        .cta-section {
+            padding: 8rem 4rem;
+            background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.7) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="grad2" x1="0%25" y1="0%25" x2="100%25" y2="100%25"><stop offset="0%25" style="stop-color:%23222;stop-opacity:1" /><stop offset="100%25" style="stop-color:%23000;stop-opacity:1" /></linearGradient></defs><rect width="1200" height="600" fill="url(%23grad2)"/></svg>');
+            background-size: cover;
+            background-position: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(0deg, transparent 0%, rgba(255,255,255,0.02) 50%, transparent 100%);
+            pointer-events: none;
+            animation: scanlines 8s linear infinite;
+        }
+
+        .cta-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 10;
+            text-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+        }
+
+        .cta-section p {
+            font-size: 1rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 10;
+            opacity: 0.9;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 10;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section {
+                padding: 4rem 2rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item {
+                aspect-ratio: 1;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .cta {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-back">
+        <a href="index.html#concepts">← CATALOG</a>
+        <a href="https://omoro-liart.vercel.app/" style="margin-left:1rem">OFFICIAL OMORO WEB ↗</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>CINEMATIC</h1>
+            <p>Immersive. Atmospheric. Visually Rich. Where storytelling unfolds on the full screen stage.</p>
+            <a href="https://omoro-liart.vercel.app/contact" class="cta">Request A Concept</a>
+            <p style="margin-top:1.5rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase">Fictional concept project — not commissioned client work</p>
+        </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="section">
+        <h2>Cinematic Pacing</h2>
+        <div class="feature">
+            <div class="feature-image" aria-label="Atmospheric cinematic landscape photography"></div>
+            <div class="feature-text">
+                <h3>Atmospheric Typography</h3>
+                <p>Typography set against rich backgrounds and powerful imagery. Text becomes part of the visual composition, with careful pacing and rhythm creating cinematic flow.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Aesthetic -->
+    <section class="section">
+        <h2>Rich Visuals</h2>
+        <div class="grid">
+            <div class="box">
+                <h3>Dark Elegance</h3>
+                <p>Deep blacks, dark grays, and moody tones. High-contrast imagery against minimal typography creates dramatic visual impact.</p>
+            </div>
+            <div class="box">
+                <h3>Immersive Vision</h3>
+                <p>Full-screen imagery, video backgrounds, parallax scrolling, and layered compositions. Every pixel serves the narrative.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section">
+        <h2>Key Characteristics</h2>
+        <div class="grid">
+            <div class="box">
+                <h3>Full-Screen Experience</h3>
+                <p>Hero sections that command attention. Imagery that fills the viewport and creates emotional impact immediately.</p>
+            </div>
+            <div class="box">
+                <h3>Premium Photography</h3>
+                <p>High-end cinematography, atmospheric shots, and carefully composed visuals. Quality rivals film production.</p>
+            </div>
+            <div class="box">
+                <h3>Smooth Scroll Effects</h3>
+                <p>Parallax scrolling, fade-in effects, and transitions that feel cinematic. Motion creates anticipation and engagement.</p>
+            </div>
+            <div class="box">
+                <h3>Narrative Copy</h3>
+                <p>Storytelling-driven language. Copy that creates mood and atmosphere, drawing visitors into the brand's world.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section">
+        <h2>Visual System</h2>
+        <div class="gallery">
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=90')">Photography</div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=90')">Atmosphere</div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=90')">Pacing</div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=90')">Emotion</div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2>Immersive. Cinematic. Unforgettable.</h2>
+        <p>Ideal for luxury hotels, fine dining restaurants, travel brands, experiential brands, and film-inspired narratives.</p>
+        <div class="cta-buttons">
+            <a href="https://omoro-liart.vercel.app/contact" class="cta">START PROJECT</a>
+            <a href="index.html#concepts" class="cta" style="background: rgba(255,255,255,0.15);">EXPLORE OTHER CONCEPTS</a>
+        </div>
+    </section>
+</body>
+</html>

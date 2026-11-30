@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POP CULTURE — OMORO WEB Concept</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif, system-ui;
+            background: #fff;
+            color: #000;
+            line-height: 1.5;
+        }
+
+        :root {
+            --color-pink: #ff006e;
+            --color-cyan: #00f0ff;
+            --color-lime: #39ff14;
+            --color-purple: #b366ff;
+            --color-orange: #ff6b35;
+        }
+
+        .nav-back {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            z-index: 100;
+            font-size: 0.65rem;
+            font-weight: 900;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .nav-back a {
+            color: #000;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border: 2px solid #000;
+        }
+
+        .nav-back a:hover {
+            background: var(--color-pink);
+            border-color: var(--color-pink);
+            color: #fff;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 4rem;
+            background: linear-gradient(45deg, #fff 25%, var(--color-pink) 25%, var(--color-pink) 50%, #fff 50%, #fff 75%, var(--color-pink) 75%, var(--color-pink));
+            background-size: 60px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(90deg, transparent 0%, rgba(255, 107, 53, 0.1) 25%, transparent 50%),
+                linear-gradient(0deg, transparent 0%, rgba(57, 255, 20, 0.1) 25%, transparent 50%);
+            pointer-events: none;
+            animation: shimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            line-height: 0.95;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            color: #000;
+            text-shadow: 
+                3px 3px 0 var(--color-cyan),
+                6px 6px 0 var(--color-pink);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .cta {
+            display: inline-block;
+            border: 3px solid #000;
+            padding: 1rem 2rem;
+            font-weight: 900;
+            text-decoration: none;
+            color: #fff;
+            transition: all 0.3s ease;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            background: var(--color-pink);
+            cursor: pointer;
+            transform: rotate(-2deg);
+        }
+
+        .cta:hover {
+            transform: rotate(0deg) scale(1.05);
+            background: var(--color-cyan);
+            color: #000;
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.9) rotate(-10deg);
+            }
+            60% {
+                transform: scale(1.05) rotate(2deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        /* Section */
+        .section {
+            padding: 6rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section:nth-child(even) {
+            background: linear-gradient(135deg, var(--color-cyan) 0%, var(--color-lime) 100%);
+            color: #000;
+        }
+
+        .section:nth-child(3n) {
+            background: var(--color-pink);
+            color: #fff;
+        }
+
+        .section h2 {
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            line-height: 1.1;
+            font-style: italic;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.2);
+            border: 3px dashed currentColor;
+            padding: 2rem;
+            transform: rotate(-1deg);
+            transition: all 0.3s ease;
+        }
+
+        .box:hover {
+            transform: rotate(1deg) translateY(-5px);
+        }
+
+        .box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-weight: 900;
+        }
+
+        .box p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .feature {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin: 3rem 0;
+        }
+
+        .feature-image {
+            aspect-ratio: 1;
+            background-image: url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=88');
+            background-size: cover;
+            background-position: center;
+            border: 4px solid currentColor;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .feature-text h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-weight: 900;
+        }
+
+        .feature-text p {
+            font-size: 1rem;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, currentColor 0%, transparent 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            border: 3px solid currentColor;
+            transform: skew(-5deg);
+        }
+
+        /* Call to action */
+        .cta-section {
+            padding: 6rem 4rem;
+            background: linear-gradient(90deg, var(--color-lime) 0%, var(--color-cyan) 50%, var(--color-pink) 100%);
+            text-align: center;
+            color: #000;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section {
+                padding: 3rem 2rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .cta {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-back">
+        <a href="index.html#concepts">← CATALOG</a>
+        <a href="https://omoro-liart.vercel.app/" style="margin-left:1rem">OFFICIAL OMORO WEB ↗</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>POP CULTURE</h1>
+            <p>Loud. Fun. Impossible to ignore. Where design has personality and color has attitude.</p>
+            <a href="https://omoro-liart.vercel.app/contact" class="cta">Request A Concept</a>
+            <p style="margin-top:1.5rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase">Fictional concept project — not commissioned client work</p>
+        </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="section">
+        <h2>Bold & Playful</h2>
+        <div class="feature">
+            <div class="feature-image" aria-label="Colorful lifestyle retail photography"></div>
+            <div class="feature-text">
+                <h3>Personality-Driven Design</h3>
+                <p>Heavy weights, dynamic layouts, and typography that feels alive. Text shadows, gradients, and playful distortions create visual excitement.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Color -->
+    <section class="section">
+        <h2>Color & Vibrancy</h2>
+        <div class="grid">
+            <div class="box">
+                <h3>Saturated Palette</h3>
+                <p>Neon pinks, electric cyans, lime greens, and bold purples. Colors that pop and demand attention. No neutrals.</p>
+            </div>
+            <div class="box">
+                <h3>Pattern & Texture</h3>
+                <p>Gradients, geometric patterns, and playful illustrations. Every surface has texture and visual interest.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section">
+        <h2>Key Features</h2>
+        <div class="grid">
+            <div class="box">
+                <h3>Eccentric Layouts</h3>
+                <p>Asymmetrical grids, rotated elements, and unexpected compositions. Visual chaos that feels intentional and curated.</p>
+            </div>
+            <div class="box">
+                <h3>Playful Illustrations</h3>
+                <p>Custom characters, mascots, and colorful graphics. Fun, recognizable, and full of personality.</p>
+            </div>
+            <div class="box">
+                <h3>Dynamic Interactions</h3>
+                <p>Springy animations, satisfying micro-interactions, and elements that respond playfully to user input.</p>
+            </div>
+            <div class="box">
+                <h3>Energetic Copy</h3>
+                <p>Conversational, witty, and full of personality. Copy that sounds like a friend, not a corporation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section">
+        <h2>Visual System</h2>
+        <div class="gallery">
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=88')">Colors</div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=88')">Patterns</div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=900&q=88')">Illustrations</div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=88')">Energy</div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2>Fun. Vibrant. Unforgettable.</h2>
+        <p>Perfect for lifestyle brands, food & beverage, beauty, retail, and any brand with personality to spare.</p>
+        <div class="cta-buttons">
+            <a href="https://omoro-liart.vercel.app/contact" class="cta" style="background: #000; color: #fff;">START PROJECT</a>
+            <a href="index.html#concepts" class="cta" style="background: #fff; color: #000;">EXPLORE OTHER CONCEPTS</a>
+        </div>
+    </section>
+</body>
+</html>

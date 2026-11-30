@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUIET LUXURY — OMORO WEB Concept</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #faf7f2;
+            color: #2a2a2a;
+            line-height: 1.8;
+        }
+
+        .nav-back {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            z-index: 100;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .nav-back a {
+            color: #2a2a2a;
+            text-decoration: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .nav-back a:hover {
+            opacity: 0.5;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 4rem;
+            background: linear-gradient(135deg, #faf7f2 0%, #f5f1eb 100%);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(42, 42, 42, 0.02) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(42, 42, 42, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            animation: fadeInSlow 1.2s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 7vw, 6rem);
+            font-weight: 300;
+            letter-spacing: 0.08em;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            color: #2a2a2a;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 700px;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .cta {
+            display: inline-block;
+            border: 1px solid #2a2a2a;
+            padding: 1rem 2.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #2a2a2a;
+            transition: all 0.4s ease;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            background: transparent;
+        }
+
+        .cta:hover {
+            background: #2a2a2a;
+            color: #faf7f2;
+        }
+
+        @keyframes fadeInSlow {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section */
+        .section {
+            padding: 8rem 4rem;
+            border-top: 1px solid rgba(42, 42, 42, 0.1);
+        }
+
+        .section:nth-child(even) {
+            background: #f5f1eb;
+        }
+
+        .section h2 {
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            font-weight: 300;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            line-height: 1.3;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4rem;
+        }
+
+        .box {
+            padding: 3rem 0;
+            border-top: 1px solid rgba(42, 42, 42, 0.1);
+        }
+
+        .box h3 {
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+
+        .box p {
+            font-size: 1rem;
+            line-height: 1.8;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        .feature {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            margin: 4rem 0;
+        }
+
+        .feature-image {
+            aspect-ratio: 1;
+            background-image: linear-gradient(rgba(250,247,242,.08),rgba(250,247,242,.08)), url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=90');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #999;
+            font-weight: 300;
+        }
+
+        .feature-text h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 300;
+            letter-spacing: 0.08em;
+        }
+
+        .feature-text p {
+            font-size: 1rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #e8e3db 0%, #f5f1eb 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #999;
+        }
+
+        /* Call to action */
+        .cta-section {
+            padding: 8rem 4rem;
+            background: #faf7f2;
+            border-top: 1px solid rgba(42, 42, 42, 0.1);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 300;
+        }
+
+        .cta-section p {
+            font-size: 1rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 4rem 2rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .feature {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .cta {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-back">
+        <a href="index.html#concepts">← CATALOG</a>
+        <a href="https://omoro-liart.vercel.app/" style="margin-left:1rem">OFFICIAL OMORO WEB ↗</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Quiet Luxury</h1>
+            <p>Refined. Minimal. Timeless. Where subtlety speaks louder than volume.</p>
+            <a href="https://omoro-liart.vercel.app/contact" class="cta">Request A Concept</a>
+            <p style="margin-top:1.5rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase">Fictional concept project — not commissioned client work</p>
+        </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="section">
+        <h2>Refined Simplicity</h2>
+        <div class="feature">
+            <div class="feature-image" aria-label="Warm interior editorial photography"></div>
+            <div class="feature-text">
+                <h3>Understated Excellence</h3>
+                <p>Typography that whispers rather than shouts. Generous spacing, light weights, and careful editorial pacing create an atmosphere of premium refinement.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Color & Aesthetic -->
+    <section class="section">
+        <h2>Neutral Palette</h2>
+        <div class="grid">
+            <div class="box">
+                <h3>Warmth Through Restraint</h3>
+                <p>Cream, beige, ivory, and warm grays. A limited palette that feels intentional and curated rather than minimal to the point of coldness.</p>
+            </div>
+            <div class="box">
+                <h3>Editorial Vision</h3>
+                <p>High-quality imagery, generous whitespace, and careful proportions. Every element serves a purpose. Nothing is unnecessary.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section">
+        <h2>Key Characteristics</h2>
+        <div class="grid">
+            <div class="box">
+                <h3>Breathing Room</h3>
+                <p>Abundant negative space creates a sense of luxury and calm. Pacing between sections feels intentional and unhurried.</p>
+            </div>
+            <div class="box">
+                <h3>Sophisticated Imagery</h3>
+                <p>High-end product photography, editorial spreads, and carefully composed lifestyle imagery. Visual quality is paramount.</p>
+            </div>
+            <div class="box">
+                <h3>Subtle Interactions</h3>
+                <p>Refined animations that enhance without distracting. Smooth transitions, gentle fades, and sophisticated micro-interactions.</p>
+            </div>
+            <div class="box">
+                <h3>Premium Typography</h3>
+                <p>Serif and sans-serif combinations that feel editorial and refined. Kerning and spacing are meticulous and intentional.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section">
+        <h2>Visual Direction</h2>
+        <div class="gallery">
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=90')">Photography</div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=90')">Spacing</div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=90')">Typography</div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=90')">Mood</div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2>Understated. Elegant. Unforgettable.</h2>
+        <p>Ideal for luxury brands, architecture studios, jewelry lines, and premium e-commerce.</p>
+        <div class="cta-buttons">
+            <a href="https://omoro-liart.vercel.app/contact" class="cta">START PROJECT</a>
+            <a href="index.html#concepts" class="cta" style="background: #2a2a2a; color: #faf7f2;">EXPLORE OTHER CONCEPTS</a>
+        </div>
+    </section>
+</body>
+</html>

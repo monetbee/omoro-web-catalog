@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRUTALISM — OMORO WEB Concept</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background: #000;
+            color: #fff;
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+
+        .nav-back {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            z-index: 100;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .nav-back a {
+            color: #fff;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-back a:hover {
+            opacity: 0.6;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-end;
+            padding: 4rem;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            border-bottom: 3px solid #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255,255,255,.03) 2px, rgba(255,255,255,.03) 4px),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,.03) 2px, rgba(255,255,255,.03) 4px);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1000px;
+            animation: slideUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            line-height: 0.9;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            border: 3px solid #fff;
+            padding: 2rem;
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .cta {
+            display: inline-block;
+            border: 2px solid #fff;
+            padding: 1rem 2rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #fff;
+            transition: all 0.3s;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .cta:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section */
+        .section {
+            padding: 6rem 4rem;
+            border-bottom: 3px solid #fff;
+        }
+
+        .section:nth-child(even) {
+            background: #1a1a1a;
+        }
+
+        .section h2 {
+            font-size: clamp(2rem, 6vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: -0.03em;
+            border-left: 4px solid #fff;
+            padding-left: 2rem;
+            line-height: 1.1;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+
+        .box {
+            border: 2px solid #fff;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .box p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+
+        .feature {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin: 3rem 0;
+        }
+
+        .feature-image {
+            aspect-ratio: 1;
+            background-image: linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.12)), url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=88');
+            background-size: cover;
+            background-position: center;
+            border: 2px solid #fff;
+        }
+
+        .feature-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .feature-text p {
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 4 / 3;
+            background: #111 center/cover no-repeat;
+            border: 2px solid #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Call to action */
+        .cta-section {
+            padding: 6rem 4rem;
+            background: #000;
+            border-top: 3px solid #fff;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            padding: 0;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section {
+                padding: 3rem 2rem;
+            }
+
+            .section h2 {
+                font-size: 1.8rem;
+                padding-left: 1rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .cta {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-back">
+        <a href="index.html#concepts">← CATALOG</a>
+        <a href="https://omoro-liart.vercel.app/" style="margin-left:1rem">OFFICIAL OMORO WEB ↗</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>BRUTALISM</h1>
+            <p>Bold. Raw. Unflinching. A design system built for brands with something to say.</p>
+            <a href="https://omoro-liart.vercel.app/contact" class="cta">Request A Concept</a>
+            <p style="margin-top:1.5rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase">Fictional concept project — not commissioned client work</p>
+        </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="section">
+        <h2>Explosive Typography</h2>
+        <div class="feature">
+            <div class="feature-image"></div>
+            <div class="feature-text">
+                <h3>Maximum Impact</h3>
+                <p>Oversized letterforms dominate the visual space. High contrast, bold weight, and aggressive kerning create hierarchy through visual force rather than subtlety.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Color & Contrast -->
+    <section class="section">
+        <h2>High Contrast</h2>
+        <div class="grid">
+            <div class="box">
+                <h3>Color Palette</h3>
+                <p>Pure black and white with selective spot color accents. No gradients. No compromises. Every color choice is intentional and bold.</p>
+            </div>
+            <div class="box">
+                <h3>Visual Language</h3>
+                <p>Geometric patterns, industrial elements, and stark layouts. Whitespace becomes a powerful tool, not a decoration.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section">
+        <h2>Key Features</h2>
+        <div class="grid">
+            <div class="box">
+                <h3>Brutalist Layout Grid</h3>
+                <p>Modular, rigid systems that feel intentional and architectural. No curves, no soft edges—pure geometric structure.</p>
+            </div>
+            <div class="box">
+                <h3>Bold Illustrations</h3>
+                <p>Custom vector work with strong outlines and high contrast. Geometric, recognizable, and unapologetically bold.</p>
+            </div>
+            <div class="box">
+                <h3>Raw Interactions</h3>
+                <p>Smooth but powerful animations. Transitions that feel intentional, not decorative. Hover states that demand attention.</p>
+            </div>
+            <div class="box">
+                <h3>Fashion-Forward Copy</h3>
+                <p>Short, punchy headlines. Declarative statements. Copy that stands alone and delivers maximum impact in minimum words.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section">
+        <h2>Visual System</h2>
+        <div class="gallery">
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=88')">Typography</div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=88')">Imagery</div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=88')">Interactions</div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=900&q=88')">Patterns</div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2>Ready to Build Something Bold?</h2>
+        <p style="margin-bottom: 2rem; font-size: 1.1rem;">This concept is perfect for fashion brands, streetwear labels, and bold startups.</p>
+        <div class="cta-buttons">
+            <a href="https://omoro-liart.vercel.app/contact" class="cta">START PROJECT</a>
+            <a href="index.html#concepts" class="cta" style="background: #fff; color: #000;">EXPLORE OTHER CONCEPTS</a>
+        </div>
+    </section>
+</body>
+</html>

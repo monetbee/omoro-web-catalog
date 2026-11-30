@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUTURISM — OMORO WEB Concept</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background: #0a0e27;
+            color: #00f0ff;
+            line-height: 1.5;
+        }
+
+        :root {
+            --neon-cyan: #00f0ff;
+            --neon-pink: #ff006e;
+            --neon-purple: #b366ff;
+            --grid-color: rgba(0, 240, 255, 0.1);
+        }
+
+        .nav-back {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            z-index: 100;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .nav-back a {
+            color: var(--neon-cyan);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid var(--neon-cyan);
+            padding: 0.5rem 1rem;
+        }
+
+        .nav-back a:hover {
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 4rem;
+            background: 
+                linear-gradient(0deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(0deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px, 50px 50px, 100px 100px, 100px 100px;
+            background-position: 0 0, 0 0, 0 0, 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse 400px 300px at 20% 50%, rgba(0, 240, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse 300px 400px at 80% 50%, rgba(255, 0, 110, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            animation: glitch 8s ease-in-out infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(2px); }
+            50% { transform: translateX(0); }
+            75% { transform: translateX(-2px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            animation: fadeInScan 1.5s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            line-height: 0.95;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .cta {
+            display: inline-block;
+            border: 1px solid var(--neon-cyan);
+            padding: 1rem 2.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--neon-cyan);
+            transition: all 0.3s ease;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            background: transparent;
+            cursor: pointer;
+            box-shadow: inset 0 0 20px rgba(0, 240, 255, 0);
+        }
+
+        .cta:hover {
+            box-shadow: inset 0 0 20px rgba(0, 240, 255, 0.2), 0 0 20px rgba(0, 240, 255, 0.5);
+            color: #0a0e27;
+            background: var(--neon-cyan);
+        }
+
+        @keyframes fadeInScan {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scaleY(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scaleY(1);
+            }
+        }
+
+        /* Section */
+        .section {
+            padding: 8rem 4rem;
+            border-top: 1px solid var(--grid-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(0deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+
+        .section h2 {
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .box {
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 2rem;
+            background: rgba(0, 240, 255, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .box:hover {
+            border-color: var(--neon-cyan);
+            background: rgba(0, 240, 255, 0.1);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+        }
+
+        .box:hover::before {
+            opacity: 1;
+        }
+
+        .box h3 {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--neon-pink);
+        }
+
+        .box p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .feature {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin: 3rem 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .feature-image {
+            aspect-ratio: 1;
+            background-image: linear-gradient(rgba(10,14,39,.16),rgba(10,14,39,.16)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=88');
+            background-size: cover;
+            background-position: center;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--neon-purple);
+            box-shadow: inset 0 0 40px rgba(0, 240, 255, 0.1);
+        }
+
+        .feature-text h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: var(--neon-cyan);
+        }
+
+        .feature-text p {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1) 0%, rgba(255, 0, 110, 0.05) 100%);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--neon-purple);
+        }
+
+        /* Call to action */
+        .cta-section {
+            padding: 8rem 4rem;
+            background: 
+                linear-gradient(0deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(135deg, rgba(0, 240, 255, 0.05) 0%, rgba(255, 0, 110, 0.05) 100%);
+            background-size: 50px 50px, 50px 50px, 100% 100%;
+            border-top: 1px solid rgba(0, 240, 255, 0.2);
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section {
+                padding: 4rem 2rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .cta {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-back">
+        <a href="index.html#concepts">← CATALOG</a>
+        <a href="https://omoro-liart.vercel.app/" style="margin-left:1rem">OFFICIAL OMORO WEB ↗</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>FUTURISM</h1>
+            <p>Dark. Interactive. Immersive. Where digital experiences feel cutting-edge and unforgettable.</p>
+            <a href="https://omoro-liart.vercel.app/contact" class="cta">Request A Concept</a>
+            <p style="margin-top:1.5rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase">Fictional concept project — not commissioned client work</p>
+        </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="section">
+        <h2>Dark Elegance</h2>
+        <div class="feature">
+            <div class="feature-image" aria-label="Digital technology editorial photography"></div>
+            <div class="feature-text">
+                <h3>Neon Precision</h3>
+                <p>Monospace typography, neon accents on dark backgrounds, and sophisticated digital aesthetic. Every character serves a purpose in a system designed for the future.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Color & Aesthetic -->
+    <section class="section">
+        <h2>Neon & Chrome</h2>
+        <div class="grid">
+            <div class="box">
+                <h3>Color System</h3>
+                <p>Deep blacks, dark navies, neon cyan, hot pink, and electric purple. High contrast creates intensity and digital energy.</p>
+            </div>
+            <div class="box">
+                <h3>Digital Vision</h3>
+                <p>Grid systems, geometric elements, animated backgrounds, and immersive experiences. Technology as aesthetics.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section">
+        <h2>Key Characteristics</h2>
+        <div class="grid">
+            <div class="box">
+                <h3>Grid Foundation</h3>
+                <p>Visible or subtle grids create order and structure. Mathematical precision feels futuristic and controlled.</p>
+            </div>
+            <div class="box">
+                <h3>Immersive Imagery</h3>
+                <p>Abstract visuals, digital art, 3D renderings, and cutting-edge visual effects. Technology-inspired aesthetics.</p>
+            </div>
+            <div class="box">
+                <h3>Interactive Depth</h3>
+                <p>Parallax effects, animated backgrounds, hover states, and responsive interactions. Users feel immersed and engaged.</p>
+            </div>
+            <div class="box">
+                <h3>Tech-Forward Copy</h3>
+                <p>Direct, authoritative, and future-focused language. Copy that inspires and communicates vision.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section">
+        <h2>Visual System</h2>
+        <div class="gallery">
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=88')">Neon Palettes</div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=88')">Grid Systems</div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=900&q=88')">Interactions</div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=88')">Immersion</div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2>Digital. Dark. Unforgettable.</h2>
+        <p>Ideal for tech startups, digital products, innovative companies, and brands pushing boundaries.</p>
+        <div class="cta-buttons">
+            <a href="https://omoro-liart.vercel.app/contact" class="cta">START PROJECT</a>
+            <a href="index.html#concepts" class="cta" style="color: #0a0e27; background: var(--neon-cyan);">EXPLORE OTHER CONCEPTS</a>
+        </div>
+    </section>
+</body>
+</html>
