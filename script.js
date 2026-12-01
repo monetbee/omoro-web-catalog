@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupFormValidation();
     setupScrollAnimations();
     setupSmoothScroll();
+    setupSurpriseInteractions();
 });
 
 function setupLanguageToggle() {
@@ -27,6 +28,252 @@ function getJapaneseText(path) {
     const text = path.split('.').reduce((value, key) => value && value[key], japaneseContent);
     if (typeof text !== 'string') throw new Error(`Missing Japanese content: ${path}`);
     return text;
+}
+
+function setupSurpriseInteractions() {
+    document.querySelectorAll('[data-reveal-hotspot]').forEach(button => {
+        button.addEventListener('click', () => {
+            const revealed = button.classList.toggle('is-revealed');
+            button.setAttribute('aria-pressed', String(revealed));
+        });
+    });
+
+    const trigger = document.querySelector('[data-surprise="tetris"]');
+    const dialog = document.getElementById('tetrisDialog');
+    const canvas = document.getElementById('tetrisBoard');
+    const status = document.getElementById('tetrisStatus');
+    const scoreOutput = document.getElementById('tetrisScore');
+    const linesOutput = document.getElementById('tetrisLines');
+    const restartButton = document.querySelector('[data-game-restart]');
+    const closeButton = document.querySelector('[data-close-game]');
+
+    if (!trigger || !dialog || !canvas || !status || !scoreOutput || !linesOutput || !restartButton || !closeButton) return;
+
+    const context = canvas.getContext('2d');
+    if (!context) {
+        status.textContent = currentLang === 'jp' ? 'このブラウザーではプレイできません。' : 'Canvas is unavailable in this browser.';
+        status.classList.add('is-visible');
+        restartButton.disabled = true;
+        return;
+    }
+
+    const columns = 10;
+    const rows = 18;
+    const cellSize = 20;
+    const shapes = {
+        I: [[1, 1, 1, 1]],
+        O: [[1, 1], [1, 1]],
+        T: [[0, 1, 0], [1, 1, 1]],
+        S: [[0, 1, 1], [1, 1, 0]],
+        Z: [[1, 1, 0], [0, 1, 1]],
+        J: [[1, 0, 0], [1, 1, 1]],
+        L: [[0, 0, 1], [1, 1, 1]]
+    };
+    let board;
+    let piece;
+    let pieceBag = [];
+    let score = 0;
+    let clearedLines = 0;
+    let timer;
+    let gameOver = false;
+
+    function updateStats() {
+        scoreOutput.textContent = String(score).padStart(4, '0');
+        linesOutput.textContent = String(clearedLines).padStart(2, '0');
+    }
+
+    function drawBlock(x, y, color, inset) {
+        context.fillStyle = color;
+        context.fillRect(
+            x * cellSize + inset,
+            y * cellSize + inset,
+            cellSize - inset * 2,
+            cellSize - inset * 2
+        );
+    }
+
+    function drawBoard() {
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.fillStyle = '#fafafa';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+
+        context.strokeStyle = 'rgba(0, 0, 0, 0.07)';
+        context.lineWidth = 1;
+        for (let x = 0; x <= columns; x += 1) {
+            context.beginPath();
+            context.moveTo(x * cellSize + 0.5, 0);
+            context.lineTo(x * cellSize + 0.5, canvas.height);
+            context.stroke();
+        }
+        for (let y = 0; y <= rows; y += 1) {
+            context.beginPath();
+            context.moveTo(0, y * cellSize + 0.5);
+            context.lineTo(canvas.width, y * cellSize + 0.5);
+            context.stroke();
+        }
+
+        board.forEach((row, y) => row.forEach((occupied, x) => {
+            if (occupied) drawBlock(x, y, '#111111', 1.5);
+        }));
+
+        if (!piece) return;
+        let ghostY = piece.y;
+        while (!collides(piece.shape, piece.x, ghostY + 1)) ghostY += 1;
+        piece.shape.forEach((row, y) => row.forEach((occupied, x) => {
+            if (!occupied) return;
+            if (ghostY !== piece.y) drawBlock(piece.x + x, ghostY + y, 'rgba(0, 0, 0, 0.12)', 2);
+            drawBlock(piece.x + x, piece.y + y, '#ff006e', 1.5);
+        }));
+    }
+
+    function collides(shape, x, y) {
+        return shape.some((row, shapeY) => row.some((occupied, shapeX) => {
+            if (!occupied) return false;
+            const boardX = x + shapeX;
+            const boardY = y + shapeY;
+            return boardX < 0 || boardX >= columns || boardY >= rows ||
+                (boardY >= 0 && board[boardY][boardX]);
+        }));
+    }
+
+    function endGame() {
+        gameOver = true;
+        clearInterval(timer);
+        timer = undefined;
+        status.classList.add('is-visible');
+    }
+
+    function drawNextPiece() {
+        if (pieceBag.length === 0) {
+            pieceBag = Object.keys(shapes);
+            for (let index = pieceBag.length - 1; index > 0; index -= 1) {
+                const randomIndex = Math.floor(Math.random() * (index + 1));
+                [pieceBag[index], pieceBag[randomIndex]] = [pieceBag[randomIndex], pieceBag[index]];
+            }
+        }
+
+        const type = pieceBag.pop();
+        const shape = shapes[type].map(row => [...row]);
+        piece = {
+            shape,
+            x: Math.floor((columns - shape[0].length) / 2),
+            y: 0
+        };
+        if (collides(piece.shape, piece.x, piece.y)) endGame();
+    }
+
+    function clearFullLines() {
+        const remainingRows = board.filter(row => row.some(cell => !cell));
+        const count = rows - remainingRows.length;
+        if (!count) return;
+        board = Array.from({ length: count }, () => Array(columns).fill(0)).concat(remainingRows);
+        clearedLines += count;
+        score += [0, 100, 300, 500, 800][count] || count * 200;
+        updateStats();
+    }
+
+    function lockPiece() {
+        piece.shape.forEach((row, y) => row.forEach((occupied, x) => {
+            if (occupied && piece.y + y >= 0) board[piece.y + y][piece.x + x] = 1;
+        }));
+        clearFullLines();
+        drawNextPiece();
+        drawBoard();
+    }
+
+    function dropOne(addPoint) {
+        if (!piece || gameOver) return;
+        if (!collides(piece.shape, piece.x, piece.y + 1)) {
+            piece.y += 1;
+            if (addPoint) {
+                score += 1;
+                updateStats();
+            }
+        } else {
+            lockPiece();
+            return;
+        }
+        drawBoard();
+    }
+
+    function performAction(action) {
+        if (!dialog.open || gameOver || !piece) return;
+        if (action === 'left' || action === 'right') {
+            const offset = action === 'left' ? -1 : 1;
+            if (!collides(piece.shape, piece.x + offset, piece.y)) piece.x += offset;
+        } else if (action === 'rotate') {
+            const rotated = piece.shape[0].map((_, index) => piece.shape.map(row => row[index]).reverse());
+            if (!collides(rotated, piece.x, piece.y)) piece.shape = rotated;
+        } else if (action === 'down') {
+            dropOne(true);
+            return;
+        } else if (action === 'hardDrop') {
+            let distance = 0;
+            while (!collides(piece.shape, piece.x, piece.y + 1)) {
+                piece.y += 1;
+                distance += 1;
+            }
+            score += distance * 2;
+            updateStats();
+            lockPiece();
+            return;
+        }
+        drawBoard();
+    }
+
+    function startGame() {
+        clearInterval(timer);
+        board = Array.from({ length: rows }, () => Array(columns).fill(0));
+        pieceBag = [];
+        score = 0;
+        clearedLines = 0;
+        gameOver = false;
+        status.classList.remove('is-visible');
+        updateStats();
+        drawNextPiece();
+        drawBoard();
+        if (!gameOver) timer = setInterval(() => dropOne(false), 700);
+    }
+
+    function handleKeydown(event) {
+        if (!dialog.open) return;
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            dialog.close();
+            return;
+        }
+        if ((event.key === ' ' || event.key === 'Spacebar') && event.target instanceof HTMLButtonElement) return;
+        const actions = {
+            ArrowLeft: 'left',
+            ArrowRight: 'right',
+            ArrowUp: 'rotate',
+            ArrowDown: 'down',
+            ' ': 'hardDrop',
+            Spacebar: 'hardDrop'
+        };
+        const action = actions[event.key];
+        if (!action) return;
+        event.preventDefault();
+        performAction(action);
+    }
+
+    trigger.addEventListener('click', () => {
+        if (!dialog.open) dialog.showModal();
+        startGame();
+    });
+    closeButton.addEventListener('click', () => dialog.close());
+    restartButton.addEventListener('click', startGame);
+    dialog.addEventListener('close', () => {
+        clearInterval(timer);
+        timer = undefined;
+    });
+    dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+    });
+    document.addEventListener('keydown', handleKeydown);
+    dialog.querySelectorAll('[data-game-action]').forEach(button => {
+        button.addEventListener('click', () => performAction(button.dataset.gameAction));
+    });
 }
 
 function loadJapaneseContent() {

@@ -159,5 +159,26 @@
     "contact": "Contact",
     "officialWebsite": "Official Website ↗",
     "languageToggleLabel": "表示言語を切り替える"
+  },
+  "surprises": {
+    "playTetris": "隠しテトリスをプレイ",
+    "revealEye": "隠れた目をのぞく",
+    "revealShape": "隠れた図形を表示",
+    "eyebrow": "OFF GRID / SIDE QUEST",
+    "title": "OFF GRID",
+    "subtitle": "あいだの時間に、小さなゲームを。",
+    "closeLabel": "ミニゲームを閉じる",
+    "boardLabel": "ミニテトリスのゲーム盤",
+    "score": "SCORE",
+    "lines": "LINES",
+    "restart": "NEW RUN",
+    "instructions": "← → 移動 · ↑ 回転 · ↓ 落下 · SPACE 一気に落とす",
+    "controlsLabel": "テトリスの操作",
+    "moveLeft": "ブロックを左へ",
+    "moveRight": "ブロックを右へ",
+    "rotate": "ブロックを回転",
+    "drop": "ブロックを落とす",
+    "hardDrop": "ブロックを一気に落とす",
+    "gameOver": "RUN OVER"
   }
 }

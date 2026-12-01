@@ -258,6 +258,383 @@ section {
     }
 }
 
+.hero-container {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hero-container > * {
+    pointer-events: auto;
+}
+
+.hero-surprises {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.surprise-trigger {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    padding: 0;
+    border: 0;
+    color: var(--black);
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.surprise-trigger--game {
+    top: 19%;
+    right: clamp(2.5rem, 7vw, 7rem);
+}
+
+.surprise-trigger--eye {
+    top: 54%;
+    right: clamp(1.5rem, 4vw, 4rem);
+}
+
+.surprise-trigger--cube {
+    right: clamp(8rem, 18vw, 16rem);
+    bottom: 8%;
+}
+
+.surprise-tear {
+    position: absolute;
+    inset: 20% 9%;
+    background: var(--white);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+    clip-path: polygon(0 44%, 25% 36%, 43% 53%, 63% 31%, 100% 46%, 100% 57%, 64% 51%, 44% 70%, 25% 54%, 0 60%);
+    transform: rotate(-12deg) scaleX(0.7);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+}
+
+.surprise-trigger:hover .surprise-tear,
+.surprise-trigger:focus-visible .surprise-tear,
+.surprise-trigger.is-revealed .surprise-tear {
+    box-shadow: 0 4px 9px rgba(0, 0, 0, 0.18);
+    transform: rotate(-12deg) scaleX(1.12) translateY(-2px);
+}
+
+.tetris-fragment {
+    position: relative;
+    width: 30px;
+    height: 27px;
+    transform: translateY(-2px) rotate(-8deg);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tetris-fragment i {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--black);
+}
+
+.tetris-fragment i:nth-child(1) { top: 3px; left: 8px; }
+.tetris-fragment i:nth-child(2) { top: 3px; left: 16px; }
+.tetris-fragment i:nth-child(3) { top: 11px; left: 16px; background: var(--accent); }
+.tetris-fragment i:nth-child(4) { top: 19px; left: 16px; }
+
+.surprise-trigger--game:hover .tetris-fragment,
+.surprise-trigger--game:focus-visible .tetris-fragment {
+    transform: translateY(-6px) rotate(-15deg);
+}
+
+.surprise-eye,
+.surprise-cube {
+    position: relative;
+    width: 42px;
+    overflow: visible;
+    clip-path: inset(43% 0);
+    opacity: 0.6;
+    transform: translateY(4px) scale(0.86);
+    transition: clip-path 0.4s ease, opacity 0.4s ease, transform 0.4s ease;
+}
+
+.surprise-eye path,
+.surprise-cube path {
+    fill: var(--white);
+    stroke: var(--black);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.surprise-eye circle {
+    fill: var(--white);
+    stroke: var(--black);
+    stroke-width: 2;
+}
+
+.surprise-eye .surprise-eye-pupil {
+    fill: var(--accent);
+    stroke: none;
+}
+
+.surprise-cube path + path {
+    fill: none;
+}
+
+.surprise-trigger--eye:hover .surprise-eye,
+.surprise-trigger--eye:focus-visible .surprise-eye,
+.surprise-trigger--eye.is-revealed .surprise-eye,
+.surprise-trigger--cube:hover .surprise-cube,
+.surprise-trigger--cube:focus-visible .surprise-cube,
+.surprise-trigger--cube.is-revealed .surprise-cube {
+    clip-path: inset(0);
+    opacity: 1;
+    transform: translateY(-3px) scale(1);
+}
+
+.surprise-caption {
+    position: absolute;
+    top: calc(100% - 0.4rem);
+    left: 50%;
+    color: var(--black);
+    font-size: 0.55rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, 4px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.surprise-trigger:hover .surprise-caption,
+.surprise-trigger:focus-visible .surprise-caption,
+.surprise-trigger.is-revealed .surprise-caption {
+    opacity: 0.7;
+    transform: translate(-50%, 0);
+}
+
+.surprise-trigger:focus-visible,
+.surprise-dialog button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.surprise-dialog {
+    width: min(620px, calc(100vw - 2rem));
+    max-height: min(90vh, 760px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    color: var(--black);
+    background: var(--white);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+}
+
+.surprise-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.66);
+    backdrop-filter: blur(4px);
+}
+
+.surprise-dialog__inner {
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+}
+
+.surprise-dialog__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.surprise-dialog__eyebrow {
+    margin-bottom: 0.55rem;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    opacity: 0.55;
+}
+
+.surprise-dialog__header h2 {
+    font-size: clamp(1.7rem, 5vw, 2.4rem);
+}
+
+.surprise-dialog__close {
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--black);
+    background: transparent;
+    color: var(--black);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.surprise-dialog__close:hover {
+    color: var(--white);
+    background: var(--black);
+}
+
+.surprise-dialog__subtitle {
+    margin: 0.65rem 0 1.5rem;
+    font-size: 0.9rem;
+    opacity: 0.65;
+}
+
+.tetris-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+    gap: clamp(1.25rem, 4vw, 2rem);
+    align-items: start;
+}
+
+.tetris-board-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.tetris-board {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--gray-medium);
+    background: #fafafa;
+}
+
+.tetris-status {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: none;
+    padding: 0.45rem 0.7rem;
+    color: var(--white);
+    background: var(--black);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+}
+
+.tetris-status.is-visible {
+    display: block;
+}
+
+.tetris-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.tetris-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--gray-medium);
+    border-bottom: 1px solid var(--gray-medium);
+}
+
+.tetris-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.7rem 0.45rem;
+}
+
+.tetris-stat + .tetris-stat {
+    border-left: 1px solid var(--gray-medium);
+}
+
+.tetris-stat span {
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    opacity: 0.55;
+}
+
+.tetris-stat strong {
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+}
+
+.tetris-restart {
+    min-height: 2.7rem;
+    border: 1px solid var(--black);
+    color: var(--white);
+    background: var(--black);
+    font: inherit;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    cursor: pointer;
+    transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.tetris-restart:hover {
+    color: var(--black);
+    background: var(--white);
+}
+
+.tetris-instructions {
+    font-size: 0.62rem;
+    line-height: 1.8;
+    opacity: 0.58;
+}
+
+.tetris-touch-controls {
+    display: grid;
+    grid-template-columns: repeat(3, 2.6rem);
+    gap: 0.4rem;
+    justify-content: start;
+}
+
+.tetris-touch-controls button {
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 1px solid var(--gray-medium);
+    color: var(--black);
+    background: var(--white);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: color var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.tetris-touch-controls button:hover {
+    border-color: var(--black);
+    color: var(--white);
+    background: var(--black);
+}
+
+@media (max-width: 1024px) {
+    .surprise-trigger--eye,
+    .surprise-trigger--cube {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .surprise-trigger--game {
+        top: 7rem;
+        right: 1rem;
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+
+    .tetris-layout {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+    }
+
+    .tetris-board-wrap {
+        width: min(100%, 160px);
+    }
+
+    .tetris-aside {
+        width: 100%;
+    }
+}
+
 @keyframes fadeInUp {
     from {
         opacity: 0;

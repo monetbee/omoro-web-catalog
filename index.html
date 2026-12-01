@@ -34,6 +34,30 @@
 
     <!-- Hero Section -->
     <section class="hero">
+        <div class="hero-surprises">
+            <button class="surprise-trigger surprise-trigger--game" type="button" data-surprise="tetris" aria-haspopup="dialog" aria-controls="tetrisDialog" aria-label="Play the hidden Tetris game" data-i18n-aria-label="surprises.playTetris" data-original-aria-label="Play the hidden Tetris game">
+                <span class="surprise-tear" aria-hidden="true"></span>
+                <span class="tetris-fragment" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="surprise-caption" aria-hidden="true">PLAY / 001</span>
+            </button>
+            <button class="surprise-trigger surprise-trigger--eye" type="button" data-reveal-hotspot aria-pressed="false" aria-label="Reveal the watchful eye" data-i18n-aria-label="surprises.revealEye" data-original-aria-label="Reveal the watchful eye">
+                <span class="surprise-tear" aria-hidden="true"></span>
+                <svg class="surprise-eye" viewBox="0 0 68 44" aria-hidden="true">
+                    <path d="M4 22C12 10 22 4 34 4s22 6 30 18c-8 12-18 18-30 18S12 34 4 22Z" />
+                    <circle cx="34" cy="22" r="8" />
+                    <circle class="surprise-eye-pupil" cx="34" cy="22" r="3" />
+                </svg>
+                <span class="surprise-caption" aria-hidden="true">STILL HERE</span>
+            </button>
+            <button class="surprise-trigger surprise-trigger--cube" type="button" data-reveal-hotspot aria-pressed="false" aria-label="Reveal the hidden shape study" data-i18n-aria-label="surprises.revealShape" data-original-aria-label="Reveal the hidden shape study">
+                <span class="surprise-tear" aria-hidden="true"></span>
+                <svg class="surprise-cube" viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="m24 4 17 10v20L24 44 7 34V14L24 4Z" />
+                    <path d="m7 14 17 10 17-10M24 24v20" />
+                </svg>
+                <span class="surprise-caption" aria-hidden="true">FORM / 002</span>
+            </button>
+        </div>
         <div class="container hero-container">
             <div class="hero-label label" data-en="INDEPENDENT CREATIVE WEB STUDIO — JAPAN" data-i18n="hero.label">INDEPENDENT CREATIVE WEB STUDIO — JAPAN</div>
             <h1 class="hero-headline" data-en="THE INTERNET<br>DOESN'T HAVE<br>TO BE BORING." data-i18n="hero.headline">THE INTERNET<br>DOESN'T HAVE<br>TO BE BORING.</h1>
@@ -44,6 +68,47 @@
             </div>
         </div>
     </section>
+
+    <dialog class="surprise-dialog" id="tetrisDialog" aria-labelledby="tetrisTitle" aria-describedby="tetrisSubtitle">
+        <div class="surprise-dialog__inner">
+            <div class="surprise-dialog__header">
+                <div>
+                    <p class="surprise-dialog__eyebrow" data-en="OFF GRID / SIDE QUEST" data-i18n="surprises.eyebrow">OFF GRID / SIDE QUEST</p>
+                    <h2 id="tetrisTitle" data-en="OFF GRID" data-i18n="surprises.title">OFF GRID</h2>
+                </div>
+                <button class="surprise-dialog__close" type="button" data-close-game aria-label="Close mini game" data-i18n-aria-label="surprises.closeLabel" data-original-aria-label="Close mini game">×</button>
+            </div>
+            <p class="surprise-dialog__subtitle" id="tetrisSubtitle" data-en="A little game for the in-between." data-i18n="surprises.subtitle">A little game for the in-between.</p>
+            <div class="tetris-layout">
+                <div class="tetris-board-wrap">
+                    <canvas class="tetris-board" id="tetrisBoard" width="200" height="360" aria-label="Mini Tetris game board" data-i18n-aria-label="surprises.boardLabel" data-original-aria-label="Mini Tetris game board"></canvas>
+                    <p class="tetris-status" id="tetrisStatus" data-en="RUN OVER" data-i18n="surprises.gameOver" aria-live="polite" aria-atomic="true"></p>
+                </div>
+                <div class="tetris-aside">
+                    <div class="tetris-stats">
+                        <div class="tetris-stat">
+                            <span data-en="SCORE" data-i18n="surprises.score">SCORE</span>
+                            <strong id="tetrisScore">0000</strong>
+                        </div>
+                        <div class="tetris-stat">
+                            <span data-en="LINES" data-i18n="surprises.lines">LINES</span>
+                            <strong id="tetrisLines">00</strong>
+                        </div>
+                    </div>
+                    <button class="tetris-restart" type="button" data-game-restart data-en="NEW RUN" data-i18n="surprises.restart">NEW RUN</button>
+                    <p class="tetris-instructions" data-en="← → MOVE &nbsp;·&nbsp; ↑ ROTATE &nbsp;·&nbsp; ↓ DROP &nbsp;·&nbsp; SPACE HARD DROP" data-i18n="surprises.instructions">← → MOVE · ↑ ROTATE · ↓ DROP · SPACE HARD DROP</p>
+                    <div class="tetris-touch-controls" role="group" aria-label="Tetris controls" data-i18n-aria-label="surprises.controlsLabel" data-original-aria-label="Tetris controls">
+                        <button type="button" data-game-action="left" aria-label="Move left" data-i18n-aria-label="surprises.moveLeft" data-original-aria-label="Move left">←</button>
+                        <button type="button" data-game-action="rotate" aria-label="Rotate piece" data-i18n-aria-label="surprises.rotate" data-original-aria-label="Rotate piece">↻</button>
+                        <button type="button" data-game-action="right" aria-label="Move right" data-i18n-aria-label="surprises.moveRight" data-original-aria-label="Move right">→</button>
+                        <span aria-hidden="true"></span>
+                        <button type="button" data-game-action="down" aria-label="Drop piece" data-i18n-aria-label="surprises.drop" data-original-aria-label="Drop piece">↓</button>
+                        <button type="button" data-game-action="hardDrop" aria-label="Drop piece to the bottom" data-i18n-aria-label="surprises.hardDrop" data-original-aria-label="Drop piece to the bottom">↧</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </dialog>
 
     <!-- Intro Section -->
     <section class="intro">
