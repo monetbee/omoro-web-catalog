@@ -1,9 +1,12 @@
 // Language switching functionality
-let currentLang = localStorage.getItem('omoroLang') || 'en';
+let currentLang = 'en';
+let requestedLang = localStorage.getItem('omoroLang') === 'jp' ? 'jp' : 'en';
+let japaneseContent;
+let japaneseContentRequest;
 
 // Set initial language on page load
 document.addEventListener('DOMContentLoaded', () => {
-    setLanguage(currentLang);
+    setLanguage(requestedLang);
     setupLanguageToggle();
     setupFormValidation();
     setupScrollAnimations();
@@ -14,33 +17,82 @@ function setupLanguageToggle() {
     const langToggle = document.getElementById('langToggle');
     if (langToggle) {
         langToggle.addEventListener('click', () => {
-            currentLang = currentLang === 'en' ? 'jp' : 'en';
-            localStorage.setItem('omoroLang', currentLang);
-            setLanguage(currentLang);
+            requestedLang = requestedLang === 'en' ? 'jp' : 'en';
+            setLanguage(requestedLang);
         });
     }
 }
 
-function setLanguage(lang) {
-    // Update all elements with data-en and data-jp attributes
-    document.querySelectorAll('[data-en][data-jp]').forEach(el => {
-        const text = lang === 'en' ? el.dataset.en : el.dataset.jp;
-        
-        // Handle different element types
-        if (el.tagName === 'INPUT') {
-            el.placeholder = text;
-        } else if (el.tagName === 'OPTION') {
-            el.textContent = text;
-        } else if (el.tagName === 'TEXTAREA') {
-            el.placeholder = text;
+function getJapaneseText(path) {
+    const text = path.split('.').reduce((value, key) => value && value[key], japaneseContent);
+    if (typeof text !== 'string') throw new Error(`Missing Japanese content: ${path}`);
+    return text;
+}
+
+function loadJapaneseContent() {
+    if (!japaneseContentRequest) {
+        japaneseContentRequest = fetch('content/ja.json').then(response => {
+            if (!response.ok) throw new Error(`Japanese content request failed: ${response.status}`);
+            return response.json();
+        }).then(content => {
+            japaneseContent = content;
+            document.querySelectorAll('[data-i18n], [data-i18n-placeholder], [data-i18n-title], [data-i18n-aria-label], [data-i18n-content]').forEach(el => {
+                ['i18n', 'i18nPlaceholder', 'i18nTitle', 'i18nAriaLabel', 'i18nContent'].forEach(key => {
+                    if (el.dataset[key]) getJapaneseText(el.dataset[key]);
+                });
+            });
+            [
+                'validation.requiredFields', 'validation.invalidEmail', 'submissionMessage', 'emailSubjectPrefix',
+                'emailLabels.name', 'emailLabels.email', 'emailLabels.projectType', 'emailLabels.complimentary',
+                'emailLabels.yes', 'emailLabels.no', 'emailLabels.message'
+            ].forEach(key => getJapaneseText(`contact.form.${key}`));
+        }).catch(error => {
+            japaneseContentRequest = undefined;
+            throw error;
+        });
+    }
+    return japaneseContentRequest;
+}
+
+async function setLanguage(lang) {
+    if (lang === 'jp') {
+        try {
+            await loadJapaneseContent();
+        } catch (error) {
+            if (requestedLang === lang) {
+                requestedLang = currentLang;
+                console.error('Unable to load Japanese content:', error);
+                alert('Unable to load Japanese content. Please check content/ja.json and try again.');
+            }
+            return;
+        }
+    }
+    if (requestedLang !== lang) return;
+
+    document.querySelectorAll('[data-en][data-i18n]').forEach(el => {
+        if (lang === 'en') {
+            if (el.tagName === 'OPTION') el.textContent = el.dataset.en;
+            else el.innerHTML = el.dataset.en;
         } else {
-            el.innerHTML = text;
+            const lines = getJapaneseText(el.dataset.i18n).split('\n');
+            el.replaceChildren();
+            lines.forEach((line, index) => {
+                if (index) el.appendChild(document.createElement('br'));
+                el.appendChild(document.createTextNode(line));
+            });
         }
     });
 
-    document.querySelectorAll('[data-placeholder-en][data-placeholder-jp]').forEach(el => {
-        el.setAttribute('placeholder', lang === 'en' ? el.dataset.placeholderEn : el.dataset.placeholderJp);
+    document.querySelectorAll('[data-placeholder-en][data-i18n-placeholder]').forEach(el => {
+        el.placeholder = lang === 'en' ? el.dataset.placeholderEn : getJapaneseText(el.dataset.i18nPlaceholder);
     });
+    [['title', 'i18nTitle', 'originalTitle'], ['aria-label', 'i18nAriaLabel', 'originalAriaLabel'], ['content', 'i18nContent', 'originalContent']].forEach(([attribute, key, original]) => {
+        document.querySelectorAll(`[data-${attribute === 'aria-label' ? 'i18n-aria-label' : `i18n-${attribute}`}]`).forEach(el => {
+            el.setAttribute(attribute, lang === 'en' ? el.dataset[original] : getJapaneseText(el.dataset[key]));
+        });
+    });
+    currentLang = lang;
+    localStorage.setItem('omoroLang', lang);
 
     // Update language toggle button
     const langToggle = document.getElementById('langToggle');
@@ -72,14 +124,14 @@ function setupFormValidation() {
 
         // Validate required fields
         if (!formData.name || !formData.email || !formData.projectType || !formData.message) {
-            alert(currentLang === 'en' ? 'Please fill in all fields.' : 'すべてのフィールドに入力してください。');
+            alert(currentLang === 'en' ? 'Please fill in all fields.' : getJapaneseText('contact.form.validation.requiredFields'));
             return;
         }
 
         // Validate email format
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailRegex.test(formData.email)) {
-            alert(currentLang === 'en' ? 'Please enter a valid email address.' : '有効なメールアドレスを入力してください。');
+            alert(currentLang === 'en' ? 'Please enter a valid email address.' : getJapaneseText('contact.form.validation.invalidEmail'));
             return;
         }
 
@@ -89,18 +141,18 @@ function setupFormValidation() {
         // Create mailto link with form data
         const subject = currentLang === 'en' 
             ? `OMORO WEB Project Inquiry - ${formData.projectType}`
-            : `OMORO WEB プロジェクトお問い合わせ - ${formData.projectType}`;
+            : `${getJapaneseText('contact.form.emailSubjectPrefix')}${formData.projectType}`;
         
         const body = currentLang === 'en'
             ? `Name: ${formData.name}\nEmail: ${formData.email}\nProject Type: ${formData.projectType}\nComplementary Concept: ${formData.complimentary ? 'Yes' : 'No'}\n\nMessage:\n${formData.message}`
-            : `お名前: ${formData.name}\nメール: ${formData.email}\nプロジェクトタイプ: ${formData.projectType}\n無料コンセプト提案に興味あり: ${formData.complimentary ? 'はい' : 'いいえ'}\n\nメッセージ:\n${formData.message}`;
+            : `${getJapaneseText('contact.form.emailLabels.name')}: ${formData.name}\n${getJapaneseText('contact.form.emailLabels.email')}: ${formData.email}\n${getJapaneseText('contact.form.emailLabels.projectType')}: ${formData.projectType}\n${getJapaneseText('contact.form.emailLabels.complimentary')}: ${getJapaneseText(`contact.form.emailLabels.${formData.complimentary ? 'yes' : 'no'}`)}\n\n${getJapaneseText('contact.form.emailLabels.message')}:\n${formData.message}`;
 
         const mailtoLink = `mailto:omoro.group@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
         // Fallback: show success message and reset form
         alert(currentLang === 'en' 
             ? 'Thank you for your inquiry! We will be in touch shortly.' 
-            : 'お問い合わせありがとうございます。すぐにご連絡いたします。');
+            : getJapaneseText('contact.form.submissionMessage'));
         
         // Open mailto client
         window.location.href = mailtoLink;
