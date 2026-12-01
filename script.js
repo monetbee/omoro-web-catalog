@@ -31,7 +31,7 @@ function getJapaneseText(path) {
 
 function loadJapaneseContent() {
     if (!japaneseContentRequest) {
-        japaneseContentRequest = fetch('content/ja.json').then(response => {
+        japaneseContentRequest = fetch('content/ja.json', { cache: 'no-cache' }).then(response => {
             if (!response.ok) throw new Error(`Japanese content request failed: ${response.status}`);
             return response.json();
         }).then(content => {
