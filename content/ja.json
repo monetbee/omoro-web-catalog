@@ -1,162 +1,163 @@
+
 {
   "hero": {
-    "label": "独立したクリエイティブウェブスタジオ — 日本",
+    "label": "日本発の独立系クリエイティブWebスタジオ",
     "headline": "Webサイトは\nおもろくて\nいい",
-    "subheadline": "個性的なウェブサイトを、記憶に残るブランドのために設計します。",
-    "viewConceptsButton": "コンセプトを見る",
-    "requestConceptButton": "コンセプトをリクエスト"
+    "subheadline": "ありきたりじゃ、つまらない。私たちは、記憶に残るWebサイトをつくります。",
+    "viewConceptsButton": "デザインを見る",
+    "requestConceptButton": "無料デザイン提案"
   },
   "introduction": {
-    "heading": "大胆で、芸術的で、印象的",
-    "description": "OMORO WEBは、テンプレートを超えた大胆で芸術的でインタラクティブなウェブサイトを専門とする独立した創作スタジオです。個性的でありたいブランド、企業、eコマースビジネスのためのデジタル体験を構築します。"
+    "heading": "ありきたりじゃ、つまらない。",
+    "description": "Webサイトは、ただ情報を伝えるためのものではない。ブランドの個性を表現し、人の心を動かすもの。OMORO WEBは、デザインとテクノロジーを掛け合わせ、既存の枠にとらわれないデジタル体験をつくるクリエイティブスタジオです。"
   },
   "concepts": {
-    "heading": "セレクトコンセプト",
-    "description": "特徴的なデジタル体験のための6つのデザイン方向",
-    "fictionalProjectsNotice": "架空のコンセプトプロジェクト — クライアント実績ではありません",
+    "heading": "デザインに、正解はない。",
+    "description": "6つの異なる世界観。あなたのブランドに、新しい可能性を。",
+    "fictionalProjectsNotice": "掲載作品は、デザインの可能性を表現した自主制作コンセプトです。",
     "brutalism": {
-      "title": "ブルータリズム",
-      "style": "大胆なタイポグラフィ、高コントラスト、ファッションフォワード、エッジ",
-      "description": "個性的でありたいブランドのための大胆なウェブサイト。",
-      "suitableFor": "最適: ファッション • ストリートウェア • ユースブランド",
-      "exploreButton": "コンセプトを探索",
-      "previewLabel": "Brutalism Concept Preview"
+      "title": "BRUTALISM",
+      "style": "大胆な文字組み・強烈なコントラスト・反骨精神",
+      "description": "周りに溶け込むより、圧倒的な存在感を。常識にとらわれないブランドのためのデザイン。",
+      "suitableFor": "ファッション / ストリートウェア / カルチャーブランド",
+      "exploreButton": "デザインを体験する",
+      "previewLabel": "ブルータリズムのデザインプレビュー"
     },
     "quietLuxury": {
-      "title": "静かな豪華さ",
-      "style": "ミニマル、エレガント、ベージュ＆アイボリー、洗練された編集",
-      "description": "プレミアムビジュアルストーリーテリングのためのソフトミニマリズム。",
-      "suitableFor": "最適: アーキテクチャ • ジュエリー • プレミアムブランド",
-      "exploreButton": "コンセプトを探索",
-      "previewLabel": "Quiet Luxury Concept Preview"
+      "title": "QUIET LUXURY",
+      "style": "洗練された余白・柔らかな色彩・静かな高級感",
+      "description": "多くを語らず、美しさで伝える。細部に宿る上質さを、デジタルの世界へ。",
+      "suitableFor": "建築 / インテリア / ジュエリー / ラグジュアリーブランド",
+      "exploreButton": "デザインを体験する",
+      "previewLabel": "クワイエットラグジュアリーのデザインプレビュー"
     },
     "popCulture": {
-      "title": "ポップカルチャー",
-      "style": "カラフル、遊び心のある、奇抜な、目を引く",
-      "description": "注意を引き付け、関与させるために構築されたビジュアルシステム。",
-      "suitableFor": "最適: ライフスタイル • 食品 • 美容 • リテール",
-      "exploreButton": "コンセプトを探索",
-      "previewLabel": "Pop Culture Concept Preview"
+      "title": "POP CULTURE",
+      "style": "鮮やかな色彩・大胆な構成・自由な遊び心",
+      "description": "一目で惹きつけ、いつまでも記憶に残る。ブランドの楽しさを、思いきり表現するデザイン。",
+      "suitableFor": "ライフスタイル / 食品 / コスメ / リテール",
+      "exploreButton": "デザインを体験する",
+      "previewLabel": "ポップカルチャーのデザインプレビュー"
     },
     "futurism": {
-      "title": "未来主義",
-      "style": "ダーク、インタラクティブ、クロム、デジタル、イマーシブ",
-      "description": "デジタルファーストなブランドのための次世代体験。",
-      "suitableFor": "最適: テック • スタートアップ • デジタル製品",
-      "exploreButton": "コンセプトを探索",
-      "previewLabel": "Futurism Concept Preview"
+      "title": "FUTURISM",
+      "style": "近未来的・立体的・インタラクティブ",
+      "description": "まだ見たことのない未来を、デザインする。テクノロジーの可能性を、直感的な体験へ。",
+      "suitableFor": "テクノロジー / AI / スタートアップ / デジタルサービス",
+      "exploreButton": "デザインを体験する",
+      "previewLabel": "フューチャリズムのデザインプレビュー"
     },
     "artistic": {
-      "title": "アーティスティック",
-      "style": "実験的、非対称的、概念的、ギャラリーのような",
-      "description": "創造的表現のための既存の枠組みを超えた空間。",
-      "suitableFor": "最適: アーティスト • ギャラリー • クリエイティブスタジオ",
-      "exploreButton": "コンセプトを探索",
-      "previewLabel": "Artistic Concept Preview"
+      "title": "ARTISTIC",
+      "style": "実験的な構成・非対称・コンセプチュアル",
+      "description": "Webサイトそのものを、ひとつの作品に。自由な発想が生み出す、唯一無二の表現。",
+      "suitableFor": "アーティスト / ギャラリー / デザインスタジオ",
+      "exploreButton": "デザインを体験する",
+      "previewLabel": "アーティスティックデザインのプレビュー"
     },
     "cinematic": {
-      "title": "シネマティック",
-      "style": "イマーシブ、雰囲気的、ビジュアルリッチ、フルスクリーン",
-      "description": "注意を引き付けるイマーシブストーリーテリング。",
-      "suitableFor": "最適: ホテル • レストラン • 旅行 • 体験",
-      "exploreButton": "コンセプトを探索",
-      "previewLabel": "Cinematic Concept Preview"
+      "title": "CINEMATIC",
+      "style": "映画的な演出・美しい映像・没入感",
+      "description": "画面の向こうに、ひとつの世界を。訪れる人の感性に響く、物語のあるデザイン。",
+      "suitableFor": "ホテル / レストラン / トラベル / エンターテインメント",
+      "exploreButton": "デザインを体験する",
+      "previewLabel": "シネマティックデザインのプレビュー"
     }
   },
   "services": {
-    "heading": "私たちが作れること",
+    "heading": "私たちにできること。",
     "corporateWebsites": {
-      "title": "企業サイト",
-      "description": "企業や組織のための専門的でユニークなデジタルプレゼンス。"
+      "title": "コーポレートサイト",
+      "description": "企業の理念や価値観を、独自のデザインで表現。信頼と個性を兼ね備えたWebサイトを制作します。"
     },
     "brandWebsites": {
       "title": "ブランドサイト",
-      "description": "ブランドユニークなエッセンスを捉えたカスタムデジタルアイデンティティ。"
+      "description": "ブランドの思想、世界観、ストーリーを、ひとつのデジタル体験に。"
     },
     "landingPages": {
       "title": "ランディングページ",
-      "description": "大胆なデザインの高インパクトなコンバージョン重視の体験。"
+      "description": "第一印象から行動までをデザインする。美しさと成果を追求したランディングページ。"
     },
     "ecommerceWebsites": {
-      "title": "eコマースサイト",
-      "description": "販売とエンゲージメントを促進する美しく機能的なオンラインストア。"
+      "title": "ECサイト",
+      "description": "ただ商品を売るだけではなく、ブランドの世界観ごと楽しめるオンラインストア。"
     },
     "frontendDevelopment": {
       "title": "フロントエンド開発",
-      "description": "スムーズなインタラクションとアニメーションを備えた清潔で最適化されたコード。"
+      "description": "デザインを、滑らかで快適なWeb体験へ。細部の動きや操作性まで丁寧に実装します。"
     },
     "interactiveExperiences": {
-      "title": "インタラクティブ体験",
-      "description": "創造的な境界を押し広げるイマーシブなデジタル環境。"
+      "title": "インタラクティブWeb",
+      "description": "見るだけでは終わらない。触れて、動かして、楽しめる、新しいデジタル体験。"
     }
   },
   "complimentaryOffer": {
-    "label": "スペシャルオファー",
-    "heading": "無料コンセプトをリクエスト",
-    "description": "特定のプロジェクトをお持ちでしたら、コミットメント前にカスタマイズされたデザインコンセプトを作成できます。",
-    "getConceptButton": "コンセプトを取得",
-    "sendInquiryButton": "問い合わせを送信"
+    "label": "COMPLIMENTARY DESIGN",
+    "heading": "まずは、あなたのブランドで。",
+    "description": "言葉だけでは伝わらないものがあるから。正式なご契約の前に、あなたのブランドに合わせたオリジナルのデザインコンセプトを無料で1案ご提案します。対象となるプロジェクトについては、お気軽にご相談ください。",
+    "getConceptButton": "無料デザイン提案を依頼する",
+    "sendInquiryButton": "まずは相談する"
   },
   "contact": {
-    "heading": "何か面白いものを作りましょう。",
+    "heading": "おもろいこと、始めませんか？",
     "form": {
-      "namePlaceholder": "お名前",
+      "namePlaceholder": "お名前・企業名",
       "emailPlaceholder": "メールアドレス",
-      "projectTypePlaceholder": "プロジェクトタイプを選択...",
-      "projectTypeBranding": "ブランディング",
-      "projectTypeEcommerce": "eコマース",
-      "projectTypeCorporate": "企業",
-      "projectTypeExperience": "インタラクティブ体験",
-      "projectTypeOther": "その他",
-      "messagePlaceholder": "プロジェクトについて教えてください",
-      "complimentaryCheckbox": "無料のコンセプト提案に興味があります",
-      "submitButton": "プロジェクトを開始",
+      "projectTypePlaceholder": "ご希望の制作内容",
+      "projectTypeBranding": "ブランドサイト",
+      "projectTypeEcommerce": "ECサイト",
+      "projectTypeCorporate": "コーポレートサイト",
+      "projectTypeExperience": "インタラクティブWeb",
+      "projectTypeOther": "その他・まだ決まっていない",
+      "messagePlaceholder": "あなたのブランドや、実現したいことについてお聞かせください。",
+      "complimentaryCheckbox": "無料デザイン提案を希望する",
+      "submitButton": "プロジェクトについて相談する",
       "validation": {
-        "requiredFields": "すべてのフィールドに入力してください。",
-        "invalidEmail": "有効なメールアドレスを入力してください。"
+        "requiredFields": "必要な項目をご入力ください。",
+        "invalidEmail": "正しいメールアドレスをご入力ください。"
       },
-      "submissionMessage": "お問い合わせありがとうございます。すぐにご連絡いたします。",
-      "emailSubjectPrefix": "OMORO WEB プロジェクトお問い合わせ - ",
+      "submissionMessage": "お問い合わせ内容をメールに作成しました。メールアプリから送信してください。",
+      "emailSubjectPrefix": "OMORO WEB｜制作のご相談 - ",
       "emailLabels": {
-        "name": "お名前",
-        "email": "メール",
-        "projectType": "プロジェクトタイプ",
-        "complimentary": "無料コンセプト提案に興味あり",
-        "yes": "はい",
-        "no": "いいえ",
-        "message": "メッセージ"
+        "name": "お名前・企業名",
+        "email": "メールアドレス",
+        "projectType": "ご希望の制作内容",
+        "complimentary": "無料デザイン提案の希望",
+        "yes": "希望する",
+        "no": "希望しない",
+        "message": "ご相談内容"
       }
     },
-    "emailHeading": "メール",
-    "locationHeading": "所在地",
-    "location": "東京、日本",
-    "followHeading": "フォロー",
+    "emailHeading": "EMAIL",
+    "locationHeading": "BASED IN",
+    "location": "JAPAN",
+    "followHeading": "FOLLOW US",
     "instagram": "Instagram",
     "linkedin": "LinkedIn",
-    "inquiryLink": "Project inquiry form"
+    "inquiryLink": "制作についてのお問い合わせ"
   },
   "footer": {
-    "description": "日本を拠点とする独立したクリエイティブウェブスタジオ。",
-    "quickLinksHeading": "クイックリンク",
-    "viewConceptsLink": "コンセプトを見る",
-    "servicesLink": "私たちのサービス",
-    "getConceptLink": "コンセプトを取得",
-    "infoHeading": "情報",
-    "location": "東京、日本",
-    "fictionalProjectsNotice": "これらのコンセプトはOMORO WEBのデザイン機能の架空のデモンストレーションです。",
-    "copyright": "© 2024 OMORO WEB. すべての著作権を保有しています。"
+    "description": "デザインとテクノロジーで、インターネットをもっとおもろく。",
+    "quickLinksHeading": "EXPLORE",
+    "viewConceptsLink": "デザインを見る",
+    "servicesLink": "制作サービス",
+    "getConceptLink": "無料デザイン提案",
+    "infoHeading": "INFORMATION",
+    "location": "JAPAN",
+    "fictionalProjectsNotice": "掲載されているコンセプトは、OMORO WEBによる自主制作作品です。実在するクライアントへの納品実績ではありません。",
+    "copyright": "© OMORO WEB. All rights reserved."
   },
   "metadata": {
-    "title": "OMORO WEB Design Catalog — Experimental Website Concepts",
-    "description": "Explore six fictional OMORO WEB design concepts: Brutalism, Quiet Luxury, Pop Culture, Futurism, Artistic and Cinematic.",
-    "openGraphTitle": "OMORO WEB — Design Catalog",
-    "openGraphDescription": "Six fictional creative web concepts for brands that want to be remembered."
+    "title": "OMORO WEB｜クリエイティブWebデザインカタログ",
+    "description": "Webサイトは、おもろくていい。OMORO WEBは、ブランドの個性を引き出すWebデザインを手がける日本発のクリエイティブスタジオです。6つのデザインコンセプトと無料デザイン提案をご覧ください。",
+    "openGraphTitle": "OMORO WEB — DESIGN CATALOG",
+    "openGraphDescription": "ありきたりじゃ、つまらない。6つの世界観から広がる、Webデザインの新しい可能性。"
   },
   "navigation": {
     "concepts": "Concepts",
     "services": "Services",
     "contact": "Contact",
     "officialWebsite": "Official Website ↗",
-    "languageToggleLabel": "Toggle language"
+    "languageToggleLabel": "表示言語を切り替える"
   }
 }
