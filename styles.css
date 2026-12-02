@@ -287,8 +287,6 @@ section {
 .paper-rift {
     --rift-width: clamp(250px, 28vw, 360px);
     --rift-height: clamp(290px, 42vh, 390px);
-    --half-rift-height: clamp(145px, 21vh, 195px);
-    --flap-height: clamp(42px, 8vh, 72px);
     position: absolute;
     display: block;
     width: 3.6rem;
@@ -320,7 +318,6 @@ section {
     right: clamp(11rem, 20vw, 20rem);
     --rift-width: clamp(170px, 18vw, 235px);
     --rift-height: clamp(140px, 23vh, 215px);
-    --half-rift-height: clamp(70px, 11.5vh, 107px);
 }
 
 .paper-rift--game {
@@ -328,7 +325,6 @@ section {
     bottom: 9%;
     --rift-width: clamp(190px, 21vw, 270px);
     --rift-height: clamp(160px, 22vh, 220px);
-    --half-rift-height: clamp(80px, 11vh, 110px);
 }
 
 .paper-rift:focus-visible {
@@ -336,7 +332,6 @@ section {
     outline-offset: 5px;
 }
 
-.paper-rift__edge,
 .paper-rift__opening {
     position: absolute;
     top: 50%;
@@ -348,34 +343,13 @@ section {
     transition:
         width 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
         height 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
-        transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
-        opacity 0.55s ease,
-        filter 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
-        background 0.55s ease,
-        box-shadow 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.paper-rift__edge {
-    z-index: 0;
-    background: linear-gradient(145deg, #fdfcf9 8%, #f8f6f0 54%, #fdfcf9 78%);
-    filter: none;
-    opacity: 0.42;
+        transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .paper-rift__opening {
     z-index: 1;
     overflow: hidden;
-    background: #fdfcf9;
-    box-shadow: none;
-}
-
-.paper-rift.is-open .paper-rift__edge,
-.paper-rift.is-held .paper-rift__edge {
-    width: calc(var(--rift-width) + 18px);
-    height: calc(var(--rift-height) + 18px);
-    transform: translate(-50%, -50%) rotate(-3deg);
-    filter: drop-shadow(0 5px 9px rgba(33, 27, 21, 0.24));
-    opacity: 0.98;
+    background: #11100f;
 }
 
 .paper-rift.is-open .paper-rift__opening,
@@ -383,53 +357,6 @@ section {
     width: var(--rift-width);
     height: var(--rift-height);
     transform: translate(-50%, -50%) rotate(0);
-    background: radial-gradient(ellipse at 50% 45%, #282522 0, #11100f 54%, #070707 100%);
-    box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.72);
-}
-
-.paper-rift__flap {
-    position: absolute;
-    z-index: 3;
-    left: 50%;
-    width: var(--rift-width);
-    height: var(--flap-height);
-    background:
-        repeating-linear-gradient(178deg, rgba(45, 37, 27, 0.025) 0, rgba(45, 37, 27, 0.025) 1px, transparent 1px, transparent 5px),
-        linear-gradient(155deg, #fffefa 0%, #f4f0e7 82%, #d4ccbd 100%);
-    opacity: 0;
-    filter: drop-shadow(0 6px 6px rgba(15, 13, 11, 0.3));
-    transition: opacity 0.2s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
-    pointer-events: none;
-}
-
-.paper-rift__flap--top {
-    top: calc(50% - var(--half-rift-height));
-    clip-path: polygon(0 0, 100% 0, 100% 78%, 88% 73%, 77% 86%, 65% 74%, 52% 90%, 39% 76%, 27% 88%, 15% 74%, 0 83%);
-    transform: translateX(-50%) rotateX(0);
-    transform-origin: center top;
-}
-
-.paper-rift__flap--bottom {
-    top: auto;
-    bottom: calc(50% - var(--half-rift-height));
-    clip-path: polygon(0 20%, 14% 29%, 27% 15%, 40% 31%, 54% 17%, 68% 30%, 81% 16%, 100% 24%, 100% 100%, 0 100%);
-    transform: translateX(-50%) rotateX(0);
-    transform-origin: center bottom;
-}
-
-.paper-rift.is-open .paper-rift__flap,
-.paper-rift.is-held .paper-rift__flap {
-    opacity: 1;
-}
-
-.paper-rift.is-open .paper-rift__flap--top,
-.paper-rift.is-held .paper-rift__flap--top {
-    transform: translateX(-50%) perspective(500px) rotateX(-54deg) translateY(-6px);
-}
-
-.paper-rift.is-open .paper-rift__flap--bottom,
-.paper-rift.is-held .paper-rift__flap--bottom {
-    transform: translateX(-50%) perspective(500px) rotateX(28deg) translateY(5px);
 }
 
 .odd-fellow,
@@ -966,7 +893,6 @@ body.game-world-open {
         right: 1.3rem;
         --rift-width: min(66vw, 260px);
         --rift-height: min(39vh, 300px);
-        --half-rift-height: min(19.5vh, 150px);
     }
 
     .paper-rift--hand {
@@ -975,7 +901,6 @@ body.game-world-open {
         right: 5.5rem;
         --rift-width: min(42vw, 165px);
         --rift-height: min(19vh, 150px);
-        --half-rift-height: min(9.5vh, 75px);
     }
 
     .paper-rift--game {
@@ -983,7 +908,6 @@ body.game-world-open {
         bottom: 7%;
         --rift-width: min(48vw, 185px);
         --rift-height: min(20vh, 155px);
-        --half-rift-height: min(10vh, 77px);
     }
 
     .game-world {
