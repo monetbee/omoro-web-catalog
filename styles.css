@@ -284,6 +284,284 @@ section {
     pointer-events: none;
 }
 
+.dont-touch {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 0;
+    width: clamp(250px, 24vw, 320px);
+    height: 230px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: #11100f;
+    background: transparent;
+    font: inherit;
+    line-height: 1;
+    text-align: left;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+    -webkit-appearance: none;
+    appearance: none;
+    transform: translateY(-50%);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.dont-touch__drawing {
+    position: absolute;
+    left: -48px;
+    bottom: -3px;
+    width: 230px;
+    height: 210px;
+    overflow: visible;
+    transform: translateX(-8px);
+    transform-origin: 28% 80%;
+    transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dont-touch__body,
+.dont-touch__hair {
+    fill: #11100f;
+}
+
+.dont-touch__body {
+    stroke: #11100f;
+    stroke-width: 4;
+    stroke-linejoin: round;
+}
+
+.dont-touch__arm,
+.dont-touch__head {
+    stroke: #11100f;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dont-touch__arm {
+    fill: #e7e1d5;
+}
+
+.dont-touch__head {
+    fill: #f3efe5;
+}
+
+.dont-touch__ear,
+.dont-touch__stitch {
+    fill: none;
+    stroke: #11100f;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dont-touch__eye {
+    fill: #fffefa;
+    stroke: #11100f;
+    stroke-width: 3;
+}
+
+.dont-touch__pupils {
+    fill: #11100f;
+    transform: translate(var(--look-x, 0px), var(--look-y, 0px));
+    transition: transform 0.12s ease-out;
+}
+
+.dont-touch__mouth {
+    fill: var(--accent);
+    stroke: #11100f;
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+.dont-touch__stud {
+    fill: var(--accent);
+}
+
+.dont-touch__sign {
+    position: absolute;
+    top: 53%;
+    left: 124px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    min-height: 42px;
+    padding: 0.55rem 0.55rem 0.55rem 0.8rem;
+    border: 2px solid #11100f;
+    background: #fffefa;
+    transform: translateY(-50%) rotate(-5deg);
+    transform-origin: left center;
+    transition: transform 0.22s ease-out;
+}
+
+.dont-touch__sign::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 6px;
+    background: var(--accent);
+    content: "";
+}
+
+.dont-touch__sign-copy {
+    font-size: 0.62rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
+.dont-touch__sign-mark {
+    position: absolute;
+    top: -0.55rem;
+    right: -0.4rem;
+    display: grid;
+    width: 1.15rem;
+    height: 1.15rem;
+    place-items: center;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 900;
+}
+
+.dont-touch__scribble {
+    position: absolute;
+    top: 9%;
+    left: clamp(150px, 14vw, 190px);
+    width: 130px;
+    height: 90px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dont-touch__scribble path:first-child {
+    stroke-dasharray: 340;
+    stroke-dashoffset: 340;
+}
+
+.dont-touch.is-curious .dont-touch__drawing {
+    transform: translateX(18px) rotate(2deg);
+}
+
+.dont-touch.is-curious .dont-touch__sign {
+    transform: translate(5px, -50%) rotate(-1deg);
+}
+
+.dont-touch.is-startled .dont-touch__drawing {
+    animation: dontTouchFlinch 0.58s steps(2, end);
+}
+
+.dont-touch.is-startled .dont-touch__sign {
+    animation: dontTouchSignJolt 0.72s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dont-touch.is-doodled .dont-touch__scribble {
+    opacity: 1;
+}
+
+.dont-touch.is-doodled .dont-touch__scribble path:first-child {
+    animation: dontTouchScribble 0.68s steps(7, end) both;
+}
+
+.dont-touch:focus-visible .dont-touch__sign {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+@keyframes dontTouchFlinch {
+    0%, 100% { transform: translateX(18px) rotate(2deg); }
+    28% { transform: translate(-2px, -13px) rotate(-8deg); }
+    58% { transform: translate(9px, 2px) rotate(4deg); }
+}
+
+@keyframes dontTouchSignJolt {
+    0%, 100% { transform: translate(5px, -50%) rotate(-1deg); }
+    35% { transform: translate(18px, -50%) rotate(13deg); }
+    70% { transform: translate(1px, -50%) rotate(-12deg); }
+}
+
+@keyframes dontTouchScribble {
+    to { stroke-dashoffset: 0; }
+}
+
+@media (max-width: 768px) {
+    .dont-touch {
+        top: auto;
+        bottom: 1.75rem;
+        left: -0.15rem;
+        width: 250px;
+        height: 145px;
+        transform: none;
+    }
+
+    .dont-touch__drawing {
+        left: -45px;
+        bottom: -35px;
+        width: 176px;
+        height: auto;
+    }
+
+    .dont-touch__sign {
+        top: 43%;
+        left: 96px;
+        width: 132px;
+        min-height: 38px;
+        padding: 0.45rem 0.45rem 0.45rem 0.65rem;
+    }
+
+    .dont-touch__sign-copy {
+        font-size: 0.55rem;
+    }
+
+    .dont-touch__scribble {
+        top: 2%;
+        left: 164px;
+        width: 76px;
+        height: 56px;
+        stroke-width: 5;
+    }
+}
+
+@media (max-width: 380px) {
+    .dont-touch {
+        width: 225px;
+    }
+
+    .dont-touch__sign {
+        left: 86px;
+        width: 128px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dont-touch__drawing,
+    .dont-touch__pupils,
+    .dont-touch__sign,
+    .dont-touch__scribble,
+    .dont-touch__scribble path {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .dont-touch__drawing,
+    .dont-touch__pupils {
+        transform: none !important;
+    }
+
+    .dont-touch__scribble path:first-child {
+        stroke-dashoffset: 0;
+    }
+}
+
 .paper-rift {
     --rift-width: clamp(250px, 28vw, 360px);
     --rift-height: clamp(290px, 42vh, 390px);

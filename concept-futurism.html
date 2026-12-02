@@ -1,454 +1,207 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FUTURISM — OMORO WEB Concept</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Courier New', Courier, monospace;
-            background: #0a0e27;
-            color: #00f0ff;
-            line-height: 1.5;
-        }
-
-        :root {
-            --neon-cyan: #00f0ff;
-            --neon-pink: #ff006e;
-            --neon-purple: #b366ff;
-            --grid-color: rgba(0, 240, 255, 0.1);
-        }
-
-        .nav-back {
-            position: fixed;
-            top: 2rem;
-            left: 2rem;
-            z-index: 100;
-            font-size: 0.65rem;
-            font-weight: 700;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-        }
-
-        .nav-back a {
-            color: var(--neon-cyan);
-            text-decoration: none;
-            transition: all 0.3s ease;
-            border: 1px solid var(--neon-cyan);
-            padding: 0.5rem 1rem;
-        }
-
-        .nav-back a:hover {
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
-            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
-        }
-
-        /* Hero */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 4rem;
-            background: 
-                linear-gradient(0deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(0deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
-            background-size: 50px 50px, 50px 50px, 100px 100px, 100px 100px;
-            background-position: 0 0, 0 0, 0 0, 0 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(ellipse 400px 300px at 20% 50%, rgba(0, 240, 255, 0.1) 0%, transparent 50%),
-                radial-gradient(ellipse 300px 400px at 80% 50%, rgba(255, 0, 110, 0.1) 0%, transparent 50%);
-            pointer-events: none;
-            animation: glitch 8s ease-in-out infinite;
-        }
-
-        @keyframes glitch {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(2px); }
-            50% { transform: translateX(0); }
-            75% { transform: translateX(-2px); }
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            max-width: 900px;
-            animation: fadeInScan 1.5s ease-out;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.5rem, 8vw, 6rem);
-            font-weight: 900;
-            letter-spacing: 0.05em;
-            line-height: 0.95;
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-            color: var(--neon-cyan);
-            text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
-            font-style: italic;
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            max-width: 700px;
-            margin-bottom: 2rem;
-            line-height: 1.6;
-            font-weight: 500;
-        }
-
-        .cta {
-            display: inline-block;
-            border: 1px solid var(--neon-cyan);
-            padding: 1rem 2.5rem;
-            font-weight: 700;
-            text-decoration: none;
-            color: var(--neon-cyan);
-            transition: all 0.3s ease;
-            font-size: 0.65rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            background: transparent;
-            cursor: pointer;
-            box-shadow: inset 0 0 20px rgba(0, 240, 255, 0);
-        }
-
-        .cta:hover {
-            box-shadow: inset 0 0 20px rgba(0, 240, 255, 0.2), 0 0 20px rgba(0, 240, 255, 0.5);
-            color: #0a0e27;
-            background: var(--neon-cyan);
-        }
-
-        @keyframes fadeInScan {
-            0% {
-                opacity: 0;
-                transform: translateY(30px) scaleY(0.95);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scaleY(1);
-            }
-        }
-
-        /* Section */
-        .section {
-            padding: 8rem 4rem;
-            border-top: 1px solid var(--grid-color);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                linear-gradient(0deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
-            background-size: 50px 50px;
-            pointer-events: none;
-        }
-
-        .section h2 {
-            font-size: clamp(1.8rem, 5vw, 3.5rem);
-            font-weight: 900;
-            margin-bottom: 2.5rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            line-height: 1.2;
-            color: var(--neon-cyan);
-            text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
-            position: relative;
-            z-index: 10;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-            position: relative;
-            z-index: 10;
-        }
-
-        .box {
-            border: 1px solid rgba(0, 240, 255, 0.3);
-            padding: 2rem;
-            background: rgba(0, 240, 255, 0.05);
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .box::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .box:hover {
-            border-color: var(--neon-cyan);
-            background: rgba(0, 240, 255, 0.1);
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
-        }
-
-        .box:hover::before {
-            opacity: 1;
-        }
-
-        .box h3 {
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            color: var(--neon-pink);
-        }
-
-        .box p {
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        .feature {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-            margin: 3rem 0;
-            position: relative;
-            z-index: 10;
-        }
-
-        .feature-image {
-            aspect-ratio: 1;
-            background-image: linear-gradient(rgba(10,14,39,.16),rgba(10,14,39,.16)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=88');
-            background-size: cover;
-            background-position: center;
-            border: 1px solid rgba(0, 240, 255, 0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: var(--neon-purple);
-            box-shadow: inset 0 0 40px rgba(0, 240, 255, 0.1);
-        }
-
-        .feature-text h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            color: var(--neon-cyan);
-        }
-
-        .feature-text p {
-            font-size: 1rem;
-            line-height: 1.6;
-        }
-
-        /* Gallery */
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-            position: relative;
-            z-index: 10;
-        }
-
-        .gallery-item {
-            aspect-ratio: 1;
-            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1) 0%, rgba(255, 0, 110, 0.05) 100%);
-            border: 1px solid rgba(0, 240, 255, 0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--neon-purple);
-        }
-
-        /* Call to action */
-        .cta-section {
-            padding: 8rem 4rem;
-            background: 
-                linear-gradient(0deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
-                linear-gradient(135deg, rgba(0, 240, 255, 0.05) 0%, rgba(255, 0, 110, 0.05) 100%);
-            background-size: 50px 50px, 50px 50px, 100% 100%;
-            border-top: 1px solid rgba(0, 240, 255, 0.2);
-            text-align: center;
-            position: relative;
-        }
-
-        .cta-section h2 {
-            font-size: 2.2rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .cta-section p {
-            font-size: 1rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        @media (max-width: 768px) {
-            .hero {
-                padding: 2rem;
-            }
-
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-
-            .section {
-                padding: 4rem 2rem;
-            }
-
-            .grid {
-                grid-template-columns: 1fr;
-            }
-
-            .feature {
-                grid-template-columns: 1fr;
-            }
-
-            .gallery {
-                grid-template-columns: 1fr;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .cta {
-                width: 100%;
-                text-align: center;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e7e8e3">
+  <meta name="description" content="QUIET CIRCUIT — a speculative consumer audio hardware concept by OMORO WEB.">
+  <title>QUIET CIRCUIT — Form Follows Listening</title>
+  <style>
+    :root{--ink:#111514;--soft:#e7e8e3;--mid:#b8bdb8;--line:#c3c8c2;--signal:#b8f34a;--sans:Arial,Helvetica,sans-serif;--mono:"SFMono-Regular",Consolas,monospace}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--soft);color:var(--ink);font-family:var(--sans);line-height:1.45}
+    a{color:inherit}
+    button,input{font:inherit}
+    .header{position:sticky;top:0;z-index:10;height:64px;padding:0 3vw;background:#e7e8e3ed;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font:600 .61rem var(--mono);letter-spacing:.1em;text-transform:uppercase;backdrop-filter:blur(8px)}
+    .header__brand{text-decoration:none;font-weight:900;color:var(--ink);letter-spacing:.04em}
+    .header__nav{display:flex;align-items:center;gap:1.4rem}.header__nav a{text-decoration:none}.header__nav a:hover{color:#536a27}
+    .header__right{display:flex;gap:1.2rem;align-items:center}
+    .concept-tag{padding:.35rem .5rem;background:var(--signal);font-size:.54rem}
+    .hero{min-height:840px;height:calc(100svh - 64px);max-height:1050px;display:grid;grid-template-columns:42% 58%;overflow:hidden;position:relative;background:var(--soft)}
+    .hero__copy{align-self:center;padding:4vw 0 4vw 8vw;position:relative;z-index:2}
+    .mono{font: .62rem var(--mono);letter-spacing:.14em;text-transform:uppercase}
+    .hero h1{margin:1rem 0;font-size:clamp(4rem,9vw,9rem);line-height:.78;letter-spacing:-.09em;font-weight:900}
+    .hero h1 span{display:block;color:#69736c}
+    .hero__copy p:not(.mono){max-width:330px;font-size:.95rem;color:#59615c}
+    .hero__actions{display:flex;gap:.5rem;margin-top:1.6rem;flex-wrap:wrap}
+    .action{border:1px solid var(--ink);padding:.8rem 1rem;background:none;color:var(--ink);font:600 .6rem var(--mono);letter-spacing:.1em;text-decoration:none;text-transform:uppercase;cursor:pointer}
+    .action:hover,.action:focus-visible{background:var(--ink);color:var(--soft)}
+    .device-stage{position:relative;display:grid;place-items:center;min-height:680px;overflow:hidden}
+    .device-stage::before{content:"";position:absolute;width:min(78%,710px);aspect-ratio:1;border:1px solid var(--line);border-radius:50%}
+    .device-stage::after{content:"";position:absolute;width:min(58%,520px);aspect-ratio:1;border:1px solid var(--line);border-radius:50%}
+    .device-visual{position:relative;z-index:1;width:min(74%,660px);max-height:77%;transition:transform .65s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(18px 22px 0 #1111)}
+    .device-visual[data-view="side"]{transform:rotate(-12deg) translateX(4%) scale(.94)}
+    .device-visual .body{fill:#151a18;stroke:#353c37;stroke-width:3}
+    .device-visual .panel{fill:#cfd3cc;stroke:#161b19;stroke-width:3}
+    .device-visual .ring{fill:none;stroke:#aab1ab;stroke-width:10}
+    .device-visual .highlight{fill:none;stroke:#f6f7f3;stroke-opacity:.55;stroke-width:3}
+    .device-visual .accent{fill:var(--signal)}
+    .device-visual text{font:600 10px var(--mono);letter-spacing:2px;fill:var(--ink)}
+    .view-controls{position:absolute;z-index:3;right:4vw;bottom:2.5rem;display:flex;gap:.35rem}
+    .view-controls button{border:1px solid var(--ink);padding:.55rem .7rem;background:var(--soft);font: .56rem var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+    .view-controls button[aria-pressed="true"]{background:var(--ink);color:var(--soft)}
+    .hero__serial{position:absolute;left:2.5vw;bottom:2.5rem;writing-mode:vertical-rl;font: .57rem var(--mono);letter-spacing:.15em}
+    .scroll-marker{height:4px;background:var(--line)}
+    .scroll-marker span{display:block;width:0;height:100%;background:var(--signal);transition:width .15s}
+    .statement{padding:9rem 11vw;display:grid;grid-template-columns:.7fr 1.3fr;gap:8vw;background:var(--ink);color:var(--soft)}
+    .statement h2{max-width:900px;margin:0;font-size:clamp(3rem,7.2vw,7.5rem);line-height:.9;letter-spacing:-.075em}
+    .statement h2 em{color:var(--signal);font-style:normal}
+    .statement p{max-width:400px;margin:2.4rem 0 0 auto;color:#c5cbc5}
+    .anatomy{padding:7rem 7vw 8rem;background:#d3d7d0}
+    .anatomy__heading{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:3rem}
+    .anatomy__heading h2{max-width:670px;margin:.6rem 0 0;font-size:clamp(3rem,7vw,7rem);line-height:.85;letter-spacing:-.08em}
+    .anatomy__heading p{max-width:280px;margin:0;color:#58605a;font-size:.86rem}
+    .explode-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:5vw;align-items:center}
+    .explode-stage{min-height:590px;display:grid;place-items:center;position:relative;background:var(--soft);overflow:hidden}
+    .explode-stage::before{content:"";position:absolute;left:7%;right:7%;top:50%;border-top:1px dashed #afb5ad}
+    .explode-svg{position:relative;z-index:1;width:min(90%,650px);overflow:visible}
+    .explode-svg .part{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+    .explode-svg .shell{fill:#181e1b;stroke:#4e5650;stroke-width:2}
+    .explode-svg .driver{fill:#67736b;stroke:#111514;stroke-width:3}
+    .explode-svg .circuit{fill:var(--signal);stroke:#111514;stroke-width:3}
+    .explode-svg .cushion{fill:#b8beb8;stroke:#111514;stroke-width:3}
+    .explode-svg .wire{fill:none;stroke:#111514;stroke-width:3}
+    .explode-svg .label{font:10px var(--mono);letter-spacing:2px;fill:#111514}
+    .explode-control{padding:2rem 0}
+    .explode-control h3{margin:.5rem 0 1rem;font-size:clamp(2rem,4vw,4rem);line-height:.93;letter-spacing:-.06em}
+    .explode-control p{max-width:360px;color:#4f5851;font-size:.9rem}
+    .range-label{display:flex;justify-content:space-between;margin:2rem 0 .6rem;font: .58rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    input[type=range]{width:100%;accent-color:#60752c;cursor:pointer}
+    .range-help{font-size:.66rem!important;color:#6b726c!important}
+    .layers{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1rem;margin-top:2rem;padding-top:1.2rem;border-top:1px solid #aeb4ac}
+    .layers span{font: .57rem var(--mono);letter-spacing:.07em;text-transform:uppercase}
+    .layers span::before{content:"+";margin-right:.5rem;color:#60752c}
+    .specifications{padding:7rem 8vw;background:var(--soft)}
+    .specifications__head{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;margin-bottom:3rem}
+    .specifications h2{margin:.6rem 0 0;font-size:clamp(3rem,7vw,7rem);line-height:.83;letter-spacing:-.08em}
+    .specifications__head p{max-width:360px;margin:0;color:#5a625b;font-size:.9rem}
+    .spec-list{border-top:1px solid var(--ink)}
+    .spec-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;padding:1.15rem 0;border-bottom:1px solid var(--line);font-size:.75rem}
+    .spec-row span:first-child{color:#667069;font: .58rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .spec-row strong{font-weight:600}
+    .controls-demo{padding:7rem 8vw;background:var(--signal);display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
+    .controls-demo h2{margin:.5rem 0 1rem;font-size:clamp(3rem,7vw,7rem);line-height:.82;letter-spacing:-.08em}
+    .controls-demo p{max-width:400px}
+    .dial-board{display:grid;grid-template-columns:repeat(3,1fr);aspect-ratio:1.25;background:#181e1b;padding:1.5rem;gap:1rem;align-items:center;justify-items:center}
+    .dial{width:min(100%,125px);aspect-ratio:1;border:1px solid #aab1ab;border-radius:50%;display:grid;place-items:center;color:#e7e8e3;position:relative;background:radial-gradient(circle,#343d37 0 45%,#151a18 46%);cursor:pointer}
+    .dial::before{content:"";position:absolute;top:12%;width:2px;height:14%;background:var(--signal)}
+    .dial span{font: .52rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .dial[aria-pressed="true"]{outline:2px solid var(--signal);outline-offset:4px}
+    .dial-output{grid-column:1/-1;min-height:1.5rem;color:#d4d9d3;text-align:center;font: .58rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .footer{padding:2rem 3vw;background:var(--ink);color:var(--soft);display:flex;justify-content:space-between;gap:1rem;align-items:center;font: .58rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .footer nav{display:flex;gap:1rem;flex-wrap:wrap}.footer a{text-decoration:none}
+    .footer__note{padding:0 3vw 1.2rem;background:var(--ink);color:#aab1ab;font-size:.58rem}
+    @media(max-width:740px){
+      .header{height:58px;padding:0 1rem;font-size:.53rem}.header__nav{gap:.65rem}.header__nav a:nth-child(2){display:none}.concept-tag{display:none}
+      .hero{min-height:820px;height:auto;max-height:none;display:block}.hero__copy{padding:5.5rem 1.3rem 0}.hero h1{font-size:clamp(4rem,20vw,7rem)}
+      .device-stage{min-height:490px;height:60vh}.device-visual{width:75%;max-height:72%}.view-controls{right:1.2rem;bottom:1.2rem}.hero__serial{left:.8rem;bottom:1.2rem}
+      .statement{grid-template-columns:1fr;gap:2rem;padding:5.5rem 1.3rem}.statement p{margin:0}
+      .anatomy{padding:5rem 1.3rem}.anatomy__heading{display:block}.anatomy__heading p{margin-top:1.3rem}.explode-layout{grid-template-columns:1fr;gap:1.2rem}
+      .explode-stage{min-height:105vw}.explode-control{padding:1rem 0}
+      .specifications{padding:5rem 1.3rem}.specifications__head{grid-template-columns:1fr;gap:1rem}.spec-row{grid-template-columns:.7fr 1fr;gap:.5rem}.spec-row span:last-child{grid-column:2}
+      .controls-demo{padding:5rem 1.3rem;grid-template-columns:1fr;gap:2rem}.dial-board{padding:1rem;gap:.5rem}.dial{width:90%}.footer{padding:1.4rem 1.3rem;display:block}.footer nav{margin-top:1rem}.footer__note{padding:0 1.3rem 1rem}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+  </style>
 </head>
 <body>
-    <div class="nav-back">
-        <a href="index.html#concepts">← CATALOG</a>
-        <a href="https://omoro-liart.vercel.app/" style="margin-left:1rem">OFFICIAL OMORO WEB ↗</a>
-    </div>
-
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>FUTURISM</h1>
-            <p>Dark. Interactive. Immersive. Where digital experiences feel cutting-edge and unforgettable.</p>
-            <a href="https://omoro-liart.vercel.app/contact" class="cta">Request A Concept</a>
-            <p style="margin-top:1.5rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase">Fictional concept project — not commissioned client work</p>
-        </div>
+  <header class="header"><a class="header__brand" href="#top">QUIET CIRCUIT / QC—01</a><nav class="header__nav" aria-label="Main navigation"><a href="#anatomy">Anatomy</a><a href="#specifications">Specifications</a><a href="index.html#concepts">OMORO ↗</a></nav><span class="concept-tag">Speculative hardware</span></header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy"><p class="mono">Object / 01 — over-ear instrument</p><h1 id="hero-title">LISTEN<br><span>WITHOUT</span> NOISE.</h1><p>A personal listening instrument shaped around restraint: one physical control, one honest material, less between you and the sound.</p><div class="hero__actions"><a class="action" href="#anatomy">Open the object ↓</a><a class="action" href="#specifications">Read the study</a></div></div>
+      <div class="device-stage" aria-label="Interactive product view">
+        <svg class="device-visual" id="device-view" data-view="front" viewBox="0 0 620 560" role="img" aria-labelledby="device-title device-desc">
+          <title id="device-title">Quiet Circuit QC—01 concept headphones</title><desc id="device-desc">Original product illustration of sculptural over-ear headphones with restrained controls.</desc>
+          <path class="ring" d="M118 316V235C118 114 205 48 310 48s192 66 192 187v81"/>
+          <path class="body" d="M101 292c-17 0-31 14-31 31v94c0 26 21 47 47 47h29V292zM519 292c17 0 31 14 31 31v94c0 26-21 47-47 47h-29V292z"/>
+          <path class="panel" d="M128 279h74v205h-67c-17 0-31-14-31-31V310c0-17 8-31 24-31zm364 0h-74v205h67c17 0 31-14 31-31V310c0-17-8-31-24-31z"/>
+          <path class="body" d="M151 301h29v161h-29c-13 0-23-10-23-23V324c0-13 10-23 23-23zm318 0h-29v161h29c13 0 23-10 23-23V324c0-13-10-23-23-23z"/>
+          <circle class="accent" cx="164" cy="382" r="6"/><circle class="accent" cx="456" cy="382" r="6"/>
+          <path class="highlight" d="M136 310v127m348-127v127M150 76c45-28 103-39 160-39s115 11 160 39"/>
+          <text x="310" y="540" text-anchor="middle">QC—01 / LISTENING OBJECT</text>
+        </svg>
+        <div class="view-controls" role="group" aria-label="Product view"><button type="button" data-view-button="front" aria-pressed="true">Front</button><button type="button" data-view-button="side" aria-pressed="false">Three-quarter</button></div>
+      </div>
+      <span class="hero__serial">STUDY 004 / NOT FOR SALE</span>
     </section>
-
-    <!-- Typography -->
-    <section class="section">
-        <h2>Dark Elegance</h2>
-        <div class="feature">
-            <div class="feature-image" aria-label="Digital technology editorial photography"></div>
-            <div class="feature-text">
-                <h3>Neon Precision</h3>
-                <p>Monospace typography, neon accents on dark backgrounds, and sophisticated digital aesthetic. Every character serves a purpose in a system designed for the future.</p>
-            </div>
-        </div>
+    <div class="scroll-marker" aria-hidden="true"><span id="scroll-progress"></span></div>
+    <section class="statement" aria-labelledby="statement-title">
+      <p class="mono">A note on the object / 001</p>
+      <div><h2 id="statement-title">Technology should leave room for <em>attention.</em></h2><p>QUIET CIRCUIT is a fictional consumer-electronics identity study by OMORO WEB. The hardware, performance figures and brand are imagined for this interface — no device is manufactured or sold.</p></div>
     </section>
-
-    <!-- Color & Aesthetic -->
-    <section class="section">
-        <h2>Neon & Chrome</h2>
-        <div class="grid">
-            <div class="box">
-                <h3>Color System</h3>
-                <p>Deep blacks, dark navies, neon cyan, hot pink, and electric purple. High contrast creates intensity and digital energy.</p>
-            </div>
-            <div class="box">
-                <h3>Digital Vision</h3>
-                <p>Grid systems, geometric elements, animated backgrounds, and immersive experiences. Technology as aesthetics.</p>
-            </div>
+    <section class="anatomy" id="anatomy" aria-labelledby="anatomy-title">
+      <div class="anatomy__heading"><div><p class="mono">01 / Open structure</p><h2 id="anatomy-title">Nothing hidden.<br>Nothing extra.</h2></div><p>Pull the mechanism apart. Each position reveals a layer of the concept build.</p></div>
+      <div class="explode-layout">
+        <div class="explode-stage">
+          <svg class="explode-svg" viewBox="0 0 700 520" role="img" aria-label="Exploded view of the fictional headphone architecture">
+            <path class="wire" d="M112 350C120 92 582 92 588 350"/>
+            <g class="part" data-layer="headband"><path class="shell" d="M128 310C142 122 558 122 572 310l-30 6C528 166 172 166 158 316z"/><text class="label" x="350" y="111" text-anchor="middle">01 / FRAME</text></g>
+            <g class="part" data-layer="driver"><circle class="driver" cx="350" cy="310" r="111"/><circle class="wire" cx="350" cy="310" r="78"/><circle class="circuit" cx="350" cy="310" r="41"/><path class="wire" d="M350 270v80m-40-40h80"/><text class="label" x="350" y="315" text-anchor="middle">DRIVER</text></g>
+            <g class="part" data-layer="cushion"><path class="cushion" d="M215 365c0-75 60-135 135-135s135 60 135 135v27c0 38-31 69-69 69H284c-38 0-69-31-69-69z"/><path class="wire" d="M252 373c0-54 44-98 98-98s98 44 98 98v17c0 18-15 33-33 33h-130c-18 0-33-15-33-33z"/><text class="label" x="350" y="502" text-anchor="middle">03 / RECYCLED KNIT SEAL</text></g>
+            <g class="part" data-layer="circuit"><path class="circuit" d="m337 187 24 0 0 28-24 0z"/><path class="wire" d="M349 188v-38m-13 37h27"/><text class="label" x="438" y="165">02 / CONTROL</text></g>
+          </svg>
         </div>
-    </section>
-
-    <!-- Features -->
-    <section class="section">
-        <h2>Key Characteristics</h2>
-        <div class="grid">
-            <div class="box">
-                <h3>Grid Foundation</h3>
-                <p>Visible or subtle grids create order and structure. Mathematical precision feels futuristic and controlled.</p>
-            </div>
-            <div class="box">
-                <h3>Immersive Imagery</h3>
-                <p>Abstract visuals, digital art, 3D renderings, and cutting-edge visual effects. Technology-inspired aesthetics.</p>
-            </div>
-            <div class="box">
-                <h3>Interactive Depth</h3>
-                <p>Parallax effects, animated backgrounds, hover states, and responsive interactions. Users feel immersed and engaged.</p>
-            </div>
-            <div class="box">
-                <h3>Tech-Forward Copy</h3>
-                <p>Direct, authoritative, and future-focused language. Copy that inspires and communicates vision.</p>
-            </div>
+        <div class="explode-control">
+          <p class="mono">Exploded view / QC—01</p><h3>Move the parts.<br>See the thinking.</h3>
+          <p>Every layer is separated by its own small distance — a study of repairable construction, not a technical blueprint.</p>
+          <label class="range-label" for="explode-range"><span>Assembled</span><span id="explode-value">Open 0%</span><span>Exploded</span></label>
+          <input id="explode-range" type="range" min="0" max="100" value="0" aria-label="Separate the headphone components">
+          <div class="layers"><span>Aluminium yoke</span><span>Bio-resin cup</span><span>Replaceable driver</span><span>Recycled knit seal</span></div>
+          <p class="range-help">Drag the slider or use arrow keys to inspect the component order.</p>
         </div>
+      </div>
     </section>
-
-    <!-- Gallery -->
-    <section class="section">
-        <h2>Visual System</h2>
-        <div class="gallery">
-            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=88')">Neon Palettes</div>
-            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=88')">Grid Systems</div>
-            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=900&q=88')">Interactions</div>
-            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=88')">Immersion</div>
-        </div>
+    <section class="specifications" id="specifications" aria-labelledby="spec-title">
+      <div class="specifications__head"><div><p class="mono">02 / Specification study</p><h2 id="spec-title">The shape<br>of less.</h2></div><p>Illustrative design targets only. These figures are not validated product specifications and do not describe an available device.</p></div>
+      <div class="spec-list">
+        <div class="spec-row"><span>Architecture</span><strong>Closed-back / over-ear</strong><span>Concept target</span></div>
+        <div class="spec-row"><span>Acoustic form</span><strong>40 mm replaceable driver</strong><span>Design study</span></div>
+        <div class="spec-row"><span>Materials</span><strong>Aluminium / bio-resin / knit</strong><span>Proposed palette</span></div>
+        <div class="spec-row"><span>Controls</span><strong>One tactile dial / no touch surface</strong><span>Interaction study</span></div>
+        <div class="spec-row"><span>Repair</span><strong>Tool-opened modular shell</strong><span>Intent, not claim</span></div>
+      </div>
     </section>
-
-    <!-- CTA -->
-    <section class="cta-section">
-        <h2>Digital. Dark. Unforgettable.</h2>
-        <p>Ideal for tech startups, digital products, innovative companies, and brands pushing boundaries.</p>
-        <div class="cta-buttons">
-            <a href="https://omoro-liart.vercel.app/contact" class="cta">START PROJECT</a>
-            <a href="index.html#concepts" class="cta" style="color: #0a0e27; background: var(--neon-cyan);">EXPLORE OTHER CONCEPTS</a>
-        </div>
+    <section class="controls-demo" aria-labelledby="controls-title">
+      <div><p class="mono">03 / One physical ritual</p><h2 id="controls-title">Turn the room down.</h2><p>Try the imagined control. It changes this demonstration only; there is no audio, microphone or device connection.</p></div>
+      <div class="dial-board" role="group" aria-label="Local product-control demo">
+        <button class="dial" type="button" data-mode="Focus" aria-pressed="false"><span>Focus</span></button>
+        <button class="dial" type="button" data-mode="Open" aria-pressed="true"><span>Open</span></button>
+        <button class="dial" type="button" data-mode="Quiet" aria-pressed="false"><span>Quiet</span></button>
+        <p class="dial-output" id="dial-output" aria-live="polite">Demo mode / open</p>
+      </div>
     </section>
+  </main>
+  <footer><div class="footer"><strong>QUIET CIRCUIT / SPECULATIVE OBJECT</strong><nav aria-label="Footer navigation"><a href="index.html#concepts">← All concepts</a><a href="https://omoro-liart.vercel.app/">OMORO WEB ↗</a></nav></div><p class="footer__note">Original product illustration and interface by OMORO WEB. No hardware is available or connected. Concept name is provisional; this is not legal trademark clearance.</p></footer>
+  <script>
+    const device = document.querySelector('#device-view');
+    document.querySelectorAll('[data-view-button]').forEach(button => button.addEventListener('click', () => {
+      device.dataset.view = button.dataset.viewButton;
+      document.querySelectorAll('[data-view-button]').forEach(view => view.setAttribute('aria-pressed', String(view === button)));
+    }));
+    const explodeRange = document.querySelector('#explode-range');
+    const parts = [...document.querySelectorAll('[data-layer]')];
+    function updateExplodedView() {
+      const progress = Number(explodeRange.value) / 100;
+      const offsets = { headband: -110, driver: 0, cushion: 95, circuit: -34 };
+      parts.forEach(part => {
+        const distance = offsets[part.dataset.layer] * progress;
+        part.style.transform = `translateY(${distance}px)`;
+      });
+      document.querySelector('#explode-value').textContent = `Open ${explodeRange.value}%`;
+    }
+    explodeRange.addEventListener('input', updateExplodedView);
+    document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('[data-mode]').forEach(mode => mode.setAttribute('aria-pressed', String(mode === button)));
+      document.querySelector('#dial-output').textContent = `Demo mode / ${button.dataset.mode.toLowerCase()}`;
+    }));
+    const progressLine = document.querySelector('#scroll-progress');
+    function updateProgress() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      progressLine.style.width = `${scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0}%`;
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  </script>
 </body>
 </html>

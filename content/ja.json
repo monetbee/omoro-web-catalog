@@ -161,6 +161,8 @@
     "languageToggleLabel": "表示言語を切り替える"
   },
   "surprises": {
+    "dontTouchLabel": "押すな。",
+    "dontTouchAriaLabel": "DON'T TOUCH と書かれた看板。押して反応を見ます",
     "playTetris": "紙の裂け目を開いてPAPER RIOTを始める",
     "revealEye": "紙の向こうからのぞく奇妙な訪問者を見つける",
     "revealShape": "裂け目の向こうから伸びる手を見つける",

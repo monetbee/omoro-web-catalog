@@ -1,377 +1,200 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QUIET LUXURY — OMORO WEB Concept</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Georgia', 'Times New Roman', serif;
-            background: #faf7f2;
-            color: #2a2a2a;
-            line-height: 1.8;
-        }
-
-        .nav-back {
-            position: fixed;
-            top: 2rem;
-            left: 2rem;
-            z-index: 100;
-            font-size: 0.65rem;
-            font-weight: 700;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-        }
-
-        .nav-back a {
-            color: #2a2a2a;
-            text-decoration: none;
-            transition: opacity 0.4s ease;
-        }
-
-        .nav-back a:hover {
-            opacity: 0.5;
-        }
-
-        /* Hero */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 4rem;
-            background: linear-gradient(135deg, #faf7f2 0%, #f5f1eb 100%);
-            position: relative;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: 
-                radial-gradient(circle at 20% 50%, rgba(42, 42, 42, 0.02) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(42, 42, 42, 0.02) 0%, transparent 50%);
-            pointer-events: none;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            max-width: 900px;
-            animation: fadeInSlow 1.2s ease-out;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.5rem, 7vw, 6rem);
-            font-weight: 300;
-            letter-spacing: 0.08em;
-            line-height: 1.2;
-            margin-bottom: 2rem;
-            text-transform: uppercase;
-            color: #2a2a2a;
-        }
-
-        .hero p {
-            font-size: 1.15rem;
-            max-width: 700px;
-            margin-bottom: 2rem;
-            opacity: 0.8;
-            line-height: 1.8;
-            font-weight: 300;
-        }
-
-        .cta {
-            display: inline-block;
-            border: 1px solid #2a2a2a;
-            padding: 1rem 2.5rem;
-            font-weight: 700;
-            text-decoration: none;
-            color: #2a2a2a;
-            transition: all 0.4s ease;
-            font-size: 0.65rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            background: transparent;
-        }
-
-        .cta:hover {
-            background: #2a2a2a;
-            color: #faf7f2;
-        }
-
-        @keyframes fadeInSlow {
-            from {
-                opacity: 0;
-                transform: translateY(40px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Section */
-        .section {
-            padding: 8rem 4rem;
-            border-top: 1px solid rgba(42, 42, 42, 0.1);
-        }
-
-        .section:nth-child(even) {
-            background: #f5f1eb;
-        }
-
-        .section h2 {
-            font-size: clamp(1.8rem, 5vw, 3.5rem);
-            font-weight: 300;
-            margin-bottom: 3rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            line-height: 1.3;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 4rem;
-        }
-
-        .box {
-            padding: 3rem 0;
-            border-top: 1px solid rgba(42, 42, 42, 0.1);
-        }
-
-        .box h3 {
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-        }
-
-        .box p {
-            font-size: 1rem;
-            line-height: 1.8;
-            opacity: 0.8;
-            font-weight: 300;
-        }
-
-        .feature {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5rem;
-            align-items: center;
-            margin: 4rem 0;
-        }
-
-        .feature-image {
-            aspect-ratio: 1;
-            background-image: linear-gradient(rgba(250,247,242,.08),rgba(250,247,242,.08)), url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=90');
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            color: #999;
-            font-weight: 300;
-        }
-
-        .feature-text h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-            font-weight: 300;
-            letter-spacing: 0.08em;
-        }
-
-        .feature-text p {
-            font-size: 1rem;
-            line-height: 1.8;
-            font-weight: 300;
-        }
-
-        /* Gallery */
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-        }
-
-        .gallery-item {
-            aspect-ratio: 1;
-            background: linear-gradient(135deg, #e8e3db 0%, #f5f1eb 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: #999;
-        }
-
-        /* Call to action */
-        .cta-section {
-            padding: 8rem 4rem;
-            background: #faf7f2;
-            border-top: 1px solid rgba(42, 42, 42, 0.1);
-            text-align: center;
-        }
-
-        .cta-section h2 {
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            font-weight: 300;
-        }
-
-        .cta-section p {
-            font-size: 1rem;
-            margin-bottom: 2.5rem;
-            opacity: 0.8;
-            font-weight: 300;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 2rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        @media (max-width: 768px) {
-            .hero {
-                padding: 2rem;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .section {
-                padding: 4rem 2rem;
-            }
-
-            .grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .feature {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .gallery {
-                grid-template-columns: 1fr;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .cta {
-                width: 100%;
-                text-align: center;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9e5dc">
+  <meta name="description" content="FORM AT REST — a speculative furniture and interior identity by OMORO WEB.">
+  <title>FORM AT REST — A Study in Living</title>
+  <style>
+    :root{--ground:#e9e5dc;--paper:#f4f2ed;--ink:#38342e;--muted:#827c71;--line:#c9c3b8;--upholstery:#898b7d;--serif:"Iowan Old Style",Baskerville,"Times New Roman",serif;--sans:Arial,Helvetica,sans-serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.55}
+    a{color:inherit}
+    button{font:inherit}
+    .masthead{height:78px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 4vw;border-bottom:1px solid var(--line);font-size:.64rem;letter-spacing:.15em;text-transform:uppercase}
+    .masthead a{text-decoration:none}
+    .masthead__brand{font-weight:700;letter-spacing:.22em}
+    .masthead__center{font-family:var(--serif);font-size:.82rem;letter-spacing:.04em;text-transform:none}
+    .masthead__right{justify-self:end;display:flex;gap:1.4rem}
+    .intro{padding:1rem 4vw;display:flex;justify-content:space-between;color:var(--muted);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase}
+    .hero{position:relative;min-height:790px;height:calc(100svh - 110px);max-height:1000px;display:grid;grid-template-columns:37% 63%;padding:0 4vw 4vw}
+    .hero__copy{align-self:center;z-index:2;padding:4vw 2rem 4vw 0}
+    .kicker{font-size:.59rem;letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}
+    h1,h2,h3,p{margin-top:0}
+    h1{max-width:480px;margin:.9rem 0 1.4rem;font:400 clamp(3.4rem,7.2vw,7.1rem)/.87 var(--serif);letter-spacing:-.055em}
+    .hero__copy>p:not(.kicker){max-width:345px;font:1rem/1.75 var(--serif);color:#615c53}
+    .quiet-link{display:inline-flex;gap:2rem;align-items:center;margin-top:1.2rem;padding:.9rem 0;border-bottom:1px solid var(--ink);font-size:.63rem;letter-spacing:.14em;text-decoration:none;text-transform:uppercase}
+    .quiet-link:hover{color:#777a65;border-color:#777a65}
+    .hero__photo{position:relative;min-width:0;overflow:hidden;background:#d3d0c8}
+    .hero__photo img{width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.58)}
+    .hero__photo figcaption{position:absolute;right:1rem;bottom:1rem;padding:.35rem .5rem;background:var(--paper);font-size:.57rem;letter-spacing:.1em;text-transform:uppercase}
+    .index-note{display:grid;grid-template-columns:1fr 2fr;gap:6vw;padding:9rem 12vw 8rem;border-top:1px solid var(--line)}
+    .index-note__number{font-size:.6rem;letter-spacing:.16em;color:var(--muted)}
+    .index-note h2{max-width:780px;margin:0;font:400 clamp(2.8rem,6.6vw,6.6rem)/.98 var(--serif);letter-spacing:-.04em}
+    .index-note p{grid-column:2;max-width:420px;margin:2rem 0 0 auto;color:#625d53;font:1rem/1.8 var(--serif)}
+    .room{padding:8rem 8vw;background:var(--paper)}
+    .room__heading{display:flex;justify-content:space-between;align-items:end;gap:2rem;padding-bottom:2rem;border-bottom:1px solid var(--line)}
+    .room__heading h2{margin:0;font:400 clamp(2.8rem,6vw,6rem)/.95 var(--serif);letter-spacing:-.04em}
+    .room__heading p{max-width:260px;margin:0;color:var(--muted);font: .85rem/1.7 var(--serif)}
+    .object{display:grid;grid-template-columns:1.35fr .65fr;gap:7vw;align-items:center;padding:4.5rem 0 2rem}
+    .object__stage{position:relative;min-height:470px;display:grid;place-items:center;background:#e6e2d9;overflow:hidden}
+    .object__stage::before{content:"";position:absolute;left:8%;right:8%;bottom:17%;height:1px;background:#bdb7ad}
+    .sofa{position:relative;width:min(78%,650px);height:auto;overflow:visible}
+    .sofa .upholstery{fill:var(--upholstery);transition:fill .35s ease}
+    .sofa .frame{fill:#4c4841}
+    .sofa .seam{fill:none;stroke:#ffffff70;stroke-width:2}
+    .object__code{position:absolute;left:1.2rem;top:1.1rem;font-size:.57rem;letter-spacing:.15em;color:var(--muted)}
+    .object__spec{padding:2rem 0}
+    .object__spec h3{margin:.5rem 0;font:400 clamp(2rem,4vw,4rem)/1 var(--serif)}
+    .object__spec>p{max-width:330px;color:#625d53;font: .94rem/1.8 var(--serif)}
+    .material-name{margin:2rem 0 .4rem;font-size:.61rem;letter-spacing:.14em;text-transform:uppercase}
+    .swatches{display:flex;gap:.65rem;margin:0 0 1.4rem}
+    .swatch{width:2.4rem;height:2.4rem;border:1px solid #bcb7ad;border-radius:50%;cursor:pointer;position:relative}
+    .swatch[aria-pressed="true"]::after{content:"";position:absolute;inset:-4px;border:1px solid var(--ink);border-radius:50%}
+    .swatch--moss{background:#898b7d}.swatch--clay{background:#9e7d6b}.swatch--chalk{background:#d6d1c7}
+    .measure{padding-top:1rem;border-top:1px solid var(--line);font-size:.61rem;letter-spacing:.11em;text-transform:uppercase}
+    .measure strong{display:block;margin-top:.4rem;font:1.15rem var(--serif);letter-spacing:0;text-transform:none}
+    .material-story{display:grid;grid-template-columns:1fr 1fr;min-height:620px}
+    .material-story__photo{min-height:620px;overflow:hidden}
+    .material-story__photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.52)}
+    .material-story__copy{display:flex;flex-direction:column;justify-content:center;padding:8vw 9vw;background:#d5d0c5}
+    .material-story h2{margin:.7rem 0 1.5rem;font:400 clamp(2.8rem,5.6vw,5.5rem)/.98 var(--serif);letter-spacing:-.04em}
+    .material-story p{max-width:360px;color:#625d53;font:1rem/1.85 var(--serif)}
+    .maker{padding:9rem 13vw;display:grid;grid-template-columns:.7fr 1.3fr;gap:8vw;align-items:start}
+    .maker__portrait{width:100%;aspect-ratio:4/5;object-fit:cover;filter:saturate(.38)}
+    .maker h2{margin:.5rem 0 1.3rem;font:400 clamp(2.7rem,5vw,5.2rem)/.95 var(--serif)}
+    .maker__copy p{max-width:430px;color:#625d53;font:1rem/1.85 var(--serif)}
+    .salons{padding:7rem 8vw;background:#4b4a41;color:var(--paper)}
+    .salons__head{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:end}
+    .salons h2{margin:.6rem 0 0;font:400 clamp(3rem,7vw,7rem)/.9 var(--serif)}
+    .salons__head p{max-width:330px;margin:0;color:#d4d0c7;font: .95rem/1.8 var(--serif)}
+    .salons__body{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;margin-top:4rem;padding-top:2rem;border-top:1px solid #ffffff50}
+    .map-study{width:100%;max-width:500px;aspect-ratio:1.5}
+    .map-study path,.map-study circle{fill:none;stroke:#d9d4c9;stroke-width:1}
+    .map-study .map-highlight{stroke:#d3a887;stroke-width:2}
+    .map-study text{fill:#f4f2ed;font:12px Arial;letter-spacing:2px}
+    .city-list{display:flex;gap:1.5rem;margin-bottom:1.5rem}
+    .city-list button{border:0;border-bottom:1px solid transparent;padding:.3rem 0;background:none;color:#b9b5ab;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+    .city-list button[aria-pressed="true"]{border-color:#d3a887;color:#fff}
+    .salon-output h3{margin:0 0 .5rem;font:400 2rem var(--serif)}
+    .salon-output p{max-width:340px;color:#d4d0c7;font:.9rem/1.7 var(--serif)}
+    .salon-disclaimer{margin-top:2rem;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:#b9b5ab}
+    .foot{padding:3rem 5vw;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.6rem;letter-spacing:.13em;text-transform:uppercase}
+    .foot a{text-decoration:none}
+    .foot__links{display:flex;gap:1.3rem;flex-wrap:wrap}
+    .foot small{display:block;padding:1rem 5vw 1.5rem;color:var(--muted);font-size:.58rem;letter-spacing:.04em}
+    @media(max-width:760px){
+      .masthead{height:64px;grid-template-columns:1fr auto;padding:0 1.2rem}.masthead__center{display:none}.masthead__right{gap:.8rem;font-size:.56rem}.masthead__right a:first-child{display:none}
+      .intro{padding:.8rem 1.2rem;font-size:.5rem}.hero{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column;padding:0 1.2rem 1.2rem}
+      .hero__copy{padding:3.5rem 0 2.5rem}.hero__photo{height:112vw;min-height:360px;order:2}.hero__photo img{object-position:center}
+      h1{font-size:clamp(4rem,18vw,7rem);margin:.7rem 0 1rem}.index-note{grid-template-columns:1fr;gap:1.4rem;padding:5.5rem 1.3rem}
+      .index-note p{grid-column:1;margin:0}.room{padding:5rem 1.3rem}.room__heading{display:block}.room__heading p{margin-top:1rem}.object{grid-template-columns:1fr;gap:1rem;padding-top:2rem}
+      .object__stage{min-height:75vw}.object__spec{padding:1rem 0}.material-story{grid-template-columns:1fr}.material-story__photo{min-height:100vw}
+      .material-story__copy{padding:4rem 1.3rem}.maker{grid-template-columns:1fr;padding:5rem 1.3rem;gap:2rem}.maker__portrait{max-height:540px;object-position:center 32%}
+      .salons{padding:5rem 1.3rem}.salons__head,.salons__body{grid-template-columns:1fr;gap:2rem}.map-study{max-width:none}.foot{padding:2rem 1.3rem;display:block}.foot__links{margin-top:1.2rem}.foot small{padding:0 1.3rem 1.2rem}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+  </style>
 </head>
 <body>
-    <div class="nav-back">
-        <a href="index.html#concepts">← CATALOG</a>
-        <a href="https://omoro-liart.vercel.app/" style="margin-left:1rem">OFFICIAL OMORO WEB ↗</a>
-    </div>
-
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Quiet Luxury</h1>
-            <p>Refined. Minimal. Timeless. Where subtlety speaks louder than volume.</p>
-            <a href="https://omoro-liart.vercel.app/contact" class="cta">Request A Concept</a>
-            <p style="margin-top:1.5rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase">Fictional concept project — not commissioned client work</p>
-        </div>
+  <header class="masthead">
+    <a class="masthead__brand" href="#top">FORM AT REST</a>
+    <span class="masthead__center">Furniture for unhurried living</span>
+    <nav class="masthead__right" aria-label="Main navigation"><a href="#collection">Objects</a><a href="#salons">Salons</a><a href="index.html#concepts">OMORO ↗</a></nav>
+  </header>
+  <main id="top">
+    <div class="intro"><span>Speculative identity study / no client commission</span><span>Indoor collection — 2026</span></div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="kicker">The room is a way of being.</p>
+        <h1 id="hero-title">A little<br>less, a little<br>longer.</h1>
+        <p>Furniture that gives the day somewhere soft to land. Shaped with patience, made to stay in the room — and out of the way.</p>
+        <a class="quiet-link" href="#collection">Meet the Still sofa <span aria-hidden="true">↘</span></a>
+      </div>
+      <figure class="hero__photo"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=88" alt="Sunlit contemporary living room with sculptural furniture"><figcaption>Residence study / morning light</figcaption></figure>
     </section>
-
-    <!-- Typography -->
-    <section class="section">
-        <h2>Refined Simplicity</h2>
-        <div class="feature">
-            <div class="feature-image" aria-label="Warm interior editorial photography"></div>
-            <div class="feature-text">
-                <h3>Understated Excellence</h3>
-                <p>Typography that whispers rather than shouts. Generous spacing, light weights, and careful editorial pacing create an atmosphere of premium refinement.</p>
-            </div>
-        </div>
+    <section class="index-note" aria-labelledby="index-title">
+      <span class="index-note__number">02 / THE QUIET INDEX</span>
+      <h2 id="index-title">A softer architecture for the everyday.</h2>
+      <p>FORM AT REST is a fictional furniture house imagined around proportion, touch and the small rituals of home. We make the object quieter so the room can speak.</p>
     </section>
-
-    <!-- Color & Aesthetic -->
-    <section class="section">
-        <h2>Neutral Palette</h2>
-        <div class="grid">
-            <div class="box">
-                <h3>Warmth Through Restraint</h3>
-                <p>Cream, beige, ivory, and warm grays. A limited palette that feels intentional and curated rather than minimal to the point of coldness.</p>
-            </div>
-            <div class="box">
-                <h3>Editorial Vision</h3>
-                <p>High-quality imagery, generous whitespace, and careful proportions. Every element serves a purpose. Nothing is unnecessary.</p>
-            </div>
+    <section class="room" id="collection" aria-labelledby="collection-title">
+      <div class="room__heading"><h2 id="collection-title">The Still sofa</h2><p>One outline, three tactile directions. Select a material to change the object.</p></div>
+      <div class="object">
+        <div class="object__stage">
+          <span class="object__code">OBJECT 01 / 04</span>
+          <svg class="sofa" viewBox="0 0 700 380" role="img" aria-labelledby="sofa-title sofa-desc">
+            <title id="sofa-title">Still sofa material study</title><desc id="sofa-desc">An original vector rendering of a low, modular sofa.</desc>
+            <path class="frame" d="M92 256h516v28c0 12-10 22-22 22H114c-12 0-22-10-22-22zM128 306h22v40h-22zm424 0h22v40h-22z"/>
+            <path class="upholstery" d="M105 155c0-23 18-42 41-42h408c23 0 41 19 41 42v112H105z"/>
+            <path class="upholstery" d="M77 186c0-18 15-33 33-33h23v115H77zm467-33h22c18 0 33 15 33 33v82h-56z"/>
+            <path class="upholstery" d="M156 188c0-13 11-24 24-24h151v101H156zm176-24h155c13 0 24 11 24 24v77H332z"/>
+            <path class="seam" d="M331 165v98M171 202h144m32 0h144M106 267h489"/>
+          </svg>
         </div>
-    </section>
-
-    <!-- Features -->
-    <section class="section">
-        <h2>Key Characteristics</h2>
-        <div class="grid">
-            <div class="box">
-                <h3>Breathing Room</h3>
-                <p>Abundant negative space creates a sense of luxury and calm. Pacing between sections feels intentional and unhurried.</p>
-            </div>
-            <div class="box">
-                <h3>Sophisticated Imagery</h3>
-                <p>High-end product photography, editorial spreads, and carefully composed lifestyle imagery. Visual quality is paramount.</p>
-            </div>
-            <div class="box">
-                <h3>Subtle Interactions</h3>
-                <p>Refined animations that enhance without distracting. Smooth transitions, gentle fades, and sophisticated micro-interactions.</p>
-            </div>
-            <div class="box">
-                <h3>Premium Typography</h3>
-                <p>Serif and sans-serif combinations that feel editorial and refined. Kerning and spacing are meticulous and intentional.</p>
-            </div>
+        <div class="object__spec">
+          <p class="kicker">Low profile / modular form</p><h3>Still, in<br>your own way.</h3>
+          <p>A considered frame and relaxed seat, designed to sit close to the floor without taking over the room.</p>
+          <p class="material-name">Selected textile / <strong id="material-label">Moss wool</strong></p>
+          <div class="swatches" role="group" aria-label="Select sofa upholstery">
+            <button class="swatch swatch--moss" type="button" data-fabric="#898b7d" data-name="Moss wool" aria-label="Moss wool upholstery" aria-pressed="true"></button>
+            <button class="swatch swatch--clay" type="button" data-fabric="#9e7d6b" data-name="Burnt clay linen" aria-label="Burnt clay linen upholstery" aria-pressed="false"></button>
+            <button class="swatch swatch--chalk" type="button" data-fabric="#d6d1c7" data-name="Chalk boucle" aria-label="Chalk boucle upholstery" aria-pressed="false"></button>
+          </div>
+          <div class="measure">Dimensions<strong>W 224 × D 92 × H 72 cm</strong></div>
         </div>
+      </div>
     </section>
-
-    <!-- Gallery -->
-    <section class="section">
-        <h2>Visual Direction</h2>
-        <div class="gallery">
-            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=90')">Photography</div>
-            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=90')">Spacing</div>
-            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=90')">Typography</div>
-            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=90')">Mood</div>
+    <section class="material-story" aria-labelledby="material-title">
+      <div class="material-story__photo"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1500&q=88" alt="Natural stone, timber and linen in a quiet interior" loading="lazy"></div>
+      <div class="material-story__copy">
+        <p class="kicker">A material should age with you.</p>
+        <h2 id="material-title">Honest in the hand.</h2>
+        <p>Washed linen softens. Oak darkens. Wool keeps the shape of a long afternoon. Our imagined material library puts the life of each surface before the novelty of a finish.</p>
+        <a class="quiet-link" href="#salons">Explore the material room <span aria-hidden="true">↘</span></a>
+      </div>
+    </section>
+    <section class="maker" aria-labelledby="maker-title">
+      <img class="maker__portrait" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=82" alt="An architectural home interior with pale stone and timber" loading="lazy">
+      <div class="maker__copy"><p class="kicker">Designer / imagined practice</p><h2 id="maker-title">Aiko<br>Moriyama</h2><p>For this speculative project, designer Aiko Moriyama works between Kyoto and Copenhagen. Her fictional practice begins with one question: what can an object stop asking of us?</p><p>Her collection is a study in the tension between the architectural and the familiar — a quiet frame around ordinary life.</p></div>
+    </section>
+    <section class="salons" id="salons" aria-labelledby="salon-title">
+      <div class="salons__head"><div><p class="kicker">Visit, slowly</p><h2 id="salon-title">The salon<br>is a state of mind.</h2></div><p>Choose a city to see a proposed showroom direction. These are fictional location studies, not real addresses or bookable appointments.</p></div>
+      <div class="salons__body">
+        <svg class="map-study" viewBox="0 0 520 340" role="img" aria-label="Abstract map connecting three proposed salon cities">
+          <path d="M30 240 90 195 140 210 184 144 240 165 278 117 330 138 371 80 428 94 485 38M53 284 128 256 193 270 255 220 306 237 361 190 420 203 490 160M82 61 134 101 188 85 239 122 282 74 344 102 397 50"/>
+          <path class="map-highlight" d="M128 256c39-52 78-74 127-90 46-15 76-31 116-86"/>
+          <circle cx="128" cy="256" r="6"/><circle cx="255" cy="166" r="6"/><circle cx="371" cy="80" r="6"/>
+          <text x="92" y="286">KYOTO</text><text x="226" y="145">TOKYO</text><text x="345" y="57">COPENHAGEN</text>
+        </svg>
+        <div class="salon-output">
+          <div class="city-list" role="group" aria-label="Choose a proposed salon"><button type="button" data-city="Kyoto" aria-pressed="true">Kyoto</button><button type="button" data-city="Tokyo" aria-pressed="false">Tokyo</button><button type="button" data-city="Copenhagen" aria-pressed="false">Copenhagen</button></div>
+          <p class="kicker">Proposed salon</p><h3 id="city-name">Kyoto</h3><p id="city-copy">A machiya-inspired listening room for wood, woven paper and low seating. Concept only — no public location or visits.</p>
+          <p class="salon-disclaimer">No reservation or personal information is collected.</p>
         </div>
+      </div>
     </section>
-
-    <!-- CTA -->
-    <section class="cta-section">
-        <h2>Understated. Elegant. Unforgettable.</h2>
-        <p>Ideal for luxury brands, architecture studios, jewelry lines, and premium e-commerce.</p>
-        <div class="cta-buttons">
-            <a href="https://omoro-liart.vercel.app/contact" class="cta">START PROJECT</a>
-            <a href="index.html#concepts" class="cta" style="background: #2a2a2a; color: #faf7f2;">EXPLORE OTHER CONCEPTS</a>
-        </div>
-    </section>
+  </main>
+  <footer><div class="foot"><a class="masthead__brand" href="#top">FORM AT REST</a><nav class="foot__links" aria-label="Footer navigation"><a href="index.html#concepts">← All concepts</a><a href="https://omoro-liart.vercel.app/">OMORO WEB ↗</a><a href="https://unsplash.com/license" target="_blank" rel="noreferrer">Image license ↗</a></nav></div><small>Fictional furniture concept by OMORO WEB. No real designer, showroom, products or bookings. Concept name is provisional and not legal trademark clearance. Photography used under the Unsplash License.</small></footer>
+  <script>
+    const root = document.documentElement;
+    document.querySelectorAll('[data-fabric]').forEach(button => button.addEventListener('click', () => {
+      root.style.setProperty('--upholstery', button.dataset.fabric);
+      document.querySelector('#material-label').textContent = button.dataset.name;
+      document.querySelectorAll('[data-fabric]').forEach(swatch => swatch.setAttribute('aria-pressed', String(swatch === button)));
+    }));
+    const cityCopy = {
+      Kyoto: 'A machiya-inspired listening room for wood, woven paper and low seating. Concept only — no public location or visits.',
+      Tokyo: 'A quiet apartment above the city, with a material library and one room set for conversation. Concept only — no public location or visits.',
+      Copenhagen: 'A daylight studio for testing proportion, wool and ash timber through the changing Nordic seasons. Concept only — no public location or visits.'
+    };
+    document.querySelectorAll('[data-city]').forEach(button => button.addEventListener('click', () => {
+      document.querySelector('#city-name').textContent = button.dataset.city;
+      document.querySelector('#city-copy').textContent = cityCopy[button.dataset.city];
+      document.querySelectorAll('[data-city]').forEach(city => city.setAttribute('aria-pressed', String(city === button)));
+    }));
+  </script>
 </body>
 </html>

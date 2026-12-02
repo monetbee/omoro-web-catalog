@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupFormValidation();
     setupScrollAnimations();
     setupSmoothScroll();
+    setupDontTouchInteraction();
     setupSurpriseInteractions();
 });
 
@@ -22,6 +23,44 @@ function setupLanguageToggle() {
             setLanguage(requestedLang);
         });
     }
+}
+
+function setupDontTouchInteraction() {
+    const hero = document.querySelector('.hero');
+    const character = document.querySelector('[data-dont-touch]');
+    if (!hero || !character) return;
+
+    const pupils = character.querySelector('.dont-touch__pupils');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let resetTimer;
+
+    if (!reducedMotion && pupils) {
+        hero.addEventListener('pointermove', event => {
+            if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+
+            const bounds = character.getBoundingClientRect();
+            const centerX = bounds.left + bounds.width / 2;
+            const centerY = bounds.top + bounds.height / 2;
+            const distance = Math.hypot(event.clientX - centerX, event.clientY - centerY);
+            character.classList.toggle('is-curious', distance < 240);
+            pupils.style.setProperty('--look-x', `${Math.max(-3, Math.min(3, (event.clientX - centerX) / 34))}px`);
+            pupils.style.setProperty('--look-y', `${Math.max(-3, Math.min(3, (event.clientY - centerY) / 34))}px`);
+        });
+
+        hero.addEventListener('pointerleave', () => {
+            character.classList.remove('is-curious');
+            pupils.style.removeProperty('--look-x');
+            pupils.style.removeProperty('--look-y');
+        });
+    }
+
+    character.addEventListener('click', () => {
+        window.clearTimeout(resetTimer);
+        character.classList.add('is-startled', 'is-doodled');
+        resetTimer = window.setTimeout(() => {
+            character.classList.remove('is-startled', 'is-doodled');
+        }, 3200);
+    });
 }
 
 function getJapaneseText(path) {

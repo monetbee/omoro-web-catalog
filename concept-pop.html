@@ -1,415 +1,174 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>POP CULTURE — OMORO WEB Concept</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif, system-ui;
-            background: #fff;
-            color: #000;
-            line-height: 1.5;
-        }
-
-        :root {
-            --color-pink: #ff006e;
-            --color-cyan: #00f0ff;
-            --color-lime: #39ff14;
-            --color-purple: #b366ff;
-            --color-orange: #ff6b35;
-        }
-
-        .nav-back {
-            position: fixed;
-            top: 2rem;
-            left: 2rem;
-            z-index: 100;
-            font-size: 0.65rem;
-            font-weight: 900;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-        }
-
-        .nav-back a {
-            color: #000;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            padding: 0.5rem 1rem;
-            border: 2px solid #000;
-        }
-
-        .nav-back a:hover {
-            background: var(--color-pink);
-            border-color: var(--color-pink);
-            color: #fff;
-        }
-
-        /* Hero */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 4rem;
-            background: linear-gradient(45deg, #fff 25%, var(--color-pink) 25%, var(--color-pink) 50%, #fff 50%, #fff 75%, var(--color-pink) 75%, var(--color-pink));
-            background-size: 60px 60px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                linear-gradient(90deg, transparent 0%, rgba(255, 107, 53, 0.1) 25%, transparent 50%),
-                linear-gradient(0deg, transparent 0%, rgba(57, 255, 20, 0.1) 25%, transparent 50%);
-            pointer-events: none;
-            animation: shimmer 4s ease-in-out infinite;
-        }
-
-        @keyframes shimmer {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            max-width: 900px;
-            animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        }
-
-        .hero h1 {
-            font-size: clamp(2.5rem, 8vw, 6rem);
-            font-weight: 900;
-            letter-spacing: 0.05em;
-            line-height: 0.95;
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-            color: #000;
-            text-shadow: 
-                3px 3px 0 var(--color-cyan),
-                6px 6px 0 var(--color-pink);
-            font-style: italic;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin-bottom: 2rem;
-            line-height: 1.6;
-            font-weight: 700;
-            color: #000;
-        }
-
-        .cta {
-            display: inline-block;
-            border: 3px solid #000;
-            padding: 1rem 2rem;
-            font-weight: 900;
-            text-decoration: none;
-            color: #fff;
-            transition: all 0.3s ease;
-            font-size: 0.75rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            background: var(--color-pink);
-            cursor: pointer;
-            transform: rotate(-2deg);
-        }
-
-        .cta:hover {
-            transform: rotate(0deg) scale(1.05);
-            background: var(--color-cyan);
-            color: #000;
-        }
-
-        @keyframes popIn {
-            0% {
-                opacity: 0;
-                transform: scale(0.9) rotate(-10deg);
-            }
-            60% {
-                transform: scale(1.05) rotate(2deg);
-            }
-            100% {
-                opacity: 1;
-                transform: scale(1) rotate(0deg);
-            }
-        }
-
-        /* Section */
-        .section {
-            padding: 6rem 4rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .section:nth-child(even) {
-            background: linear-gradient(135deg, var(--color-cyan) 0%, var(--color-lime) 100%);
-            color: #000;
-        }
-
-        .section:nth-child(3n) {
-            background: var(--color-pink);
-            color: #fff;
-        }
-
-        .section h2 {
-            font-size: clamp(2rem, 6vw, 4rem);
-            font-weight: 900;
-            margin-bottom: 2.5rem;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            line-height: 1.1;
-            font-style: italic;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-        }
-
-        .box {
-            background: rgba(255, 255, 255, 0.2);
-            border: 3px dashed currentColor;
-            padding: 2rem;
-            transform: rotate(-1deg);
-            transition: all 0.3s ease;
-        }
-
-        .box:hover {
-            transform: rotate(1deg) translateY(-5px);
-        }
-
-        .box h3 {
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            font-weight: 900;
-        }
-
-        .box p {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            font-weight: 600;
-        }
-
-        .feature {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-            margin: 3rem 0;
-        }
-
-        .feature-image {
-            aspect-ratio: 1;
-            background-image: url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=88');
-            background-size: cover;
-            background-position: center;
-            border: 4px solid currentColor;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            font-weight: 900;
-            text-transform: uppercase;
-        }
-
-        .feature-text h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            font-weight: 900;
-        }
-
-        .feature-text p {
-            font-size: 1rem;
-            line-height: 1.6;
-            font-weight: 600;
-        }
-
-        /* Gallery */
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-        }
-
-        .gallery-item {
-            aspect-ratio: 1;
-            background: linear-gradient(135deg, currentColor 0%, transparent 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.95rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            border: 3px solid currentColor;
-            transform: skew(-5deg);
-        }
-
-        /* Call to action */
-        .cta-section {
-            padding: 6rem 4rem;
-            background: linear-gradient(90deg, var(--color-lime) 0%, var(--color-cyan) 50%, var(--color-pink) 100%);
-            text-align: center;
-            color: #000;
-        }
-
-        .cta-section h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            font-style: italic;
-        }
-
-        .cta-section p {
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            font-weight: 700;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        @media (max-width: 768px) {
-            .hero {
-                padding: 2rem;
-            }
-
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-
-            .section {
-                padding: 3rem 2rem;
-            }
-
-            .grid {
-                grid-template-columns: 1fr;
-            }
-
-            .feature {
-                grid-template-columns: 1fr;
-            }
-
-            .gallery {
-                grid-template-columns: 1fr;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .cta {
-                width: 100%;
-                text-align: center;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f35a32">
+  <meta name="description" content="SODA OF NO ONE — an original fictional beverage campaign concept by OMORO WEB.">
+  <title>SODA OF NO ONE — Drink Outside the Lines</title>
+  <style>
+    :root{--flavor:#f35a32;--ink:#17201b;--cream:#f7f1df;--pink:#f0a2b3;--lemon:#e7d751;--font:Arial,Helvetica,sans-serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);line-height:1.45}
+    a{color:inherit}
+    button{font:inherit}
+    .nav{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 2.5vw;color:var(--cream);font-size:.65rem;letter-spacing:.13em;text-transform:uppercase}
+    .nav__brand{font-weight:900;font-size:.95rem;letter-spacing:.02em;text-decoration:none}
+    .nav__links{display:flex;gap:1.3rem}.nav__links a{text-decoration:none}
+    .hero{position:relative;min-height:780px;height:100svh;max-height:1050px;overflow:hidden;background:var(--flavor);color:var(--cream);transition:background-color .45s}
+    .hero__sun{position:absolute;inset:auto auto -30vw 33%;width:70vw;height:70vw;max-width:1000px;max-height:1000px;border:1px solid #fff5;border-radius:50%}
+    .hero__sun::before,.hero__sun::after{content:"";position:absolute;border:1px solid #fff5;border-radius:50%}
+    .hero__sun::before{inset:8%}.hero__sun::after{inset:17%}
+    .hero__copy{position:absolute;left:5vw;top:24%;z-index:2;max-width:430px}
+    .stamp{font-size:.63rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .hero h1{max-width:650px;margin:.8rem 0;font-size:clamp(4.5rem,11vw,11rem);line-height:.75;letter-spacing:-.095em;font-weight:950}
+    .hero h1 span{display:block;color:var(--ink)}
+    .hero__copy p:last-of-type{max-width:300px;margin:1.4rem 0 1.8rem;font-size:1rem}
+    .hero__action{display:inline-flex;gap:2rem;align-items:center;padding:.85rem 1rem;background:var(--ink);color:var(--cream);font-size:.66rem;font-weight:800;letter-spacing:.11em;text-decoration:none;text-transform:uppercase}
+    .hero__action:hover{background:var(--cream);color:var(--ink)}
+    .can-stage{position:absolute;right:10vw;top:12%;width:min(36vw,450px);height:76%;display:grid;place-items:center;perspective:900px}
+    .can{width:100%;max-width:390px;filter:drop-shadow(18px 26px 8px #0002);transform:rotate(6deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+    .can-stage:hover .can{transform:rotate(0) translateY(-10px)}
+    .can-shadow{fill:#15151520}
+    .can-body{fill:var(--flavor);stroke:#15201b;stroke-width:3;transition:fill .45s}
+    .can-top,.can-bottom{fill:#c7c7bb;stroke:#17201b;stroke-width:3}
+    .can-rim{fill:none;stroke:#73786f;stroke-width:4}
+    .can-label{fill:#f7f1df}
+    .can-ink{fill:#17201b}
+    .can-stroke{fill:none;stroke:#17201b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .can-flavor{fill:var(--flavor);stroke:#17201b;stroke-width:2}
+    .can-small{font:700 14px Arial;letter-spacing:3px}
+    .can-big{font:900 48px Impact,Arial,sans-serif;letter-spacing:-2px}
+    .can-flavor-name{font:900 20px Arial;letter-spacing:2px}
+    .sticker{position:absolute;z-index:3;display:grid;place-items:center;width:108px;height:108px;border-radius:50%;background:var(--lemon);color:var(--ink);font-size:.6rem;font-weight:900;letter-spacing:.12em;text-align:center;text-transform:uppercase;animation:orbit 7s ease-in-out infinite}
+    .sticker--one{right:7%;top:26%;transform:rotate(12deg)}
+    .sticker--two{right:37%;bottom:16%;width:74px;height:74px;background:var(--pink);animation-delay:-2.2s}
+    @keyframes orbit{50%{translate:0 -10px;rotate:7deg}}
+    .hero__issue{position:absolute;left:2.4vw;bottom:2rem;writing-mode:vertical-rl;font-size:.58rem;letter-spacing:.18em}
+    .flavors{display:grid;grid-template-columns:1fr 1fr;min-height:680px;background:var(--cream)}
+    .flavors__copy{padding:9rem 8vw 7rem}
+    .flavors h2{max-width:600px;margin:.7rem 0 2rem;font-size:clamp(3.2rem,7vw,7.2rem);line-height:.86;letter-spacing:-.075em;font-weight:900}
+    .flavors__copy>p{max-width:420px;color:#465147}
+    .flavor-selector{display:flex;flex-direction:column;max-width:500px;margin-top:3rem;border-top:1px solid #17201b}
+    .flavor-choice{display:grid;grid-template-columns:2.5rem 1fr auto;gap:1rem;align-items:center;padding:1.05rem 0;border:0;border-bottom:1px solid #17201b;background:none;text-align:left;cursor:pointer}
+    .flavor-choice__dot{width:1.4rem;height:1.4rem;border-radius:50%;background:var(--choice)}
+    .flavor-choice strong{font-size:1rem}.flavor-choice small{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase}
+    .flavor-choice[aria-pressed="true"] strong::after{content:"  ← SELECTED";color:var(--flavor);font-size:.55rem;letter-spacing:.1em}
+    .flavors__art{position:relative;overflow:hidden;background:var(--flavor);transition:background .45s}
+    .flavors__art::before{content:"";position:absolute;top:12%;left:10%;width:72%;aspect-ratio:1;border:1px solid #fff7;border-radius:50%}
+    .fruit{position:absolute;inset:15%;display:grid;place-items:center}
+    .fruit svg{width:90%;max-width:460px;overflow:visible}
+    .fruit__shape{fill:var(--flavor);stroke:var(--ink);stroke-width:4;transition:fill .45s}
+    .fruit__detail{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+    .flavors__caption{position:absolute;left:2rem;bottom:2rem;color:var(--cream);font-size:.65rem;letter-spacing:.16em;text-transform:uppercase}
+    .ingredient{display:grid;grid-template-columns:1fr 1fr;min-height:520px;background:var(--ink);color:var(--cream)}
+    .ingredient__numbers{display:flex;align-items:center;justify-content:center;min-height:520px;background:var(--lemon);color:var(--ink);font-size:clamp(7rem,18vw,17rem);font-weight:950;letter-spacing:-.1em}
+    .ingredient__copy{align-self:center;padding:5rem 9vw}
+    .ingredient__copy h2{max-width:520px;margin:.6rem 0 1rem;font-size:clamp(2.6rem,6vw,6rem);line-height:.86;letter-spacing:-.07em}
+    .ingredient__copy p{max-width:370px;color:#d6d7cd}
+    .label-story{padding:8rem 7vw;background:#cbe1ce;position:relative;overflow:hidden}
+    .label-story__grid{display:grid;grid-template-columns:1fr .8fr;gap:6vw;align-items:center}
+    .label-story h2{max-width:750px;margin:.7rem 0 1.5rem;font-size:clamp(3rem,8vw,8rem);line-height:.82;letter-spacing:-.08em}
+    .label-story p{max-width:390px}
+    .can-small-art{width:min(100%,330px);margin:auto;transform:rotate(-9deg)}
+    .can-small-art .can-body{fill:var(--flavor)}
+    .label-link{display:inline-block;margin-top:1.3rem;padding:.75rem 1rem;background:var(--ink);color:var(--cream);font-size:.65rem;font-weight:800;letter-spacing:.12em;text-decoration:none;text-transform:uppercase}
+    .last-call{padding:6rem 7vw;background:var(--flavor);color:var(--ink);display:flex;align-items:end;justify-content:space-between;gap:3rem}
+    .last-call h2{max-width:750px;margin:0;font-size:clamp(3.5rem,10vw,10rem);line-height:.76;letter-spacing:-.09em}
+    .last-call p{max-width:250px;font-size:.9rem}
+    .footer{padding:2rem 3vw;background:var(--ink);color:var(--cream);display:flex;justify-content:space-between;gap:1.5rem;align-items:center;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase}
+    .footer nav{display:flex;gap:1rem;flex-wrap:wrap}.footer a{text-decoration:none}
+    .footer__note{padding:0 3vw 1.3rem;background:var(--ink);color:#adb1a6;font-size:.58rem}
+    @media(max-width:760px){
+      .nav{padding:.9rem 1rem}.nav__brand{font-size:.75rem}.nav__links{gap:.7rem;font-size:.55rem}.nav__links a:first-child{display:none}
+      .hero{height:auto;min-height:900px;max-height:none}.hero__copy{top:12%;left:1.2rem;right:1.2rem}.hero h1{font-size:clamp(4.5rem,22vw,7.5rem)}
+      .can-stage{top:42%;right:12%;width:67vw;height:51%;max-height:500px}.sticker--one{right:3%;top:47%;width:82px;height:82px}.sticker--two{right:47%;bottom:8%}
+      .hero__issue{left:.7rem;bottom:1.5rem}.flavors{grid-template-columns:1fr}.flavors__copy{padding:5rem 1.3rem}.flavors__art{min-height:100vw}
+      .flavors h2{font-size:clamp(3.5rem,15vw,6rem)}.fruit{inset:10%}.ingredient{grid-template-columns:1fr}.ingredient__numbers{min-height:65vw}.ingredient__copy{padding:4rem 1.3rem}
+      .label-story{padding:5rem 1.3rem}.label-story__grid{grid-template-columns:1fr}.can-small-art{width:min(62%,280px);margin:1rem auto}.last-call{padding:4rem 1.3rem;display:block}.last-call p{margin-top:2rem}
+      .footer{padding:1.5rem 1.3rem;display:block}.footer nav{margin-top:1rem}.footer__note{padding:0 1.3rem 1.2rem}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
 </head>
 <body>
-    <div class="nav-back">
-        <a href="index.html#concepts">← CATALOG</a>
-        <a href="https://omoro-liart.vercel.app/" style="margin-left:1rem">OFFICIAL OMORO WEB ↗</a>
-    </div>
-
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>POP CULTURE</h1>
-            <p>Loud. Fun. Impossible to ignore. Where design has personality and color has attitude.</p>
-            <a href="https://omoro-liart.vercel.app/contact" class="cta">Request A Concept</a>
-            <p style="margin-top:1.5rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase">Fictional concept project — not commissioned client work</p>
-        </div>
+  <header class="nav"><a class="nav__brand" href="#top">SODA OF NO ONE</a><nav class="nav__links" aria-label="Main navigation"><a href="#flavors">Flavors</a><a href="#story">Our idea</a><a href="index.html#concepts">OMORO ↗</a></nav></header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__sun" aria-hidden="true"></div>
+      <div class="hero__copy"><p class="stamp">Small batch / big mouth</p><h1 id="hero-title">A LITTLE<br><span>OUT OF</span> LINE.</h1><p>Bright fizz for the beautifully unbothered. No life hack, no wellness sermon — just a cold, peculiar soda.</p><a class="hero__action" href="#flavors">Pick your strange <span aria-hidden="true">↓</span></a></div>
+      <div class="can-stage" aria-label="Original fictional SODA OF NO ONE can design">
+        <svg class="can" viewBox="0 0 330 640" role="img" aria-labelledby="can-title can-desc">
+          <title id="can-title">SODA OF NO ONE, selected flavor</title><desc id="can-desc">A custom illustrated soda can with a typographic label and original fruit mark.</desc>
+          <ellipse class="can-shadow" cx="173" cy="602" rx="125" ry="15"/>
+          <path class="can-top" d="M66 74c0-16 44-29 99-29s99 13 99 29v15H66z"/>
+          <ellipse class="can-rim" cx="165" cy="74" rx="99" ry="29"/>
+          <path class="can-body" d="M66 78c0-17 44-30 99-30s99 13 99 30l-11 497c0 18-40 32-88 32s-88-14-88-32z"/>
+          <path class="can-bottom" d="M77 571c9 20 44 31 88 31s79-11 88-31l10 18c-4 18-44 34-98 34s-94-16-98-34z"/>
+          <path class="can-label" d="M85 170h160v297H85z"/>
+          <text class="can-small can-ink" x="165" y="207" text-anchor="middle">CARBONATED / NON-SERIOUS</text>
+          <text class="can-big can-ink" x="165" y="273" text-anchor="middle">SODA</text>
+          <text class="can-big can-ink" x="165" y="319" text-anchor="middle">OF NO</text>
+          <text class="can-big can-ink" x="165" y="365" text-anchor="middle">ONE</text>
+          <g transform="translate(165 414)"><circle class="can-flavor" r="22"/><path class="can-stroke" d="M-10 3c7-15 17-11 20-5 3 6-5 18-13 18-7 0-11-7-7-13zm6-9c2-10 10-13 17-11"/></g>
+          <text class="can-flavor-name can-ink" id="can-flavor" x="165" y="447" text-anchor="middle">BLOOD ORANGE</text>
+          <text class="can-small can-ink" x="165" y="491" text-anchor="middle">NO FUNCTIONAL PROMISES</text>
+          <path class="can-stroke" d="M120 85h90m-89 488h88"/>
+        </svg>
+      </div>
+      <div class="sticker sticker--one">NO<br>BIG<br>FEELINGS</div><div class="sticker sticker--two">GOOD<br>ENOUGH</div>
+      <span class="hero__issue">FICTIONAL DRINK / NO SALE</span>
     </section>
-
-    <!-- Typography -->
-    <section class="section">
-        <h2>Bold & Playful</h2>
-        <div class="feature">
-            <div class="feature-image" aria-label="Colorful lifestyle retail photography"></div>
-            <div class="feature-text">
-                <h3>Personality-Driven Design</h3>
-                <p>Heavy weights, dynamic layouts, and typography that feels alive. Text shadows, gradients, and playful distortions create visual excitement.</p>
-            </div>
+    <section class="flavors" id="flavors" aria-labelledby="flavor-title">
+      <div class="flavors__copy">
+        <p class="stamp">Three flavors / one very short ingredient list</p><h2 id="flavor-title">Pick a<br>sideways.</h2><p>Choose a can. The color, label and flavor portrait follow along. Every package is a custom illustration for this concept — not a real product.</p>
+        <div class="flavor-selector" role="group" aria-label="Choose a fictional flavor">
+          <button class="flavor-choice" type="button" data-flavor="orange" data-color="#f35a32" data-title="Blood orange" data-note="Blood orange · ginger · a little salt" style="--choice:#f35a32" aria-pressed="true"><span class="flavor-choice__dot"></span><strong>Blood orange</strong><small>01 / bright</small></button>
+          <button class="flavor-choice" type="button" data-flavor="berry" data-color="#d94a76" data-title="Blackberry" data-note="Blackberry · hibiscus · a dry finish" style="--choice:#d94a76" aria-pressed="false"><span class="flavor-choice__dot"></span><strong>Blackberry</strong><small>02 / tart</small></button>
+          <button class="flavor-choice" type="button" data-flavor="lime" data-color="#9cae43" data-title="Green lime" data-note="Green lime · basil · a tiny pinch of salt" style="--choice:#9cae43" aria-pressed="false"><span class="flavor-choice__dot"></span><strong>Green lime</strong><small>03 / strange</small></button>
         </div>
-    </section>
-
-    <!-- Color -->
-    <section class="section">
-        <h2>Color & Vibrancy</h2>
-        <div class="grid">
-            <div class="box">
-                <h3>Saturated Palette</h3>
-                <p>Neon pinks, electric cyans, lime greens, and bold purples. Colors that pop and demand attention. No neutrals.</p>
-            </div>
-            <div class="box">
-                <h3>Pattern & Texture</h3>
-                <p>Gradients, geometric patterns, and playful illustrations. Every surface has texture and visual interest.</p>
-            </div>
+      </div>
+      <div class="flavors__art" id="flavor-art" aria-live="polite">
+        <div class="fruit">
+          <svg viewBox="0 0 500 500" role="img" aria-label="Original fruit illustration for the selected soda flavor">
+            <path class="fruit__shape" id="fruit-shape" d="M247 73c-57-30-112 17-124 71-22 98 14 219 93 258 27 13 54-3 78-3 31 0 55 18 82 2 76-47 111-161 84-254-15-52-71-95-124-70-31 14-57 13-89-4Z"/>
+            <path class="fruit__detail" d="M245 87c1-37 25-64 61-73m-62 73c-27-36-55-39-79-27m-33 113c24-24 47-31 72-19m199 31c-22-21-46-27-69-15m-157 114c40-14 81-13 120 3m-89 76c-8-30-6-58 7-84m105 101c16-23 23-51 20-82"/>
+            <path class="fruit__detail" d="M244 112c19 61 24 126 12 196"/>
+          </svg>
         </div>
+        <span class="flavors__caption" id="flavor-note">Blood orange · ginger · a little salt</span>
+      </div>
     </section>
-
-    <!-- Features -->
-    <section class="section">
-        <h2>Key Features</h2>
-        <div class="grid">
-            <div class="box">
-                <h3>Eccentric Layouts</h3>
-                <p>Asymmetrical grids, rotated elements, and unexpected compositions. Visual chaos that feels intentional and curated.</p>
-            </div>
-            <div class="box">
-                <h3>Playful Illustrations</h3>
-                <p>Custom characters, mascots, and colorful graphics. Fun, recognizable, and full of personality.</p>
-            </div>
-            <div class="box">
-                <h3>Dynamic Interactions</h3>
-                <p>Springy animations, satisfying micro-interactions, and elements that respond playfully to user input.</p>
-            </div>
-            <div class="box">
-                <h3>Energetic Copy</h3>
-                <p>Conversational, witty, and full of personality. Copy that sounds like a friend, not a corporation.</p>
-            </div>
-        </div>
+    <section class="ingredient" aria-labelledby="ingredient-title">
+      <div class="ingredient__numbers" aria-hidden="true">03</div>
+      <div class="ingredient__copy"><p class="stamp">What goes in, stays simple</p><h2 id="ingredient-title">Fruit.<br>Fuzz.<br>Fizz.</h2><p>Real juice, plant-based color and a crisp finish. The exact recipe is a fictional art-direction note, not a nutritional or health claim.</p></div>
     </section>
-
-    <!-- Gallery -->
-    <section class="section">
-        <h2>Visual System</h2>
-        <div class="gallery">
-            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=88')">Colors</div>
-            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=88')">Patterns</div>
-            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=900&q=88')">Illustrations</div>
-            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=88')">Energy</div>
-        </div>
+    <section class="label-story" id="story" aria-labelledby="story-title">
+      <div class="label-story__grid">
+        <div><p class="stamp">Our very unserious manifesto</p><h2 id="story-title">No one's<br>keeping score.</h2><p>SODA OF NO ONE is a fictional premium soda brand for people who have already done enough today. The label is loud; the promise is deliberately small.</p><a class="label-link" href="index.html#concepts">See more OMORO studies ↗</a></div>
+        <svg class="can-small-art" viewBox="0 0 330 640" role="img" aria-label="Second original soda packaging illustration">
+          <path class="can-top" d="M66 74c0-16 44-29 99-29s99 13 99 29v15H66z"/><ellipse class="can-rim" cx="165" cy="74" rx="99" ry="29"/><path class="can-body" d="M66 78c0-17 44-30 99-30s99 13 99 30l-11 497c0 18-40 32-88 32s-88-14-88-32z"/><path class="can-bottom" d="M77 571c9 20 44 31 88 31s79-11 88-31l10 18c-4 18-44 34-98 34s-94-16-98-34z"/><path class="can-label" d="M85 170h160v297H85z"/><text class="can-big can-ink" x="165" y="273" text-anchor="middle">SODA</text><text class="can-big can-ink" x="165" y="319" text-anchor="middle">OF NO</text><text class="can-big can-ink" x="165" y="365" text-anchor="middle">ONE</text><text class="can-small can-ink" x="165" y="425" text-anchor="middle">TAKE IT EASY</text>
+        </svg>
+      </div>
     </section>
-
-    <!-- CTA -->
-    <section class="cta-section">
-        <h2>Fun. Vibrant. Unforgettable.</h2>
-        <p>Perfect for lifestyle brands, food & beverage, beauty, retail, and any brand with personality to spare.</p>
-        <div class="cta-buttons">
-            <a href="https://omoro-liart.vercel.app/contact" class="cta" style="background: #000; color: #fff;">START PROJECT</a>
-            <a href="index.html#concepts" class="cta" style="background: #fff; color: #000;">EXPLORE OTHER CONCEPTS</a>
-        </div>
-    </section>
+    <section class="last-call"><h2>FIZZ.<br>THEN<br>WHATEVER.</h2><p>Everything here is a visual concept. No orders, payment, subscriptions or personal data.</p></section>
+  </main>
+  <footer><div class="footer"><strong>SODA OF NO ONE / A FICTIONAL STUDY</strong><nav aria-label="Footer navigation"><a href="index.html#concepts">← All concepts</a><a href="https://omoro-liart.vercel.app/">OMORO WEB ↗</a></nav></div><p class="footer__note">Original vector packaging and copy by OMORO WEB. No real beverage is available. Concept names are provisional and not legal clearance.</p></footer>
+  <script>
+    const flavorButtons = document.querySelectorAll('[data-flavor]');
+    const flavorShapes = {
+      orange: 'M247 73c-57-30-112 17-124 71-22 98 14 219 93 258 27 13 54-3 78-3 31 0 55 18 82 2 76-47 111-161 84-254-15-52-71-95-124-70-31 14-57 13-89-4Z',
+      berry: 'M250 56c-33 20-78 3-109 28-37 30-10 71-35 106-26 37-69 45-61 96 8 49 53 53 73 89 21 38 7 86 55 104 48 18 73-25 119-29 43-4 85 23 119-12 33-34 7-75 24-116 17-41 64-70 43-117-21-46-70-38-101-69-31-31-37-79-85-89-17-4-29 1-42 9Z',
+      lime: 'M246 67c-54-18-108 14-119 65-19 87 2 201 64 253 23 20 58 38 86 19 24-16 51-16 78-2 34 17 61-5 82-30 50-60 66-162 37-231-23-54-74-84-125-61-32 15-65 0-103-13Z'
+    };
+    flavorButtons.forEach(button => button.addEventListener('click', () => {
+      document.documentElement.style.setProperty('--flavor', button.dataset.color);
+      document.querySelector('#can-flavor').textContent = button.dataset.title.toUpperCase();
+      document.querySelector('#flavor-note').textContent = button.dataset.note;
+      document.querySelector('#fruit-shape').setAttribute('d', flavorShapes[button.dataset.flavor]);
+      flavorButtons.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+    }));
+  </script>
 </body>
 </html>

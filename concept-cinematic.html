@@ -1,463 +1,178 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CINEMATIC — OMORO WEB Concept</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Trebuchet MS', sans-serif;
-            background: #000;
-            color: #fff;
-            line-height: 1.6;
-        }
-
-        .nav-back {
-            position: fixed;
-            top: 2rem;
-            left: 2rem;
-            z-index: 100;
-            font-size: 0.65rem;
-            font-weight: 700;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-        }
-
-        .nav-back a {
-            color: #fff;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            border: 1px solid #fff;
-            padding: 0.5rem 1rem;
-        }
-
-        .nav-back a:hover {
-            background: #fff;
-            color: #000;
-        }
-
-        /* Hero */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: flex-end;
-            padding: 4rem;
-            background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%),
-                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="grad" x1="0%25" y1="0%25" x2="100%25" y2="100%25"><stop offset="0%25" style="stop-color:%23333;stop-opacity:1" /><stop offset="100%25" style="stop-color:%23000;stop-opacity:1" /></linearGradient></defs><rect width="1200" height="800" fill="url(%23grad)"/></svg>');
-            background-size: cover;
-            background-position: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                linear-gradient(0deg, transparent 0%, rgba(255,255,255,0.03) 50%, transparent 100%);
-            pointer-events: none;
-            animation: scanlines 8s linear infinite;
-        }
-
-        @keyframes scanlines {
-            0% { transform: translateY(-100%); }
-            100% { transform: translateY(100%); }
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            max-width: 900px;
-            animation: fadeInCinematic 1.5s ease-out;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.5rem, 8vw, 6rem);
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            line-height: 0.95;
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-            color: #fff;
-            text-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
-            font-style: italic;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin-bottom: 2rem;
-            line-height: 1.7;
-            font-weight: 400;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
-        }
-
-        .cta {
-            display: inline-block;
-            border: 2px solid #fff;
-            padding: 1rem 2.5rem;
-            font-weight: 700;
-            text-decoration: none;
-            color: #fff;
-            transition: all 0.4s ease;
-            font-size: 0.65rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            background: rgba(255, 255, 255, 0);
-            cursor: pointer;
-            backdrop-filter: blur(10px);
-        }
-
-        .cta:hover {
-            background: rgba(255, 255, 255, 0.1);
-            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
-        }
-
-        @keyframes fadeInCinematic {
-            0% {
-                opacity: 0;
-                transform: translateY(60px) scaleY(0.95);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scaleY(1);
-            }
-        }
-
-        /* Section */
-        .section {
-            padding: 8rem 4rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(ellipse 400px 300px at 50% 50%, rgba(255,255,255,0.03) 0%, transparent 50%);
-            pointer-events: none;
-        }
-
-        .section:nth-child(even) {
-            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
-        }
-
-        .section h2 {
-            font-size: clamp(1.8rem, 5vw, 3.5rem);
-            font-weight: 700;
-            margin-bottom: 2.5rem;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            line-height: 1.2;
-            position: relative;
-            z-index: 10;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 3rem;
-            position: relative;
-            z-index: 10;
-        }
-
-        .box {
-            padding: 2.5rem;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            background: rgba(255, 255, 255, 0.05);
-            transition: all 0.4s ease;
-            backdrop-filter: blur(10px);
-            position: relative;
-        }
-
-        .box:hover {
-            border-color: rgba(255, 255, 255, 0.4);
-            background: rgba(255, 255, 255, 0.1);
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-        }
-
-        .box h3 {
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-        }
-
-        .box p {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            opacity: 0.9;
-        }
-
-        .feature {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-            margin: 3rem 0;
-            position: relative;
-            z-index: 10;
-        }
-
-        .feature-image {
-            aspect-ratio: 1;
-            background-image: linear-gradient(rgba(0,0,0,.08),rgba(0,0,0,.08)), url('https://images.unsplash.com/photo-1483347756197-71ef80e95f73?auto=format&fit=crop&w=1200&q=90');
-            background-size: cover;
-            background-position: center;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(10px);
-        }
-
-        .feature-text h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 0.03em;
-        }
-
-        .feature-text p {
-            font-size: 1rem;
-            line-height: 1.6;
-            opacity: 0.9;
-        }
-
-        /* Gallery */
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-            position: relative;
-            z-index: 10;
-        }
-
-        .gallery-item {
-            aspect-ratio: 2 / 1;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: rgba(255, 255, 255, 0.6);
-            transition: all 0.4s ease;
-            backdrop-filter: blur(10px);
-        }
-
-        .gallery-item:hover {
-            border-color: rgba(255, 255, 255, 0.4);
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(0, 0, 0, 0.2) 100%);
-        }
-
-        /* Call to action */
-        .cta-section {
-            padding: 8rem 4rem;
-            background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.7) 100%),
-                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="grad2" x1="0%25" y1="0%25" x2="100%25" y2="100%25"><stop offset="0%25" style="stop-color:%23222;stop-opacity:1" /><stop offset="100%25" style="stop-color:%23000;stop-opacity:1" /></linearGradient></defs><rect width="1200" height="600" fill="url(%23grad2)"/></svg>');
-            background-size: cover;
-            background-position: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            text-align: center;
-            position: relative;
-        }
-
-        .cta-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                linear-gradient(0deg, transparent 0%, rgba(255,255,255,0.02) 50%, transparent 100%);
-            pointer-events: none;
-            animation: scanlines 8s linear infinite;
-        }
-
-        .cta-section h2 {
-            font-size: 2.2rem;
-            margin-bottom: 1.5rem;
-            position: relative;
-            z-index: 10;
-            text-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
-        }
-
-        .cta-section p {
-            font-size: 1rem;
-            margin-bottom: 2.5rem;
-            position: relative;
-            z-index: 10;
-            opacity: 0.9;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            position: relative;
-            z-index: 10;
-        }
-
-        @media (max-width: 768px) {
-            .hero {
-                padding: 2rem;
-            }
-
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-
-            .section {
-                padding: 4rem 2rem;
-            }
-
-            .grid {
-                grid-template-columns: 1fr;
-            }
-
-            .feature {
-                grid-template-columns: 1fr;
-            }
-
-            .gallery {
-                grid-template-columns: 1fr;
-            }
-
-            .gallery-item {
-                aspect-ratio: 1;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .cta {
-                width: 100%;
-                text-align: center;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111411">
+  <meta name="description" content="FARTHER ISLAND — a speculative boutique resort concept by OMORO WEB.">
+  <title>FARTHER ISLAND — Stay Between Hours</title>
+  <style>
+    :root{--night:#111411;--ivory:#eee9dc;--muted:#c8c3b9;--gold:#c8ab75;--scene:rgba(22,28,25,.32);--serif:"Iowan Old Style",Baskerville,Georgia,serif;--sans:Arial,Helvetica,sans-serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--night);color:var(--ivory);font-family:var(--sans);line-height:1.55}
+    a{color:inherit}
+    button{font:inherit}
+    .nav{position:absolute;z-index:5;top:0;left:0;right:0;height:76px;padding:0 3vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff44;font-size:.61rem;letter-spacing:.15em;text-transform:uppercase}
+    .nav__brand{font:400 1rem var(--serif);letter-spacing:.17em;text-decoration:none}
+    .nav__links{display:flex;gap:1.4rem;align-items:center}.nav__links a{text-decoration:none}.nav__links a:hover{color:var(--gold)}
+    .concept-mark{position:absolute;z-index:2;top:6rem;left:3vw;font-size:.56rem;letter-spacing:.15em;text-transform:uppercase}
+    .hero{position:relative;min-height:820px;height:100svh;max-height:1100px;display:flex;align-items:flex-end;overflow:hidden;background:#323b37}
+    .hero__image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:saturate(.72);transition:filter .7s ease}
+    .hero::after{content:"";position:absolute;inset:0;background:var(--scene);mix-blend-mode:multiply;transition:background .7s}
+    .hero__content{position:relative;z-index:1;width:min(760px,85vw);padding:0 0 9vh 9vw}
+    .micro{font-size:.57rem;letter-spacing:.17em;text-transform:uppercase}
+    .hero h1{margin:.8rem 0 1.2rem;font:400 clamp(4.5rem,11vw,11rem)/.77 var(--serif);letter-spacing:-.055em}
+    .hero h1 span{display:block;color:#e3d8c0}
+    .hero__content p:not(.micro){max-width:400px;color:#e1ddd2;font:1rem/1.8 var(--serif)}
+    .hero__actions{display:flex;gap:1.5rem;align-items:center;margin-top:1.6rem;flex-wrap:wrap}
+    .hero__link{display:inline-flex;gap:1rem;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--ivory);font-size:.6rem;letter-spacing:.14em;text-decoration:none;text-transform:uppercase}
+    .hero__link:hover{color:var(--gold);border-color:var(--gold)}
+    .hero__coordinate{position:absolute;z-index:2;right:3vw;bottom:2.5rem;writing-mode:vertical-rl;font-size:.55rem;letter-spacing:.15em}
+    .quiet-statement{padding:9rem 12vw;display:grid;grid-template-columns:.7fr 1.3fr;gap:8vw;background:#d7d0c0;color:#242820}
+    .quiet-statement h2{max-width:820px;margin:0;font:400 clamp(3rem,6.6vw,6.8rem)/.96 var(--serif);letter-spacing:-.045em}
+    .quiet-statement h2 em{color:#7b6848;font-style:italic}
+    .quiet-statement p{max-width:410px;margin:2.2rem 0 0 auto;font:1rem/1.85 var(--serif);color:#4e5148}
+    .hours{position:relative;min-height:670px;display:grid;grid-template-columns:.75fr 1.25fr;background:#19201b}
+    .hours__copy{align-self:center;padding:7rem 7vw}
+    .hours h2{max-width:570px;margin:.7rem 0 1.5rem;font:400 clamp(3rem,6.5vw,6.8rem)/.9 var(--serif);letter-spacing:-.04em}
+    .hours__copy>p:not(.micro){max-width:370px;color:#c9c8bd;font: .98rem/1.85 var(--serif)}
+    .time-switch{display:flex;gap:1.2rem;margin-top:2rem;padding-top:1rem;border-top:1px solid #ffffff55}
+    .time-switch button{border:0;border-bottom:1px solid transparent;padding:.35rem 0;background:none;color:#b9b9af;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+    .time-switch button[aria-pressed="true"]{border-color:var(--gold);color:var(--ivory)}
+    .time-label{margin-top:1rem;color:var(--gold);font: .65rem var(--serif);letter-spacing:.08em}
+    .hours__landscape{position:relative;min-height:670px;overflow:hidden}
+    .hours__landscape img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;filter:saturate(.65);transition:filter .7s,transform 1.4s}
+    .hours__landscape:hover img{transform:scale(1.025)}
+    .hours__landscape::after{content:"";position:absolute;inset:0;background:var(--scene);mix-blend-mode:multiply;transition:background .7s}
+    .hours__stamp{position:absolute;z-index:1;right:1.5rem;bottom:1.5rem;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase}
+    .stays{padding:8rem 0 8rem 8vw;background:#101411}
+    .stays__head{display:flex;justify-content:space-between;align-items:end;gap:2rem;padding:0 8vw 2.5rem 0}
+    .stays h2{max-width:700px;margin:.7rem 0 0;font:400 clamp(3rem,7vw,7rem)/.86 var(--serif);letter-spacing:-.05em}
+    .stays__head p{max-width:300px;margin:0;color:#c5c4ba;font: .9rem/1.8 var(--serif)}
+    .stay-controls{display:flex;gap:.45rem;margin-top:1.5rem}
+    .stay-controls button{width:2.8rem;height:2.8rem;border:1px solid #ffffff66;background:none;color:var(--ivory);cursor:pointer}
+    .stay-controls button:hover{background:var(--ivory);color:var(--night)}
+    .stay-rail{display:flex;gap:1.1rem;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:0 8vw 1.3rem 0}
+    .stay-frame{position:relative;flex:0 0 min(57vw,730px);height:min(64vw,670px);min-height:440px;scroll-snap-align:start}
+    .stay-frame img{width:100%;height:100%;object-fit:cover;filter:saturate(.6)}
+    .stay-frame figcaption{position:absolute;left:0;right:0;bottom:0;padding:5rem 1.5rem 1.5rem;background:linear-gradient(0deg,#101411dd,transparent);display:flex;justify-content:space-between;align-items:end;gap:1rem}
+    .stay-frame h3{margin:0;font:400 clamp(2rem,4vw,4rem)/.9 var(--serif)}
+    .stay-frame p{max-width:230px;margin:0;color:#ddd9ce;font-size:.75rem}
+    .rituals{padding:8rem 10vw;background:#d7d0c0;color:#272a23}
+    .rituals__head{display:grid;grid-template-columns:.7fr 1.3fr;gap:6vw}
+    .rituals h2{margin:0;font:400 clamp(3rem,6vw,6.5rem)/.9 var(--serif);letter-spacing:-.04em}
+    .rituals__head p{max-width:350px;color:#51534b;font: .95rem/1.85 var(--serif)}
+    .ritual-list{margin-top:4rem;border-top:1px solid #9a9587}
+    .ritual{display:grid;grid-template-columns:5rem 1fr 1fr;gap:1rem;align-items:baseline;padding:1.2rem 0;border-bottom:1px solid #9a9587}
+    .ritual span{font-size:.57rem;letter-spacing:.13em;color:#6b6d64}
+    .ritual h3{margin:0;font:400 clamp(1.5rem,3vw,2.7rem) var(--serif)}
+    .ritual p{max-width:350px;margin:0;color:#5d5f55;font: .88rem/1.7 var(--serif)}
+    .arrival{display:grid;grid-template-columns:1fr 1fr;min-height:580px;background:#1a211c}
+    .arrival__copy{align-self:center;padding:7vw 9vw}
+    .arrival h2{margin:.6rem 0 1rem;font:400 clamp(3rem,6vw,6rem)/.9 var(--serif)}
+    .arrival__copy p{max-width:380px;color:#c9c8bd;font: .95rem/1.8 var(--serif)}
+    .arrival__image{min-height:580px;overflow:hidden}.arrival__image img{width:100%;height:100%;object-fit:cover;filter:saturate(.58)}
+    .arrival__button{display:inline-flex;gap:1.5rem;align-items:center;margin-top:1.2rem;border:1px solid #e8e4d8;padding:.9rem 1rem;background:none;color:var(--ivory);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+    .arrival__button:hover{background:var(--ivory);color:var(--night)}
+    .footer{padding:2rem 3vw;background:#0e120f;display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.57rem;letter-spacing:.1em;text-transform:uppercase}
+    .footer nav{display:flex;gap:1.1rem;flex-wrap:wrap}.footer a{text-decoration:none}
+    .footer__note{padding:0 3vw 1.2rem;background:#0e120f;color:#a6a99f;font-size:.58rem}
+    dialog{width:min(560px,calc(100% - 2rem));border:1px solid #77796d;padding:2rem;background:#e8e3d6;color:#242820}
+    dialog::backdrop{background:#0b100de0}
+    .booking__top{display:flex;justify-content:space-between;align-items:center}
+    .booking__close{border:0;background:none;color:inherit;font-size:1.6rem;cursor:pointer}
+    .booking h2{margin:2rem 0 .7rem;font:400 clamp(2.6rem,7vw,4rem)/.9 var(--serif)}
+    .booking p{max-width:410px;color:#55584e;font: .92rem/1.7 var(--serif)}
+    .booking__select{display:grid;gap:.5rem;margin:1.5rem 0}
+    .booking label{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase}
+    .booking select{width:100%;border:1px solid #9d998e;padding:.8rem;background:transparent;color:inherit}
+    .booking__submit{border:0;padding:.85rem 1rem;background:#252a23;color:#f1ece0;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+    .booking__result{min-height:1.5rem;margin-top:1rem;font-size:.75rem;color:#4e5e3d}
+    @media(max-width:740px){
+      .nav{height:64px;padding:0 1rem;font-size:.53rem}.nav__brand{font-size:.82rem}.nav__links{gap:.7rem}.nav__links a:first-child{display:none}.concept-mark{left:1rem;top:5rem;font-size:.5rem}
+      .hero{min-height:850px;height:100svh}.hero__image{object-position:58% center}.hero__content{width:100%;padding:0 1.3rem 8vh}.hero h1{font-size:clamp(4.5rem,20vw,7.5rem)}
+      .hero__coordinate{right:.8rem;bottom:1.3rem}
+      .quiet-statement{grid-template-columns:1fr;gap:2rem;padding:5.5rem 1.3rem}.quiet-statement p{margin:0}
+      .hours{grid-template-columns:1fr}.hours__copy{padding:5rem 1.3rem 3rem}.hours__landscape{min-height:100vw}
+      .stays{padding:5rem 0 5rem 1.3rem}.stays__head{display:block;padding-right:1.3rem}.stays__head p{margin-top:1.2rem}.stay-frame{flex-basis:83vw;height:112vw;min-height:430px}.stay-frame figcaption{display:block}.stay-frame p{margin-top:.7rem}
+      .rituals{padding:5rem 1.3rem}.rituals__head{grid-template-columns:1fr;gap:1.2rem}.ritual-list{margin-top:2.5rem}.ritual{grid-template-columns:2rem 1fr;gap:.5rem}.ritual p{grid-column:2}
+      .arrival{grid-template-columns:1fr}.arrival__copy{padding:5rem 1.3rem}.arrival__image{min-height:100vw;order:-1}
+      .footer{padding:1.4rem 1.3rem;display:block}.footer nav{margin-top:1rem}.footer__note{padding:0 1.3rem 1rem}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+  </style>
 </head>
 <body>
-    <div class="nav-back">
-        <a href="index.html#concepts">← CATALOG</a>
-        <a href="https://omoro-liart.vercel.app/" style="margin-left:1rem">OFFICIAL OMORO WEB ↗</a>
-    </div>
-
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>CINEMATIC</h1>
-            <p>Immersive. Atmospheric. Visually Rich. Where storytelling unfolds on the full screen stage.</p>
-            <a href="https://omoro-liart.vercel.app/contact" class="cta">Request A Concept</a>
-            <p style="margin-top:1.5rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase">Fictional concept project — not commissioned client work</p>
-        </div>
+  <header class="nav"><a class="nav__brand" href="#top">FARTHER ISLAND</a><nav class="nav__links" aria-label="Main navigation"><a href="#hours">The hours</a><a href="#stays">Stay</a><a href="index.html#concepts">OMORO ↗</a></nav></header>
+  <main id="top">
+    <p class="concept-mark">Speculative resort identity / no real destination</p>
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__image" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=88" alt="A quiet mountain lake at first light">
+      <div class="hero__content"><p class="micro">Somewhere beyond the last signal</p><h1 id="hero-title">Stay<br><span>between</span> hours.</h1><p>A small imagined island for long mornings, salt air, and the luxury of letting the day arrive on its own.</p><div class="hero__actions"><a class="hero__link" href="#hours">Enter the stillness <span aria-hidden="true">↓</span></a><a class="hero__link" href="#arrival">Plan a stay <span aria-hidden="true">↗</span></a></div></div>
+      <span class="hero__coordinate">FICTIONAL PLACE / 07° 11′ N — NOT A BOOKABLE RESORT</span>
     </section>
-
-    <!-- Typography -->
-    <section class="section">
-        <h2>Cinematic Pacing</h2>
-        <div class="feature">
-            <div class="feature-image" aria-label="Atmospheric cinematic landscape photography"></div>
-            <div class="feature-text">
-                <h3>Atmospheric Typography</h3>
-                <p>Typography set against rich backgrounds and powerful imagery. Text becomes part of the visual composition, with careful pacing and rhythm creating cinematic flow.</p>
-            </div>
-        </div>
+    <section class="quiet-statement" aria-labelledby="statement-title">
+      <p class="micro">A place made of small hours</p><div><h2 id="statement-title">The world can wait <em>until morning.</em></h2><p>FARTHER ISLAND is a fictional boutique-resort concept by OMORO WEB. No destination, rooms, rates or travel service exist — only a digital study in quiet arrival.</p></div>
     </section>
-
-    <!-- Visual Aesthetic -->
-    <section class="section">
-        <h2>Rich Visuals</h2>
-        <div class="grid">
-            <div class="box">
-                <h3>Dark Elegance</h3>
-                <p>Deep blacks, dark grays, and moody tones. High-contrast imagery against minimal typography creates dramatic visual impact.</p>
-            </div>
-            <div class="box">
-                <h3>Immersive Vision</h3>
-                <p>Full-screen imagery, video backgrounds, parallax scrolling, and layered compositions. Every pixel serves the narrative.</p>
-            </div>
-        </div>
+    <section class="hours" id="hours" aria-labelledby="hours-title">
+      <div class="hours__copy"><p class="micro">The same shore / three ways to see it</p><h2 id="hours-title">Light changes the meaning.</h2><p>Choose an hour. This visual study shifts the temperature of the landscape and the imagined rhythm of a stay.</p>
+        <div class="time-switch" role="group" aria-label="Change the time of day"><button type="button" data-time="dawn" aria-pressed="true">First light</button><button type="button" data-time="day" aria-pressed="false">High sun</button><button type="button" data-time="blue" aria-pressed="false">Blue hour</button></div>
+        <p class="time-label" id="time-label" aria-live="polite">05:42 / THE ISLAND WAKES</p>
+      </div>
+      <div class="hours__landscape" id="hour-landscape"><img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1800&q=88" alt="A wide, remote landscape seen across open water" loading="lazy"><span class="hours__stamp">Landscape study / season unassigned</span></div>
     </section>
-
-    <!-- Features -->
-    <section class="section">
-        <h2>Key Characteristics</h2>
-        <div class="grid">
-            <div class="box">
-                <h3>Full-Screen Experience</h3>
-                <p>Hero sections that command attention. Imagery that fills the viewport and creates emotional impact immediately.</p>
-            </div>
-            <div class="box">
-                <h3>Premium Photography</h3>
-                <p>High-end cinematography, atmospheric shots, and carefully composed visuals. Quality rivals film production.</p>
-            </div>
-            <div class="box">
-                <h3>Smooth Scroll Effects</h3>
-                <p>Parallax scrolling, fade-in effects, and transitions that feel cinematic. Motion creates anticipation and engagement.</p>
-            </div>
-            <div class="box">
-                <h3>Narrative Copy</h3>
-                <p>Storytelling-driven language. Copy that creates mood and atmosphere, drawing visitors into the brand's world.</p>
-            </div>
-        </div>
+    <section class="stays" id="stays" aria-labelledby="stays-title">
+      <div class="stays__head"><div><p class="micro">A room is a view held still</p><h2 id="stays-title">Choose your distance.</h2></div><div><p>Three imagined ways to arrive at the water. Scroll the sequence or use the controls.</p><div class="stay-controls"><button type="button" data-stay-scroll="-1" aria-label="Previous stay">←</button><button type="button" data-stay-scroll="1" aria-label="Next stay">→</button></div></div></div>
+      <div class="stay-rail" id="stay-rail">
+        <figure class="stay-frame"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=88" alt="A solitary path through a remote landscape" loading="lazy"><figcaption><h3>The ridge house</h3><p>Above the tree line / open sky, no agenda.</p></figcaption></figure>
+        <figure class="stay-frame"><img src="https://images.unsplash.com/photo-1483347756197-71ef80e95f73?auto=format&fit=crop&w=1600&q=88" alt="A secluded misty coastal landscape" loading="lazy"><figcaption><h3>The salt room</h3><p>Near the tide / slow mornings and long walks.</p></figcaption></figure>
+        <figure class="stay-frame"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=88" alt="A quiet lake embraced by mountains" loading="lazy"><figcaption><h3>The water cabin</h3><p>At the edge of the lake / close to nothing else.</p></figcaption></figure>
+      </div>
     </section>
-
-    <!-- Gallery -->
-    <section class="section">
-        <h2>Visual System</h2>
-        <div class="gallery">
-            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=90')">Photography</div>
-            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=90')">Atmosphere</div>
-            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=90')">Pacing</div>
-            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=90')">Emotion</div>
-        </div>
+    <section class="rituals" aria-labelledby="rituals-title">
+      <div class="rituals__head"><div><p class="micro">Not an itinerary</p><h2 id="rituals-title">Ways to spend<br>the unplanned.</h2></div><p>Each encounter is a small fiction — an invitation to imagine a slower resort experience, not a real service or activity booking.</p></div>
+      <div class="ritual-list">
+        <article class="ritual"><span>06:10</span><h3>Walk the tide line</h3><p>Let the shoreline set the pace. No route, no distance to cover.</p></article>
+        <article class="ritual"><span>13:40</span><h3>Lunch, wherever</h3><p>Something local, carried outside. The table can wait.</p></article>
+        <article class="ritual"><span>19:26</span><h3>Watch the last colour</h3><p>A horizon, a drink, and a little more silence than usual.</p></article>
+      </div>
     </section>
-
-    <!-- CTA -->
-    <section class="cta-section">
-        <h2>Immersive. Cinematic. Unforgettable.</h2>
-        <p>Ideal for luxury hotels, fine dining restaurants, travel brands, experiential brands, and film-inspired narratives.</p>
-        <div class="cta-buttons">
-            <a href="https://omoro-liart.vercel.app/contact" class="cta">START PROJECT</a>
-            <a href="index.html#concepts" class="cta" style="background: rgba(255,255,255,0.15);">EXPLORE OTHER CONCEPTS</a>
-        </div>
+    <section class="arrival" id="arrival" aria-labelledby="arrival-title">
+      <div class="arrival__copy"><p class="micro">A stay, as a quiet prototype</p><h2 id="arrival-title">Begin with an arrival.</h2><p>Try a local booking preview with a room and a length of stay. This demo sends nothing, stores nothing and cannot make a reservation.</p><button class="arrival__button" type="button" id="open-booking">Preview a stay <span aria-hidden="true">↗</span></button></div>
+      <div class="arrival__image"><img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1500&q=88" alt="Quiet coastal landscape at the edge of a fictional resort" loading="lazy"></div>
     </section>
+  </main>
+  <footer><div class="footer"><strong>FARTHER ISLAND / FICTIONAL RESORT STUDY</strong><nav aria-label="Footer navigation"><a href="index.html#concepts">← All concepts</a><a href="https://omoro-liart.vercel.app/">OMORO WEB ↗</a><a href="https://unsplash.com/license" target="_blank" rel="noreferrer">Image license ↗</a></nav></div><p class="footer__note">Fictional resort identity by OMORO WEB. No real destination, room inventory, rates, booking, or personal data handling. Concept name is provisional and not legal trademark clearance. Photography used under the Unsplash License.</p></footer>
+  <dialog id="booking-dialog" aria-labelledby="booking-title"><form class="booking" method="dialog"><div class="booking__top"><span class="micro">FARTHER ISLAND / LOCAL DEMO</span><button class="booking__close" type="button" aria-label="Close preview">×</button></div><h2 id="booking-title">A stay imagined.</h2><p>Choose a room and a number of nights. The preview stays in your browser and does not check availability or create a reservation.</p><div class="booking__select"><label for="room-select">Room study</label><select id="room-select"><option>The ridge house</option><option>The salt room</option><option>The water cabin</option></select><label for="night-select">Length of stay</label><select id="night-select"><option value="2">Two nights</option><option value="3">Three nights</option><option value="5">Five nights</option></select></div><button class="booking__submit" id="preview-stay" type="button">Preview the idea</button><p class="booking__result" id="booking-result" aria-live="polite"></p></form></dialog>
+  <script>
+    const timeModes = {
+      dawn: { label: '05:42 / THE ISLAND WAKES', tone: 'rgba(126,91,47,.48)', filter: 'saturate(.8) sepia(.16) brightness(1.04)' },
+      day: { label: '12:18 / THE SUN HOLDS', tone: 'rgba(175,160,119,.24)', filter: 'saturate(.72) brightness(1.12)' },
+      blue: { label: '20:06 / THE SHORE TURNS BLUE', tone: 'rgba(22,39,69,.65)', filter: 'saturate(.56) brightness(.77) hue-rotate(7deg)' }
+    };
+    document.querySelectorAll('[data-time]').forEach(button => button.addEventListener('click', () => {
+      const state = timeModes[button.dataset.time];
+      document.documentElement.style.setProperty('--scene', state.tone);
+      document.querySelector('.hero__image').style.filter = state.filter;
+      document.querySelector('.hours__landscape img').style.filter = state.filter;
+      document.querySelector('#time-label').textContent = state.label;
+      document.querySelectorAll('[data-time]').forEach(time => time.setAttribute('aria-pressed', String(time === button)));
+    }));
+    const stayRail = document.querySelector('#stay-rail');
+    document.querySelectorAll('[data-stay-scroll]').forEach(button => button.addEventListener('click', () => {
+      const movement = stayRail.clientWidth * .72 * Number(button.dataset.stayScroll);
+      stayRail.scrollBy({ left: movement, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    }));
+    const bookingDialog = document.querySelector('#booking-dialog');
+    document.querySelector('#open-booking').addEventListener('click', () => bookingDialog.showModal());
+    document.querySelector('.booking__close').addEventListener('click', () => bookingDialog.close());
+    document.querySelector('#preview-stay').addEventListener('click', () => {
+      const room = document.querySelector('#room-select').value;
+      const nights = document.querySelector('#night-select').value;
+      document.querySelector('#booking-result').textContent = `${room} / ${nights} nights — preview only. Nothing has been booked or sent.`;
+    });
+    bookingDialog.addEventListener('click', event => { if (event.target === bookingDialog) bookingDialog.close(); });
+  </script>
 </body>
 </html>
