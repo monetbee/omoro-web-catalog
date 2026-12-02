@@ -31,13 +31,8 @@ function getJapaneseText(path) {
 }
 
 function setupSurpriseInteractions() {
-    document.querySelectorAll('[data-reveal-hotspot]').forEach(button => {
-        button.addEventListener('click', () => {
-            const revealed = button.classList.toggle('is-revealed');
-            button.setAttribute('aria-pressed', String(revealed));
-        });
-    });
-
+    const rifts = Array.from(document.querySelectorAll('[data-rift]'));
+    const hero = document.querySelector('.hero');
     const trigger = document.querySelector('[data-surprise="tetris"]');
     const dialog = document.getElementById('tetrisDialog');
     const canvas = document.getElementById('tetrisBoard');
@@ -47,7 +42,67 @@ function setupSurpriseInteractions() {
     const restartButton = document.querySelector('[data-game-restart]');
     const closeButton = document.querySelector('[data-close-game]');
 
-    if (!trigger || !dialog || !canvas || !status || !scoreOutput || !linesOutput || !restartButton || !closeButton) return;
+    if (!hero || !trigger || !dialog || !canvas || !status || !scoreOutput || !linesOutput || !restartButton || !closeButton) return;
+
+    const revealTimers = new WeakMap();
+    const setRiftOpen = (rift, open) => {
+        rift.classList.toggle('is-open', open);
+        rift.setAttribute('aria-pressed', String(rift.classList.contains('is-held')));
+    };
+
+    rifts.forEach(rift => {
+        rift.addEventListener('click', () => {
+            if (rift === trigger) return;
+            const held = !rift.classList.contains('is-held');
+            rift.classList.toggle('is-held', held);
+            rift.classList.remove('is-spooked');
+            setRiftOpen(rift, held);
+        });
+        rift.addEventListener('focus', () => setRiftOpen(rift, true));
+        rift.addEventListener('blur', () => {
+            if (!rift.classList.contains('is-held')) setRiftOpen(rift, false);
+        });
+    });
+
+    document.addEventListener('pointermove', event => {
+        if (dialog.open || (event.pointerType !== 'mouse' && event.pointerType !== 'pen')) return;
+        const heroBounds = hero.getBoundingClientRect();
+        const insideHero = event.clientX >= heroBounds.left && event.clientX <= heroBounds.right &&
+            event.clientY >= heroBounds.top && event.clientY <= heroBounds.bottom;
+
+        rifts.forEach(rift => {
+            if (!insideHero) {
+                if (!rift.classList.contains('is-held') && document.activeElement !== rift) setRiftOpen(rift, false);
+                return;
+            }
+
+            const bounds = rift.getBoundingClientRect();
+            const dx = Math.max(bounds.left - event.clientX, 0, event.clientX - bounds.right);
+            const dy = Math.max(bounds.top - event.clientY, 0, event.clientY - bounds.bottom);
+            const distance = Math.hypot(dx, dy);
+            const nearby = distance < 118;
+            if (!rift.classList.contains('is-held') && document.activeElement !== rift) setRiftOpen(rift, nearby);
+
+            if (rift.dataset.rift === 'visitor' && nearby) {
+                const centerX = bounds.left + bounds.width / 2;
+                const centerY = bounds.top + bounds.height / 2;
+                const gaze = rift.querySelector('.odd-fellow__pupils');
+                if (gaze) {
+                    gaze.style.setProperty('--gaze-x', `${Math.max(-4, Math.min(4, (event.clientX - centerX) / 18))}px`);
+                    gaze.style.setProperty('--gaze-y', `${Math.max(-4, Math.min(4, (event.clientY - centerY) / 18))}px`);
+                }
+
+                if (distance < 19 && !revealTimers.has(rift)) {
+                    rift.classList.add('is-spooked');
+                    const timer = setTimeout(() => {
+                        rift.classList.remove('is-spooked');
+                        revealTimers.delete(rift);
+                    }, 650);
+                    revealTimers.set(rift, timer);
+                }
+            }
+        });
+    });
 
     const context = canvas.getContext('2d');
     if (!context) {
@@ -58,8 +113,8 @@ function setupSurpriseInteractions() {
     }
 
     const columns = 10;
-    const rows = 18;
-    const cellSize = 20;
+    const rows = 20;
+    const cellSize = 28;
     const shapes = {
         I: [[1, 1, 1, 1]],
         O: [[1, 1], [1, 1]],
@@ -94,10 +149,10 @@ function setupSurpriseInteractions() {
 
     function drawBoard() {
         context.clearRect(0, 0, canvas.width, canvas.height);
-        context.fillStyle = '#fafafa';
+        context.fillStyle = '#f7f4ec';
         context.fillRect(0, 0, canvas.width, canvas.height);
 
-        context.strokeStyle = 'rgba(0, 0, 0, 0.07)';
+        context.strokeStyle = 'rgba(17, 16, 15, 0.08)';
         context.lineWidth = 1;
         for (let x = 0; x <= columns; x += 1) {
             context.beginPath();
@@ -113,7 +168,7 @@ function setupSurpriseInteractions() {
         }
 
         board.forEach((row, y) => row.forEach((occupied, x) => {
-            if (occupied) drawBlock(x, y, '#111111', 1.5);
+            if (occupied) drawBlock(x, y, '#171615', 2);
         }));
 
         if (!piece) return;
@@ -121,8 +176,8 @@ function setupSurpriseInteractions() {
         while (!collides(piece.shape, piece.x, ghostY + 1)) ghostY += 1;
         piece.shape.forEach((row, y) => row.forEach((occupied, x) => {
             if (!occupied) return;
-            if (ghostY !== piece.y) drawBlock(piece.x + x, ghostY + y, 'rgba(0, 0, 0, 0.12)', 2);
-            drawBlock(piece.x + x, piece.y + y, '#ff006e', 1.5);
+            if (ghostY !== piece.y) drawBlock(piece.x + x, ghostY + y, 'rgba(17, 16, 15, 0.12)', 3);
+            drawBlock(piece.x + x, piece.y + y, '#ff006e', 2);
         }));
     }
 
@@ -140,6 +195,7 @@ function setupSurpriseInteractions() {
         gameOver = true;
         clearInterval(timer);
         timer = undefined;
+        status.textContent = currentLang === 'jp' ? getJapaneseText('surprises.gameOver') : 'GAME OVER';
         status.classList.add('is-visible');
     }
 
@@ -228,6 +284,7 @@ function setupSurpriseInteractions() {
         score = 0;
         clearedLines = 0;
         gameOver = false;
+        status.textContent = '';
         status.classList.remove('is-visible');
         updateStats();
         drawNextPiece();
@@ -259,6 +316,11 @@ function setupSurpriseInteractions() {
 
     trigger.addEventListener('click', () => {
         if (!dialog.open) dialog.showModal();
+        document.body.classList.add('game-world-open');
+        rifts.forEach(rift => {
+            rift.classList.remove('is-open', 'is-held', 'is-spooked');
+            rift.setAttribute('aria-pressed', 'false');
+        });
         startGame();
     });
     closeButton.addEventListener('click', () => dialog.close());
@@ -266,9 +328,8 @@ function setupSurpriseInteractions() {
     dialog.addEventListener('close', () => {
         clearInterval(timer);
         timer = undefined;
-    });
-    dialog.addEventListener('click', event => {
-        if (event.target === dialog) dialog.close();
+        document.body.classList.remove('game-world-open');
+        trigger.focus();
     });
     document.addEventListener('keydown', handleKeydown);
     dialog.querySelectorAll('[data-game-action]').forEach(button => {
