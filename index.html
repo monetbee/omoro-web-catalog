@@ -115,7 +115,7 @@
             <div class="game-world__board">
                 <span class="game-world__board-index" aria-hidden="true" data-en="10 × 20 / PLAYFIELD" data-i18n="surprises.boardIndex">10 × 20 / PLAYFIELD</span>
                 <div class="tetris-board-wrap">
-                    <canvas class="tetris-board" id="tetrisBoard" width="280" height="560" aria-label="Paper Riot game board" data-i18n-aria-label="surprises.boardLabel" data-original-aria-label="Paper Riot game board"></canvas>
+                    <canvas class="tetris-board" id="tetrisBoard" width="280" height="560" tabindex="0" autofocus aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Space" aria-describedby="tetrisInstructions" aria-label="Paper Riot game board" data-i18n-aria-label="surprises.boardLabel" data-original-aria-label="Paper Riot game board"></canvas>
                     <p class="tetris-status" id="tetrisStatus" data-en="GAME OVER" data-i18n="surprises.gameOver" aria-live="polite" aria-atomic="true"></p>
                 </div>
             </div>
@@ -125,7 +125,7 @@
                     <div class="game-world__stat"><span data-en="LINES" data-i18n="surprises.lines">LINES</span><strong id="tetrisLines">00</strong></div>
                 </div>
                 <button class="game-world__restart" type="button" data-game-restart data-en="START A NEW RIOT" data-i18n="surprises.restart">START A NEW RIOT</button>
-                <p class="game-world__instructions" data-en="← → MOVE &nbsp;·&nbsp; ↑ ROTATE &nbsp;·&nbsp; ↓ DROP &nbsp;·&nbsp; SPACE SLAM" data-i18n="surprises.instructions">← → MOVE · ↑ ROTATE · ↓ DROP · SPACE SLAM</p>
+                <p class="game-world__instructions" id="tetrisInstructions" data-en="← → MOVE &nbsp;·&nbsp; ↑ ROTATE &nbsp;·&nbsp; ↓ DROP &nbsp;·&nbsp; SPACE SLAM" data-i18n="surprises.instructions">← → MOVE · ↑ ROTATE · ↓ DROP · SPACE SLAM</p>
                 <div class="game-world__touch-controls" role="group" aria-label="Paper Riot controls" data-i18n-aria-label="surprises.controlsLabel" data-original-aria-label="Paper Riot controls">
                     <button type="button" data-game-action="left" aria-label="Move left" data-i18n-aria-label="surprises.moveLeft" data-original-aria-label="Move left">←</button>
                     <button type="button" data-game-action="rotate" aria-label="Rotate piece" data-i18n-aria-label="surprises.rotate" data-original-aria-label="Rotate piece">↻</button>
