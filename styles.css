@@ -368,6 +368,42 @@ section {
     transition: transform 0.12s ease-out;
 }
 
+.dont-touch__expression {
+    display: none;
+    fill: #11100f;
+    stroke: #11100f;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dont-touch__expression--shocked circle {
+    fill: #fffefa;
+}
+
+.dont-touch__expression--shocked ellipse {
+    fill: #11100f;
+    stroke: none;
+}
+
+.dont-touch__expression--shocked .dont-touch__shock-mouth {
+    fill: #11100f;
+}
+
+.dont-touch__grumpy-mouth {
+    fill: none;
+    stroke: #11100f;
+    stroke-width: 3;
+}
+
+.dont-touch__happy-mouth {
+    display: none;
+    fill: var(--accent);
+    stroke: #11100f;
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
 .dont-touch__mouth {
     fill: var(--accent);
     stroke: #11100f;
@@ -376,6 +412,16 @@ section {
 }
 
 .dont-touch__stud {
+    fill: var(--accent);
+}
+
+.dont-touch__droplets {
+    fill: #11100f;
+    opacity: 0;
+    transition: opacity 0.22s ease-out;
+}
+
+.dont-touch__droplet-accent {
     fill: var(--accent);
 }
 
@@ -409,7 +455,7 @@ section {
 .dont-touch__sign-copy {
     font-size: 0.62rem;
     font-weight: 900;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.01em;
     white-space: nowrap;
 }
 
@@ -427,25 +473,178 @@ section {
     font-weight: 900;
 }
 
-.dont-touch__scribble {
+.dont-touch__bucket,
+.dont-touch__splash {
     position: absolute;
-    top: 9%;
-    left: clamp(150px, 14vw, 190px);
-    width: 130px;
-    height: 90px;
     overflow: visible;
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
     opacity: 0;
     pointer-events: none;
 }
 
-.dont-touch__scribble path:first-child {
-    stroke-dasharray: 340;
-    stroke-dashoffset: 340;
+.dont-touch__bucket {
+    z-index: 1;
+    bottom: calc(100% - 100vh + 1.5rem);
+    left: 0.5rem;
+    width: clamp(230px, 27vw, 310px);
+    height: auto;
+    transform: translateY(28px) rotate(-3deg);
+    transition: opacity 0.16s ease-out, transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dont-touch__bucket-body,
+.dont-touch__bucket-rim {
+    fill: #fffefa;
+    stroke: #11100f;
+    stroke-width: 5;
+    stroke-linejoin: round;
+}
+
+.dont-touch__bucket-rim {
+    fill: var(--accent);
+}
+
+.dont-touch__bucket-water,
+.dont-touch__bucket-detail {
+    fill: none;
+    stroke: #11100f;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.dont-touch__splash {
+    z-index: 2;
+    bottom: calc(100% - 100vh + 4rem);
+    left: -0.5rem;
+    width: clamp(280px, 34vw, 390px);
+    height: auto;
+    fill: #11100f;
+    stroke: #11100f;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform: scale(0.52) translateY(35px);
+    transform-origin: 50% 100%;
+}
+
+.dont-touch__splash-wave,
+.dont-touch__splash-accent {
+    fill: none;
+}
+
+.dont-touch__splash-accent,
+.dont-touch__splash-drop {
+    stroke: var(--accent);
+}
+
+.dont-touch__towel-rift {
+    position: absolute;
+    z-index: 3;
+    top: calc(50% - 155px);
+    left: clamp(190px, 22vw, 285px);
+    width: 66px;
+    height: 44px;
+    pointer-events: auto;
+}
+
+.dont-touch__rift-button {
+    position: absolute;
+    top: 12px;
+    left: 7px;
+    width: 51px;
+    height: 15px;
+    padding: 0;
+    border: 0;
+    background: #11100f;
+    clip-path: polygon(0 41%, 22% 28%, 38% 52%, 54% 17%, 71% 43%, 100% 30%, 94% 74%, 68% 89%, 52% 62%, 35% 92%, 18% 66%, 3% 82%);
+    cursor: pointer;
+    transition: transform 0.16s ease-out;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.dont-touch__rift-button:hover,
+.dont-touch__rift-button:focus-visible {
+    transform: scaleX(1.16);
+}
+
+.dont-touch__rift-button:focus-visible,
+.dont-touch__towel:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.dont-touch__towel {
+    position: absolute;
+    z-index: 4;
+    display: block;
+    width: 88px;
+    height: 54px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    opacity: 0;
+    pointer-events: none;
+    cursor: grab;
+    touch-action: none;
+    transform: rotate(-8deg) scale(0.82);
+    transition: opacity 0.18s ease-out, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.dont-touch__towel[hidden] {
+    display: none;
+}
+
+.hero-surprises.is-towel-revealed .dont-touch__towel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: rotate(-8deg) scale(1);
+}
+
+.dont-touch__towel.is-dragging {
+    z-index: 6;
+    cursor: grabbing;
+    transform: rotate(0) scale(1.05);
+    transition: none;
+}
+
+.dont-touch__towel svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.dont-touch__towel-cloth {
+    fill: #fffefa;
+    stroke: #11100f;
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+.dont-touch__towel-fold {
+    fill: none;
+    stroke: #77736f;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.dont-touch__towel-stitch {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+.dont-touch__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
 }
 
 .dont-touch.is-curious .dont-touch__drawing {
@@ -456,20 +655,72 @@ section {
     transform: translate(5px, -50%) rotate(-1deg);
 }
 
+.dont-touch.is-suspense .dont-touch__drawing {
+    animation: dontTouchHold 0.42s ease-in both;
+}
+
 .dont-touch.is-startled .dont-touch__drawing {
-    animation: dontTouchFlinch 0.58s steps(2, end);
+    animation: dontTouchShock 0.24s ease-out both;
 }
 
-.dont-touch.is-startled .dont-touch__sign {
-    animation: dontTouchSignJolt 0.72s cubic-bezier(0.2, 0.8, 0.2, 1);
+.dont-touch.is-falling .dont-touch__drawing {
+    animation: dontTouchDrop 0.64s cubic-bezier(0.58, 0.04, 0.86, 0.27) both;
 }
 
-.dont-touch.is-doodled .dont-touch__scribble {
+.dont-touch.is-splashed .dont-touch__drawing {
+    opacity: 0;
+}
+
+.dont-touch.is-returning .dont-touch__drawing {
+    animation: dontTouchReturn 0.52s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.dont-touch.is-startled .dont-touch__normal-eyes,
+.dont-touch.is-wet .dont-touch__normal-eyes,
+.dont-touch.is-wiping .dont-touch__normal-eyes,
+.dont-touch.is-startled .dont-touch__normal-mouth,
+.dont-touch.is-wet .dont-touch__normal-mouth,
+.dont-touch.is-wiping .dont-touch__normal-mouth,
+.dont-touch.is-dry-happy .dont-touch__normal-mouth {
+    display: none;
+}
+
+.dont-touch.is-startled .dont-touch__expression--shocked,
+.dont-touch.is-wet:not(.is-wiping) .dont-touch__expression--grumpy,
+.dont-touch.is-wiping .dont-touch__expression--wiping,
+.dont-touch.is-dry-happy .dont-touch__happy-mouth {
+    display: block;
+}
+
+.dont-touch.is-wet .dont-touch__droplets {
+    opacity: var(--wetness, 1);
+}
+
+.dont-touch.is-wiping .dont-touch__droplets {
+    opacity: var(--wetness, 1);
+}
+
+.dont-touch.is-falling .dont-touch__sign {
+    animation: dontTouchSignDrop 0.58s cubic-bezier(0.58, 0.04, 0.86, 0.27) both;
+}
+
+.dont-touch.is-splashed .dont-touch__sign {
+    opacity: 0;
+}
+
+.dont-touch.is-returning .dont-touch__sign {
     opacity: 1;
+    transition: opacity 0.24s ease-out;
 }
 
-.dont-touch.is-doodled .dont-touch__scribble path:first-child {
-    animation: dontTouchScribble 0.68s steps(7, end) both;
+.hero-surprises.is-bucket-active .dont-touch__bucket {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+}
+
+.hero-surprises.is-splash-active .dont-touch__splash {
+    opacity: 1;
+    animation: dontTouchSplash 0.56s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .dont-touch:focus-visible .dont-touch__sign {
@@ -477,20 +728,36 @@ section {
     outline-offset: 4px;
 }
 
-@keyframes dontTouchFlinch {
-    0%, 100% { transform: translateX(18px) rotate(2deg); }
-    28% { transform: translate(-2px, -13px) rotate(-8deg); }
-    58% { transform: translate(9px, 2px) rotate(4deg); }
+@keyframes dontTouchHold {
+    0%, 100% { transform: translateX(-8px); }
+    50% { transform: translateX(-5px) rotate(-1deg); }
 }
 
-@keyframes dontTouchSignJolt {
-    0%, 100% { transform: translate(5px, -50%) rotate(-1deg); }
-    35% { transform: translate(18px, -50%) rotate(13deg); }
-    70% { transform: translate(1px, -50%) rotate(-12deg); }
+@keyframes dontTouchShock {
+    0% { transform: translate(-8px, -7px) rotate(-3deg); }
+    45% { transform: translate(-8px, -17px) rotate(3deg); }
+    100% { transform: translate(-8px, -7px) rotate(0); }
 }
 
-@keyframes dontTouchScribble {
-    to { stroke-dashoffset: 0; }
+@keyframes dontTouchDrop {
+    0% { transform: translate(-8px, -7px) rotate(0); opacity: 1; }
+    18% { transform: translate(-8px, -21px) rotate(-3deg); }
+    100% { transform: translate(18px, 22vh) rotate(11deg); opacity: 0.9; }
+}
+
+@keyframes dontTouchReturn {
+    from { transform: translate(18px, 22vh) rotate(11deg); opacity: 0.7; }
+    to { transform: translateX(-8px); opacity: 1; }
+}
+
+@keyframes dontTouchSignDrop {
+    to { transform: translate(26px, 28vh) rotate(24deg); opacity: 0; }
+}
+
+@keyframes dontTouchSplash {
+    0% { transform: scale(0.42) translateY(35px); }
+    48% { transform: scale(1.06) translateY(-5px); }
+    100% { transform: scale(1) translateY(0); }
 }
 
 @media (max-width: 768px) {
@@ -519,15 +786,42 @@ section {
     }
 
     .dont-touch__sign-copy {
-        font-size: 0.55rem;
+        font-size: 0.58rem;
     }
 
-    .dont-touch__scribble {
-        top: 2%;
-        left: 164px;
-        width: 76px;
-        height: 56px;
-        stroke-width: 5;
+    .dont-touch__towel-rift {
+        top: auto;
+        bottom: clamp(148px, 20vh, 190px);
+        left: 176px;
+        transform: scale(0.88);
+        transform-origin: left center;
+    }
+
+    .dont-touch__bucket {
+        bottom: calc(100% - 100vh + 1rem);
+        left: -0.6rem;
+        width: min(58vw, 250px);
+    }
+
+    .dont-touch__splash {
+        bottom: calc(100% - 100vh + 3.5rem);
+        left: -0.7rem;
+        width: min(74vw, 320px);
+    }
+
+    @keyframes dontTouchDrop {
+        0% { transform: translate(-8px, -7px) rotate(0); opacity: 1; }
+        18% { transform: translate(-8px, -16px) rotate(-3deg); }
+        100% { transform: translate(14px, 15vh) rotate(10deg); opacity: 0.9; }
+    }
+
+    @keyframes dontTouchReturn {
+        from { transform: translate(14px, 15vh) rotate(10deg); opacity: 0.7; }
+        to { transform: translateX(-8px); opacity: 1; }
+    }
+
+    @keyframes dontTouchSignDrop {
+        to { transform: translate(18px, 15vh) rotate(24deg); opacity: 0; }
     }
 }
 
@@ -546,19 +840,27 @@ section {
     .dont-touch__drawing,
     .dont-touch__pupils,
     .dont-touch__sign,
-    .dont-touch__scribble,
-    .dont-touch__scribble path {
+    .dont-touch__bucket,
+    .dont-touch__splash,
+    .dont-touch__towel,
+    .dont-touch__droplets {
         animation: none !important;
         transition: none !important;
     }
 
-    .dont-touch__drawing,
     .dont-touch__pupils {
         transform: none !important;
     }
 
-    .dont-touch__scribble path:first-child {
-        stroke-dashoffset: 0;
+    .dont-touch.is-falling .dont-touch__drawing,
+    .dont-touch.is-returning .dont-touch__drawing {
+        transform: translateX(-8px) !important;
+        opacity: 1 !important;
+    }
+
+    .dont-touch__bucket,
+    .dont-touch__splash {
+        transform: none !important;
     }
 }
 

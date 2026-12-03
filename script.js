@@ -3,6 +3,8 @@ let currentLang = 'en';
 let requestedLang = localStorage.getItem('omoroLang') === 'jp' ? 'jp' : 'en';
 let japaneseContent;
 let japaneseContentRequest;
+let englishContent;
+let englishContentRequest;
 
 // Set initial language on page load
 document.addEventListener('DOMContentLoaded', () => {
@@ -29,11 +31,49 @@ function setupLanguageToggle() {
 function setupDontTouchInteraction() {
     const hero = document.querySelector('.hero');
     const character = document.querySelector('[data-dont-touch]');
-    if (!hero || !character) return;
+    const surprises = hero && hero.querySelector('.hero-surprises');
+    const drawing = character && character.querySelector('.dont-touch__drawing');
+    const towelRift = hero && hero.querySelector('.dont-touch__towel-rift');
+    const towelRiftButton = towelRift && towelRift.querySelector('[data-towel-rift]');
+    const towel = hero && hero.querySelector('[data-dont-touch-towel]');
+    const status = hero && hero.querySelector('[data-dont-touch-status]');
+    if (!hero || !surprises || !character || !drawing || !towelRift || !towelRiftButton || !towel || !status) return;
 
     const pupils = character.querySelector('.dont-touch__pupils');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let resetTimer;
+    const timers = new Set();
+    const mobileLayout = window.matchMedia('(max-width: 768px)');
+    let state = 'dry';
+    let towelDrag;
+    let towelX = 0;
+    let towelY = 0;
+    let wipeProgress = 0;
+    let wipeAnnounced = false;
+
+    const positionTowelRift = () => {
+        if (!mobileLayout.matches) {
+            towelRift.style.removeProperty('top');
+            towelRift.style.removeProperty('bottom');
+            return;
+        }
+
+        const cta = hero.querySelector('.hero-cta');
+        if (!cta) return;
+        const stageBounds = surprises.getBoundingClientRect();
+        const characterBounds = character.getBoundingClientRect();
+        const ctaBounds = cta.getBoundingClientRect();
+        const riftHeight = towelRift.getBoundingClientRect().height;
+        const targetTop = Math.min(
+            Math.max(characterBounds.top - 46, ctaBounds.bottom + 14),
+            stageBounds.bottom - riftHeight - 12
+        );
+        towelRift.style.bottom = 'auto';
+        towelRift.style.top = `${Math.max(0, targetTop - stageBounds.top)}px`;
+    };
+
+    positionTowelRift();
+    window.addEventListener('resize', positionTowelRift, { passive: true });
+    window.addEventListener('omoro:languagechange', positionTowelRift);
 
     if (!reducedMotion && pupils) {
         hero.addEventListener('pointermove', event => {
@@ -55,12 +95,200 @@ function setupDontTouchInteraction() {
         });
     }
 
-    character.addEventListener('click', () => {
-        window.clearTimeout(resetTimer);
-        character.classList.add('is-startled', 'is-doodled');
-        resetTimer = window.setTimeout(() => {
-            character.classList.remove('is-startled', 'is-doodled');
-        }, 3200);
+    const setState = nextState => {
+        state = nextState;
+        surprises.dataset.dontTouchState = nextState;
+    };
+
+    const setStatus = key => {
+        status.textContent = getInteractionText(`surprises.${key}`);
+    };
+
+    const schedule = (callback, delay) => {
+        const timer = window.setTimeout(() => {
+            timers.delete(timer);
+            callback();
+        }, reducedMotion ? 0 : delay);
+        timers.add(timer);
+    };
+
+    const clearTimers = () => {
+        timers.forEach(timer => window.clearTimeout(timer));
+        timers.clear();
+    };
+
+    const hideTowel = () => {
+        surprises.classList.remove('is-towel-revealed');
+        towel.classList.remove('is-dragging');
+        towel.hidden = true;
+        towel.style.removeProperty('left');
+        towel.style.removeProperty('top');
+        towelX = 0;
+        towelY = 0;
+    };
+
+    const revealTowel = () => {
+        surprises.classList.add('is-towel-revealed');
+        if (towel.hidden) {
+            towel.hidden = false;
+            const stageBounds = surprises.getBoundingClientRect();
+            const riftBounds = towelRift.getBoundingClientRect();
+            towelX = riftBounds.left - stageBounds.left + riftBounds.width / 2 - towel.offsetWidth / 2;
+            const belowRift = riftBounds.bottom - stageBounds.top + 10;
+            const bottomLimit = stageBounds.height - towel.offsetHeight - 14;
+            towelY = belowRift <= bottomLimit
+                ? belowRift
+                : Math.max(0, riftBounds.top - stageBounds.top - towel.offsetHeight + 16);
+            towel.style.left = `${towelX}px`;
+            towel.style.top = `${towelY}px`;
+        }
+    };
+
+    const finishDrying = () => {
+        if (state !== 'wet') return;
+        const returnFocus = document.activeElement === towel;
+        if (towelDrag) {
+            const pointerId = towelDrag.pointerId;
+            towelDrag = undefined;
+            if (towel.hasPointerCapture(pointerId)) towel.releasePointerCapture(pointerId);
+        }
+        setState('dry');
+        character.classList.remove('is-wet', 'is-wiping');
+        character.classList.add('is-dry-happy');
+        character.style.setProperty('--wetness', '0');
+        wipeProgress = 0;
+        setStatus('dryStatus');
+        hideTowel();
+        if (returnFocus) character.focus();
+        schedule(() => {
+            character.classList.remove('is-dry-happy');
+            character.style.removeProperty('--wetness');
+            status.textContent = '';
+        }, 850);
+    };
+
+    const startDrop = () => {
+        if (state !== 'dry' && state !== 'wet') return;
+        clearTimers();
+        towelDrag = undefined;
+        towel.classList.remove('is-dragging');
+        hideTowel();
+        wipeAnnounced = false;
+        wipeProgress = 0;
+        character.style.removeProperty('--wetness');
+        character.classList.remove('is-wet', 'is-wiping', 'is-dry-happy', 'is-startled', 'is-falling', 'is-splashed', 'is-returning');
+        character.classList.add('is-suspense');
+        character.disabled = true;
+        surprises.classList.remove('is-bucket-active', 'is-splash-active');
+        setState('splash');
+        setStatus('splashStart');
+
+        schedule(() => {
+            character.classList.remove('is-suspense');
+            character.classList.add('is-startled');
+            schedule(() => {
+                character.classList.remove('is-startled');
+                character.classList.add('is-falling');
+                surprises.classList.add('is-bucket-active');
+                schedule(() => {
+                    character.classList.remove('is-falling');
+                    character.classList.add('is-splashed');
+                    surprises.classList.add('is-splash-active');
+                    setStatus('splashImpact');
+                    schedule(() => {
+                        character.classList.remove('is-splashed');
+                        character.classList.add('is-returning');
+                        surprises.classList.remove('is-splash-active');
+                        schedule(() => {
+                            character.classList.remove('is-returning');
+                            character.classList.add('is-wet');
+                            surprises.classList.remove('is-bucket-active');
+                            character.disabled = false;
+                            setState('wet');
+                            setStatus('wetStatus');
+                        }, 520);
+                    }, 560);
+                }, 640);
+            }, 240);
+        }, 420);
+    };
+
+    character.addEventListener('click', startDrop);
+
+    towelRiftButton.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse' || event.pointerType === 'pen') revealTowel();
+    });
+    towelRiftButton.addEventListener('focus', revealTowel);
+    towelRiftButton.addEventListener('click', () => {
+        revealTowel();
+    });
+
+    towel.addEventListener('pointerdown', event => {
+        if (state === 'splash' || towel.hidden) return;
+        event.preventDefault();
+        const bounds = surprises.getBoundingClientRect();
+        towelDrag = {
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            startY: event.clientY,
+            lastX: event.clientX,
+            lastY: event.clientY,
+            stageWidth: bounds.width,
+            stageHeight: bounds.height
+        };
+        towel.classList.add('is-dragging');
+        towel.setPointerCapture(event.pointerId);
+    });
+
+    towel.addEventListener('pointermove', event => {
+        if (!towelDrag || event.pointerId !== towelDrag.pointerId) return;
+        const dx = event.clientX - towelDrag.startX;
+        const dy = event.clientY - towelDrag.startY;
+        towelX = Math.max(0, Math.min(towelDrag.stageWidth - towel.offsetWidth, towelX + dx));
+        towelY = Math.max(0, Math.min(towelDrag.stageHeight - towel.offsetHeight, towelY + dy));
+        towel.style.left = `${towelX}px`;
+        towel.style.top = `${towelY}px`;
+        towelDrag.startX = event.clientX;
+        towelDrag.startY = event.clientY;
+
+        if (state === 'wet') {
+            const target = drawing.getBoundingClientRect();
+            const towelBounds = towel.getBoundingClientRect();
+            const centerX = towelBounds.left + towelBounds.width / 2;
+            const centerY = towelBounds.top + towelBounds.height / 2;
+            const overCharacter = centerX >= target.left && centerX <= target.right &&
+                centerY >= target.top && centerY <= target.bottom;
+
+            if (overCharacter) {
+                const distance = Math.hypot(event.clientX - towelDrag.lastX, event.clientY - towelDrag.lastY);
+                wipeProgress = Math.min(1, wipeProgress + distance / 150);
+                character.style.setProperty('--wetness', String(1 - wipeProgress));
+                character.classList.add('is-wiping');
+                if (!wipeAnnounced) {
+                    setStatus('wipeStatus');
+                    wipeAnnounced = true;
+                }
+                if (wipeProgress >= 1) {
+                    finishDrying();
+                    return;
+                }
+            }
+        }
+
+        towelDrag.lastX = event.clientX;
+        towelDrag.lastY = event.clientY;
+    });
+
+    const stopTowelDrag = event => {
+        if (!towelDrag || event.pointerId !== towelDrag.pointerId) return;
+        towelDrag = undefined;
+        towel.classList.remove('is-dragging');
+        character.classList.remove('is-wiping');
+    };
+    towel.addEventListener('pointerup', stopTowelDrag);
+    towel.addEventListener('pointercancel', stopTowelDrag);
+    towel.addEventListener('click', event => {
+        if (event.detail === 0 && state === 'wet') finishDrying();
     });
 }
 
@@ -164,6 +392,31 @@ function getJapaneseText(path) {
     const text = path.split('.').reduce((value, key) => value && value[key], japaneseContent);
     if (typeof text !== 'string') throw new Error(`Missing Japanese content: ${path}`);
     return text;
+}
+
+function loadEnglishContent() {
+    if (!englishContentRequest) {
+        englishContentRequest = fetch('content/en.json', { cache: 'no-cache' }).then(response => {
+            if (!response.ok) throw new Error(`English content request failed: ${response.status}`);
+            return response.json();
+        }).then(content => {
+            englishContent = content;
+        }).catch(error => {
+            englishContentRequest = undefined;
+            throw error;
+        });
+    }
+    return englishContentRequest;
+}
+
+function getEnglishText(path) {
+    const text = path.split('.').reduce((value, key) => value && value[key], englishContent);
+    if (typeof text !== 'string') throw new Error(`Missing English content: ${path}`);
+    return text;
+}
+
+function getInteractionText(path) {
+    return currentLang === 'jp' ? getJapaneseText(path) : getEnglishText(path);
 }
 
 function setupSurpriseInteractions() {
@@ -510,12 +763,25 @@ async function setLanguage(lang) {
             }
             return;
         }
+    } else {
+        try {
+            await loadEnglishContent();
+        } catch (error) {
+            if (requestedLang === lang) {
+                requestedLang = currentLang;
+                console.error('Unable to load English content:', error);
+                alert('Unable to load English content. Please check content/en.json and try again.');
+            }
+            return;
+        }
     }
     if (requestedLang !== lang) return;
 
     document.querySelectorAll('[data-en][data-i18n]').forEach(el => {
         if (lang === 'en') {
-            if (el.tagName === 'OPTION') el.textContent = el.dataset.en;
+            const englishKey = el.dataset.enJson;
+            if (englishKey) el.textContent = getEnglishText(englishKey);
+            else if (el.tagName === 'OPTION') el.textContent = el.dataset.en;
             else el.innerHTML = el.dataset.en;
         } else {
             const lines = getJapaneseText(el.dataset.i18n).split('\n');
@@ -532,7 +798,11 @@ async function setLanguage(lang) {
     });
     [['title', 'i18nTitle', 'originalTitle'], ['aria-label', 'i18nAriaLabel', 'originalAriaLabel'], ['content', 'i18nContent', 'originalContent']].forEach(([attribute, key, original]) => {
         document.querySelectorAll(`[data-${attribute === 'aria-label' ? 'i18n-aria-label' : `i18n-${attribute}`}]`).forEach(el => {
-            el.setAttribute(attribute, lang === 'en' ? el.dataset[original] : getJapaneseText(el.dataset[key]));
+            const englishAttributeKey = attribute === 'aria-label' ? el.dataset.enJsonAriaLabel : null;
+            const value = lang === 'en'
+                ? (englishAttributeKey ? getEnglishText(englishAttributeKey) : el.dataset[original])
+                : getJapaneseText(el.dataset[key]);
+            el.setAttribute(attribute, value);
         });
     });
     currentLang = lang;
@@ -546,6 +816,7 @@ async function setLanguage(lang) {
 
     // Update document lang attribute
     document.documentElement.lang = lang === 'en' ? 'en' : 'ja';
+    window.dispatchEvent(new Event('omoro:languagechange'));
 }
 
 // Form submission handler

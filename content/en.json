@@ -1,0 +1,13 @@
+{
+  "surprises": {
+    "dontTouchLabel": "Don't push it, okay?",
+    "dontTouchAriaLabel": "A sign says “Don't push it, okay?” Press it to splash the character.",
+    "towelRiftAriaLabel": "A small tear hides a towel. Tap to reveal it.",
+    "towelAriaLabel": "Drag the towel over the character to dry them. It only works when they're wet; nothing happens when they're dry. Press Enter to wipe.",
+    "splashStart": "…You did.",
+    "splashImpact": "SPLASH.",
+    "wetStatus": "Soaked, and staring back in silence. Try drying them with the towel.",
+    "wipeStatus": "The towel is at work.",
+    "dryStatus": "All dry. A smile, just for a second."
+  }
+}
