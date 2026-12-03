@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupSmoothScroll();
     setupDontTouchInteraction();
     setupSurpriseInteractions();
+    setupCreativeLab();
 });
 
 function setupLanguageToggle() {
@@ -61,6 +62,102 @@ function setupDontTouchInteraction() {
             character.classList.remove('is-startled', 'is-doodled');
         }, 3200);
     });
+}
+
+function setupCreativeLab() {
+    const workbench = document.querySelector('[data-lab-root]');
+    if (!workbench) return;
+
+    const preview = workbench.querySelector('[data-lab-site]');
+    const stageButtons = Array.from(workbench.querySelectorAll('[data-lab-stage]'));
+    const stageNumber = workbench.querySelector('[data-lab-stage-number]');
+    const progress = workbench.querySelector('[data-lab-progress]');
+    const intensity = workbench.querySelector('[data-lab-intensity]');
+    const intensityValue = workbench.querySelector('#labIntensityValue');
+    const interveneButton = workbench.querySelector('[data-lab-intervene]');
+    const steepButton = workbench.querySelector('[data-lab-steep]');
+
+    if (!preview || !stageButtons.length || !stageNumber || !progress || !intensity || !intensityValue || !interveneButton || !steepButton) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function setStage(value) {
+        const stage = Math.max(1, Math.min(5, Number(value)));
+        workbench.dataset.stage = String(stage);
+        preview.dataset.stage = String(stage);
+        stageButtons.forEach(button => {
+            const selected = Number(button.dataset.labStage) === stage;
+            button.setAttribute('aria-pressed', String(selected));
+        });
+        stageNumber.textContent = `${String(stage).padStart(2, '0')} / 05`;
+        progress.style.width = `${stage * 20}%`;
+        interveneButton.disabled = stage < 3;
+
+        if (stage < 3) {
+            preview.classList.remove('is-interrupted');
+            interveneButton.setAttribute('aria-pressed', 'false');
+        }
+
+        if (stage < 4) {
+            resetCursorResponse();
+        }
+    }
+
+    function resetCursorResponse() {
+        preview.style.removeProperty('--lab-cursor-x');
+        preview.style.removeProperty('--lab-cursor-y');
+        preview.style.removeProperty('--lab-away-x');
+        preview.style.removeProperty('--lab-away-y');
+        preview.style.removeProperty('--lab-gaze-x');
+        preview.style.removeProperty('--lab-gaze-y');
+    }
+
+    function updateDirection() {
+        const amount = Number(intensity.value);
+        const offset = amount - 48;
+        preview.style.setProperty('--lab-tilt', `${(offset * 0.09).toFixed(2)}deg`);
+        preview.style.setProperty('--lab-shift', `${(offset * 0.22).toFixed(1)}px`);
+        preview.style.setProperty('--lab-spacing', `${((amount / 100 - 0.48) * 0.08).toFixed(3)}em`);
+        intensityValue.value = `${amount}%`;
+        intensityValue.textContent = `${amount}%`;
+    }
+
+    stageButtons.forEach(button => {
+        button.addEventListener('click', () => setStage(button.dataset.labStage));
+    });
+
+    intensity.addEventListener('input', updateDirection);
+
+    interveneButton.addEventListener('click', () => {
+        const interrupted = !preview.classList.contains('is-interrupted');
+        preview.classList.toggle('is-interrupted', interrupted);
+        interveneButton.setAttribute('aria-pressed', String(interrupted));
+    });
+
+    steepButton.addEventListener('click', () => {
+        const steeping = !preview.classList.contains('is-steeping');
+        preview.classList.toggle('is-steeping', steeping);
+        steepButton.setAttribute('aria-pressed', String(steeping));
+    });
+
+    preview.addEventListener('pointermove', event => {
+        if (reducedMotion.matches || Number(workbench.dataset.stage) < 4 ||
+            (event.pointerType !== 'mouse' && event.pointerType !== 'pen')) return;
+
+        const bounds = preview.getBoundingClientRect();
+        const horizontal = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
+        const vertical = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
+        preview.style.setProperty('--lab-cursor-x', `${(horizontal * 12).toFixed(1)}px`);
+        preview.style.setProperty('--lab-cursor-y', `${(vertical * 9).toFixed(1)}px`);
+        preview.style.setProperty('--lab-away-x', `${(-horizontal * 8).toFixed(1)}px`);
+        preview.style.setProperty('--lab-away-y', `${(-vertical * 6).toFixed(1)}px`);
+        preview.style.setProperty('--lab-gaze-x', `${(horizontal * 3).toFixed(1)}px`);
+        preview.style.setProperty('--lab-gaze-y', `${(vertical * 3).toFixed(1)}px`);
+    });
+
+    preview.addEventListener('pointerleave', resetCursorResponse);
+    setStage(1);
+    updateDirection();
 }
 
 function getJapaneseText(path) {
@@ -511,6 +608,7 @@ function setupFormValidation() {
 
 // Smooth scroll for anchor links
 function setupSmoothScroll() {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const href = this.getAttribute('href');
@@ -521,7 +619,7 @@ function setupSmoothScroll() {
 
             e.preventDefault();
             target.scrollIntoView({
-                behavior: 'smooth',
+                behavior: reducedMotion.matches ? 'auto' : 'smooth',
                 block: 'start'
             });
         });
